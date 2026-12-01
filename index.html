@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="theme-color" content="#075c46">
+
+<meta name="description" content="Ummah Ecosystem - Islamic Knowledge and Digital Services">
+
+<title>Ummah Ecosystem</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+
+--green:#075c46;
+
+--deep:#063d31;
+
+--gold:#c99b45;
+
+--cream:#faf8f0;
+
+--white:#fff;
+
+--text:#20352e;
+
+--muted:#718078;
+
+--line:#e8e9df;
+
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+
+font-family:'Hind Siliguri',sans-serif;
+
+background:var(--cream);
+
+color:var(--text);
+
+line-height:1.7;
+
+}
+
+a{text-decoration:none;color:inherit}
+
+.container{width:min(1120px,91%);margin:auto}
+
+header{
+
+background:white;
+
+border-bottom:1px solid var(--line);
+
+position:sticky;
+
+top:0;
+
+z-index:20;
+
+}
+
+.navbar{
+
+min-height:72px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:space-between;
+
+gap:15px;
+
+}
+
+.brand{
+
+color:var(--green);
+
+font-size:23px;
+
+font-weight:700;
+
+}
+
+.brand span{color:var(--gold)}
+
+nav{display:flex;gap:20px;font-size:14px}
+
+nav a:hover{color:var(--gold)}
+
+.language-button{
+
+background:white;
+
+color:var(--green);
+
+border:1px solid var(--green);
+
+border-radius:7px;
+
+padding:8px 15px;
+
+font-family:inherit;
+
+font-size:14px;
+
+cursor:pointer;
+
+}
+
+.hero{
+
+background:
+
+radial-gradient(circle at 85% 20%,rgba(201,155,69,.2),transparent 28%),
+
+linear-gradient(130deg,var(--deep),var(--green));
+
+color:white;
+
+padding:85px 0;
+
+text-align:center;
+
+}
+
+.hero-mark{color:white;font-size:40px;filter:grayscale(1)}
+
+.hero h1{font-size:clamp(36px,7vw,58px);line-height:1.25}
+
+.hero p{
+
+max-width:650px;
+
+margin:15px auto 25px;
+
+color:#e5eee9;
+
+font-size:17px;
+
+}
+
+.btn{
+
+display:inline-block;
+
+padding:11px 23px;
+
+border-radius:7px;
+
+font-weight:600;
+
+margin:5px;
+
+}
+
+.btn-gold{background:var(--gold);color:#17291f}
+
+.btn-outline{border:1px solid white;color:white}
+
+.section{padding:65px 0}
+
+.section-heading{text-align:center;margin-bottom:32px}
+
+.section-heading small{color:var(--gold);font-weight:700}
+
+.section-heading h2{color:var(--green);font-size:30px}
+
+.section-heading p{color:var(--muted);font-size:15px}
+
+.quick-grid{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:13px;
+
+}
+
+.quick-item{
+
+background:white;
+
+border:1px solid var(--line);
+
+border-radius:12px;
+
+text-align:center;
+
+padding:20px 10px;
+
+transition:.2s;
+
+}
+
+.quick-item:hover,.service-card:hover{
+
+transform:translateY(-4px);
+
+border-color:var(--gold);
+
+}
+
+.quick-icon{
+
+font-size:28px;
+
+margin-bottom:7px;
+
+filter:grayscale(1);
+
+}
+
+.quick-item strong{color:var(--green)}
+
+.services-section{background:#f1f2e9}
+
+.service-grid{
+
+display:grid;
+
+grid-template-columns:repeat(3,1fr);
+
+gap:17px;
+
+}
+
+.service-card{
+
+background:white;
+
+border:1px solid var(--line);
+
+border-radius:13px;
+
+padding:22px;
+
+transition:.2s;
+
+min-height:180px;
+
+}
+
+.service-icon{
+
+font-size:30px;
+
+margin-bottom:8px;
+
+filter:grayscale(1);
+
+}
+
+.service-card h3{color:var(--green);font-size:19px;margin-bottom:5px}
+
+.service-card p{color:var(--muted);font-size:14px;margin-bottom:13px}
+
+.coming{
+
+display:inline-block;
+
+background:#f8f0dc;
+
+color:#926b22;
+
+padding:3px 10px;
+
+border-radius:20px;
+
+font-size:11px;
+
+font-weight:700;
+
+}
+
+.social-section{
+
+background:linear-gradient(120deg,var(--deep),var(--green));
+
+color:white;
+
+text-align:center;
+
+padding:60px 20px;
+
+}
+
+.social-section h2{font-size:31px;margin-bottom:8px}
+
+.social-section p{color:#e2eee7;margin-bottom:15px}
+
+.social-icon{font-size:38px;filter:grayscale(1);margin-bottom:10px}
+
+.about-box{
+
+max-width:760px;
+
+margin:auto;
+
+text-align:center;
+
+color:var(--muted);
+
+}
+
+.founder-placeholder{
+
+margin:24px auto 0;
+
+max-width:360px;
+
+background:white;
+
+border:1px dashed #c9cbbd;
+
+padding:24px;
+
+border-radius:12px;
+
+}
+
+.founder-placeholder strong{
+
+display:block;
+
+color:var(--green);
+
+margin-bottom:5px;
+
+}
+
+footer{
+
+background:#062f26;
+
+color:#d9e5de;
+
+padding:35px 0 20px;
+
+text-align:center;
+
+}
+
+footer .brand{color:white}
+
+footer p{font-size:13px;margin-top:8px;color:#b9cbc0}
+
+.footer-links{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:17px;
+
+margin:18px 0;
+
+font-size:14px;
+
+}
+
+.disclaimer{
+
+max-width:750px;
+
+margin:15px auto;
+
+font-size:12px;
+
+color:#b9cbc0;
+
+}
+
+@media(max-width:760px){
+
+.navbar{flex-wrap:wrap;padding:12px 0}
+
+nav{display:none}
+
+.hero{padding:65px 0}
+
+.quick-grid{grid-template-columns:repeat(2,1fr)}
+
+.service-grid{grid-template-columns:repeat(2,1fr)}
+
+.section{padding:48px 0}
+
+}
+
+@media(max-width:430px){
+
+.service-grid{grid-template-columns:1fr}
+
+.service-card{min-height:auto}
+
+.section-heading h2{font-size:26px}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="container navbar">
+
+<a class="brand" href="#">Ummah <span>Ecosystem</span></a>
+
+<nav>
+
+<a href="#home" data-lang="home">হোম</a>
+
+<a href="#services" data-lang="services">সেবাসমূহ</a>
+
+<a href="#social">Ummah Social</a>
+
+<a href="#about" data-lang="about">পরিচিতি</a>
+
+</nav>
+
+<button class="language-button" id="languageBtn" onclick="toggleLanguage()">English</button>
+
+</div>
+
+</header>
+
+<main>
+
+<section class="hero" id="home">
+
+<div class="container">
+
+<div class="hero-mark">☪</div>
+
+<h1>Ummah Ecosystem</h1>
+
+<p data-lang="heroText">ইসলামিক জ্ঞান, শিক্ষা, ইবাদত ও প্রয়োজনীয় ডিজিটাল সেবা—সবকিছু এক জায়গায়।</p>
+
+<a href="#services" class="btn btn-gold" data-lang="explore">সেবাগুলো দেখুন</a>
+
+<a href="#social" class="btn btn-outline">Ummah Social</a>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="container">
+
+<div class="section-heading">
+
+<small>EXPLORE</small>
+
+<h2 data-lang="quick">দ্রুত প্রবেশ</h2>
+
+<p data-lang="quickText">আপনার প্রয়োজনীয় ইসলামিক বিভাগ খুঁজে নিন</p>
+
+</div>
+
+<div class="quick-grid">
+
+<a href="#quran" class="quick-item">
+
+<div class="quick-icon">📖</div>
+
+<strong data-lang="quran">আল-কুরআন</strong>
+
+</a>
+
+<a href="#hadith" class="quick-item">
+
+<div class="quick-icon">📚</div>
+
+<strong data-lang="hadith">হাদিস</strong>
+
+</a>
+
+<a href="#prayer" class="quick-item">
+
+<div class="quick-icon">🕌</div>
+
+<strong data-lang="prayerShort">নামাজ</strong>
+
+</a>
+
+<a href="#dua" class="quick-item">
+
+<div class="quick-icon">🤲</div>
+
+<strong data-lang="dua">দোয়া ও জিকির</strong>
+
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section services-section" id="services">
+
+<div class="container">
+
+<div class="section-heading">
+
+<small>OUR SERVICES</small>
+
+<h2 data-lang="servicesTitle">ইসলামিক সেবাসমূহ</h2>
+
+<p data-lang="servicesText">ইসলাম সম্পর্কে জানুন, শিখুন এবং উপকৃত হোন</p>
+
+</div>
+
+<div class="service-grid">
+
+<article class="service-card" id="quran">
+
+<div class="service-icon">📖</div>
+
+<h3 data-lang="quran">আল-কুরআন</h3>
+
+<p data-lang="quranDesc">সম্পূর্ণ কুরআন, বাংলা অনুবাদ, সূরা ও আয়াত অনুসন্ধান।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">📘</div>
+
+<h3 data-lang="tafsir">কুরআনের তাফসির</h3>
+
+<p data-lang="tafsirDesc">নির্ভরযোগ্য তাফসিরগ্রন্থের আলোকে কুরআনের ব্যাখ্যা।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card" id="hadith">
+
+<div class="service-icon">📚</div>
+
+<h3 data-lang="hadith">হাদিস</h3>
+
+<p data-lang="hadithDesc">সহিহ বুখারি, সহিহ মুসলিমসহ নির্ভরযোগ্য হাদিসগ্রন্থ ও সূত্র।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card" id="prayer">
+
+<div class="service-icon">🕌</div>
+
+<h3 data-lang="prayerTitle">নামাজের সময় ও আজান</h3>
+
+<p data-lang="prayerDesc">অবস্থান অনুযায়ী নামাজের সময়সূচি ও আজান সুবিধা।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">🧭</div>
+
+<h3 data-lang="qibla">কিবলা নির্ণয়</h3>
+
+<p data-lang="qiblaDesc">কিবলার দিক নির্ণয়ের ডিজিটাল সুবিধা।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card" id="dua">
+
+<div class="service-icon">🤲</div>
+
+<h3 data-lang="dua">দোয়া ও জিকির</h3>
+
+<p data-lang="duaDesc">দৈনন্দিন দোয়া, সকাল-সন্ধ্যার জিকির ও প্রয়োজনীয় আমল।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">📿</div>
+
+<h3 data-lang="tasbih">ডিজিটাল তাসবিহ</h3>
+
+<p data-lang="tasbihDesc">তাসবিহ গণনা ও ব্যক্তিগত জিকিরের হিসাব রাখার সুবিধা।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">📅</div>
+
+<h3 data-lang="calendar">ইসলামিক ক্যালেন্ডার</h3>
+
+<p data-lang="calendarDesc">হিজরি তারিখ, রমজান, ঈদ ও গুরুত্বপূর্ণ ইসলামিক দিন।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">⚖️</div>
+
+<h3 data-lang="masail">ইসলামিক মাসআলা ও ফতোয়া</h3>
+
+<p data-lang="masailDesc">পবিত্রতা, অজু, গোসল, নামাজ, রোজা, যাকাত, পরিবার ও লেনদেনের মাসআলা।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">❓</div>
+
+<h3 data-lang="qa">ইসলামিক প্রশ্নোত্তর</h3>
+
+<p data-lang="qaDesc">ইসলাম সম্পর্কে সাধারণ প্রশ্ন এবং যোগ্য আলেমের যাচাইকৃত উত্তর।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">📚</div>
+
+<h3 data-lang="library">ইসলামিক লাইব্রেরি</h3>
+
+<p data-lang="libraryDesc">ইসলামিক বই, প্রবন্ধ, গবেষণা ও শিক্ষামূলক পাঠাগার।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">🌙</div>
+
+<h3 data-lang="ramadan">রমজান ও হজ-উমরাহ</h3>
+
+<p data-lang="ramadanDesc">রোজা, তারাবি, ইতিকাফ, হজ ও উমরাহর প্রয়োজনীয় গাইড।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">🕋</div>
+
+<h3 data-lang="prophets">নবী-রাসুলদের জীবনী</h3>
+
+<p data-lang="prophetsDesc">নবী-রাসুল ও সাহাবিদের জীবন থেকে শিক্ষণীয় বিষয়।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">🎓</div>
+
+<h3 data-lang="education">ইসলামিক শিক্ষা</h3>
+
+<p data-lang="educationDesc">আকিদা, ফিকহ, আরবি ভাষা, কুরআন শিক্ষা ও শিশুদের পাঠ।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+<article class="service-card">
+
+<div class="service-icon">📜</div>
+
+<h3 data-lang="history">ইসলামের ইতিহাস</h3>
+
+<p data-lang="historyDesc">ইসলামের ইতিহাস, মুসলিম সভ্যতা ও গুরুত্বপূর্ণ ঘটনা।</p>
+
+<span class="coming" data-lang="coming">Coming Soon</span>
+
+</article>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="social-section" id="social">
+
+<div class="container">
+
+<div class="social-icon">🌐</div>
+
+<h2>Ummah Social</h2>
+
+<p data-lang="socialText">একটি পরিকল্পিত ইসলামিক সোশ্যাল প্ল্যাটফর্ম</p>
+
+<p data-lang="socialDesc">পোস্ট, ছবি, ভিডিও, গ্রুপ, পেজ, মেসেজিং ও ক্রিয়েটর ফিচার।</p>
+
+<span class="coming" data-lang="appComing">Mobile App Coming Soon</span>
+
+</div>
+
+</section>
+
+<section class="section" id="about">
+
+<div class="container">
+
+<div class="section-heading">
+
+<small>ABOUT US</small>
+
+<h2 data-lang="aboutTitle">Ummah Ecosystem সম্পর্কে</h2>
+
+</div>
+
+<div class="about-box">
+
+<p data-lang="aboutText">Ummah Ecosystem একটি পরিকল্পিত ইসলামিক ডিজিটাল প্ল্যাটফর্ম। এখানে ইসলামিক জ্ঞান, শিক্ষা, ইবাদত, প্রয়োজনীয় তথ্য এবং ডিজিটাল সেবাকে একটি জায়গায় নিয়ে আসার লক্ষ্য রয়েছে।</p>
+
+<div class="founder-placeholder">
+
+<strong>Founder & Creator</strong>
+
+<p data-lang="founderText">প্রতিষ্ঠাতার ছবি, পরিচিতি ও সামাজিক যোগাযোগমাধ্যমের লিংক এখানে যুক্ত করা হবে।</p>
+
+<span class="coming" data-lang="profileComing">Profile Coming Soon</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+<div class="container">
+
+<a class="brand" href="#">Ummah <span>Ecosystem</span></a>
+
+<div class="footer-links">
+
+<a href="#home" data-lang="home">হোম</a>
+
+<a href="#services" data-lang="services">সেবাসমূহ</a>
+
+<a href="#social">Ummah Social</a>
+
+<a href="#about" data-lang="about">পরিচিতি</a>
+
+</div>
+
+<p class="disclaimer" data-lang="disclaimer">ইসলামিক তথ্য ও মাসআলা নির্ভরযোগ্য সূত্রের ভিত্তিতে প্রকাশ করা হবে। ফতোয়া প্রকাশের আগে যোগ্য আলেমের যাচাই প্রয়োজন।</p>
+
+<p>© 2026 Ummah Ecosystem. All rights reserved.</p>
+
+</div>
+
+</footer>
+
+<script>
+
+const translations={
+
+bn:{
+
+home:"হোম",services:"সেবাসমূহ",about:"পরিচিতি",
+
+heroText:"ইসলামিক জ্ঞান, শিক্ষা, ইবাদত ও প্রয়োজনীয় ডিজিটাল সেবা—সবকিছু এক জায়গায়।",
+
+explore:"সেবাগুলো দেখুন",quick:"দ্রুত প্রবেশ",
+
+quickText:"আপনার প্রয়োজনীয় ইসলামিক বিভাগ খুঁজে নিন",
+
+quran:"আল-কুরআন",hadith:"হাদিস",prayerShort:"নামাজ",
+
+dua:"দোয়া ও জিকির",servicesTitle:"ইসলামিক সেবাসমূহ",
+
+servicesText:"ইসলাম সম্পর্কে জানুন, শিখুন এবং উপকৃত হোন",
+
+tafsir:"কুরআনের তাফসির",prayerTitle:"নামাজের সময় ও আজান",
+
+qibla:"কিবলা নির্ণয়",tasbih:"ডিজিটাল তাসবিহ",
+
+calendar:"ইসলামিক ক্যালেন্ডার",masail:"ইসলামিক মাসআলা ও ফতোয়া",
+
+qa:"ইসলামিক প্রশ্নোত্তর",library:"ইসলামিক লাইব্রেরি",
+
+ramadan:"রমজান ও হজ-উমরাহ",prophets:"নবী-রাসুলদের জীবনী",
+
+education:"ইসলামিক শিক্ষা",history:"ইসলামের ইতিহাস",
+
+coming:"Coming Soon",
+
+quranDesc:"সম্পূর্ণ কুরআন, বাংলা অনুবাদ, সূরা ও আয়াত অনুসন্ধান।",
+
+tafsirDesc:"নির্ভরযোগ্য তাফসিরগ্রন্থের আলোকে কুরআনের ব্যাখ্যা।",
+
+hadithDesc:"সহিহ বুখারি, সহিহ মুসলিমসহ নির্ভরযোগ্য হাদিসগ্রন্থ ও সূত্র।",
+
+prayerDesc:"অবস্থান অনুযায়ী নামাজের সময়সূচি ও আজান সুবিধা।",
+
+qiblaDesc:"কিবলার দিক নির্ণয়ের ডিজিটাল সুবিধা।",
+
+duaDesc:"দৈনন্দিন দোয়া, সকাল-সন্ধ্যার জিকির ও প্রয়োজনীয় আমল।",
+
+tasbihDesc:"তাসবিহ গণনা ও ব্যক্তিগত জিকিরের হিসাব রাখার সুবিধা।",
+
+calendarDesc:"হিজরি তারিখ, রমজান, ঈদ ও গুরুত্বপূর্ণ ইসলামিক দিন।",
+
+masailDesc:"পবিত্রতা, অজু, গোসল, নামাজ, রোজা, যাকাত, পরিবার ও লেনদেনের মাসআলা।",
+
+qaDesc:"ইসলাম সম্পর্কে সাধারণ প্রশ্ন এবং যোগ্য আলেমের যাচাইকৃত উত্তর।",
+
+libraryDesc:"ইসলামিক বই, প্রবন্ধ, গবেষণা ও শিক্ষামূলক পাঠাগার।",
+
+ramadanDesc:"রোজা, তারাবি, ইতিকাফ, হজ ও উমরাহর প্রয়োজনীয় গাইড।",
+
+prophetsDesc:"নবী-রাসুল ও সাহাবিদের জীবন থেকে শিক্ষণীয় বিষয়।",
+
+educationDesc:"আকিদা, ফিকহ, আরবি ভাষা, কুরআন শিক্ষা ও শিশুদের পাঠ।",
+
+historyDesc:"ইসলামের ইতিহাস, মুসলিম সভ্যতা ও গুরুত্বপূর্ণ ঘটনা।",
+
+socialText:"একটি পরিকল্পিত ইসলামিক সোশ্যাল প্ল্যাটফর্ম",
+
+socialDesc:"পোস্ট, ছবি, ভিডিও, গ্রুপ, পেজ, মেসেজিং ও ক্রিয়েটর ফিচার।",
+
+appComing:"Mobile App Coming Soon",
+
+aboutTitle:"Ummah Ecosystem সম্পর্কে",
+
+aboutText:"Ummah Ecosystem একটি পরিকল্পিত ইসলামিক ডিজিটাল প্ল্যাটফর্ম। এখানে ইসলামিক জ্ঞান, শিক্ষা, ইবাদত, প্রয়োজনীয় তথ্য এবং ডিজিটাল সেবাকে একটি জায়গায় নিয়ে আসার লক্ষ্য রয়েছে।",
+
+founderText:"প্রতিষ্ঠাতার ছবি, পরিচিতি ও সামাজিক যোগাযোগমাধ্যমের লিংক এখানে যুক্ত করা হবে।",
+
+profileComing:"Profile Coming Soon",
+
+disclaimer:"ইসলামিক তথ্য ও মাসআলা নির্ভরযোগ্য সূত্রের ভিত্তিতে প্রকাশ করা হবে। ফতোয়া প্রকাশের আগে যোগ্য আলেমের যাচাই প্রয়োজন।"
+
+},
+
+en:{
+
+home:"Home",services:"Services",about:"About",
+
+heroText:"Islamic knowledge, education, worship and essential digital services—all in one place.",
+
+explore:"Explore Services",quick:"Quick Access",
+
+quickText:"Find the Islamic section you need",
+
+quran:"Al-Quran",hadith:"Hadith",prayerShort:"Prayer",
+
+dua:"Dua & Dhikr",servicesTitle:"Islamic Services",
+
+servicesText:"Learn about Islam, gain knowledge and benefit",
+
+tafsir:"Quran Tafsir",prayerTitle:"Prayer Times & Adhan",
+
+qibla:"Qibla Direction",tasbih:"Digital Tasbih",
+
+calendar:"Islamic Calendar",masail:"Islamic Masail & Fatwa",
+
+qa:"Islamic Q&A",library:"Islamic Library",
+
+ramadan:"Ramadan, Hajj & Umrah",prophets:"Prophets' Biographies",
+
+education:"Islamic Education",history:"Islamic History",
+
+coming:"Coming Soon",
+
+quranDesc:"Complete Quran, Bengali translation, Surah and Ayah search.",
+
+tafsirDesc:"Quran explanations based on reliable Tafsir books.",
+
+hadithDesc:"Reliable Hadith collections including Sahih Bukhari and Sahih Muslim.",
+
+prayerDesc:"Prayer schedules and Adhan based on your location.",
+
+qiblaDesc:"Digital Qibla direction service.",
+
+duaDesc:"Daily duas, morning and evening dhikr and recommended acts.",
+
+tasbihDesc:"Tasbih counter and personal dhikr tracking.",
+
+calendarDesc:"Hijri dates, Ramadan, Eid and important Islamic days.",
+
+masailDesc:"Guidance on purity, wudu, ghusl, prayer, fasting, zakat, family and transactions.",
+
+qaDesc:"General Islamic questions and answers reviewed by qualified scholars.",
+
+libraryDesc:"Islamic books, articles, research and educational reading.",
+
+ramadanDesc:"Guides for fasting, Taraweeh, I'tikaf, Hajj and Umrah.",
+
+prophetsDesc:"Lessons from the lives of Prophets, Messengers and Companions.",
+
+educationDesc:"Aqidah, Fiqh, Arabic language, Quran learning and children's lessons.",
+
+historyDesc:"Islamic history, Muslim civilization and important events.",
+
+socialText:"A planned Islamic social platform",
+
+socialDesc:"Posts, photos, videos, groups, pages, messaging and creator features.",
+
+appComing:"Mobile App Coming Soon",
+
+aboutTitle:"About Ummah Ecosystem",
+
+aboutText:"Ummah Ecosystem is a planned Islamic digital platform bringing Islamic knowledge, education, worship, useful information and digital services together in one place.",
+
+founderText:"The founder's photo, introduction and social media links will be added here.",
+
+profileComing:"Profile Coming Soon",
+
+disclaimer:"Islamic information and rulings will be published with reliable sources. Fatwas require review by qualified scholars."
+
+}
+
+};
+
+let language=localStorage.getItem("ummahLanguage")||"bn";
+
+function updateLanguage(){
+
+document.documentElement.lang=language;
+
+document.querySelectorAll("[data-lang]").forEach(element=>{
+
+const key=element.dataset.lang;
+
+if(translations[language][key]){
+
+element.textContent=translations[language][key];
+
+}
+
+});
+
+document.getElementById("languageBtn").textContent=
+
+language==="bn"?"English":"বাংলা";
+
+}
+
+function toggleLanguage(){
+
+language=language==="bn"?"en":"bn";
+
+localStorage.setItem("ummahLanguage",language);
+
+updateLanguage();
+
+}
+
+updateLanguage();
+
+</script>
+
+</body>
+
+</html>
