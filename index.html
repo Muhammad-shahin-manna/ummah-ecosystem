@@ -295,5 +295,26 @@ languageBtn.addEventListener("click", () => {
 changeLanguage(currentLanguage);
 </script>
 
+<script>
+let tasbihCount = Number(localStorage.getItem("tasbihCount")) || 0;
+
+function updateTasbih() {
+  document.getElementById("tasbihCount").textContent = tasbihCount;
+  localStorage.setItem("tasbihCount", tasbihCount);
+}
+
+function increaseTasbih() {
+  tasbihCount++;
+  updateTasbih();
+}
+
+function resetTasbih() {
+  tasbihCount = 0;
+  updateTasbih();
+}
+
+updateTasbih();
+</script>
+
 </body>
 </html>
