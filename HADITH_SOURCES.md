@@ -196,3 +196,24 @@ References:
 - API documentation and record-level licence/attribution rules: https://sahih-al-bukhari.com/api/
 - Publisher's source notes: https://sahih-al-bukhari.com/about/
 - Upstream provenance questions already tracked above: https://github.com/fawazahmed0/hadith-api/issues/129 and https://github.com/fawazahmed0/hadith-api/issues/138
+
+
+### New candidate: i-muslim Arabic Hadith downloads — explicit public-domain claim, upstream edition still unresolved
+
+Downloads and licence model: https://i-muslim.com/ur/downloads
+
+Reviewed on 3 December 2026:
+- The downloads page provides Arabic JSON endpoints for all six planned collections without an API key. It labels the Arabic classical editions as public domain and says the Arabic is returned verbatim.
+- Its published Arabic record counts are: Bukhari 7,580; Muslim 7,360; Abu Dawud 5,272; Tirmidhi 3,924; Nasa'i 5,679; Ibn Majah 4,338. These are i-muslim's live published counts, not independently audited totals.
+- The page makes clear that there is no single licence for the whole dataset: each item is governed by its original author's licence. It separates i-muslim-authored CC0 translations from third-party translations; when a third-party translation's redistribution licence is unclear, it returns metadata only and leaves the text null. This is a useful rights-aware design. This project does not need any English or other non-Arabic translation.
+- The Arabic source links point to jsDelivr copies of `fawazahmed0/hadith-api`, specifically its `ara-*` editions. This is the same upstream source already reviewed above. The i-muslim page's public-domain label is a clear assertion by the distributor, but it does not identify the exact printed edition/rightsholder or independently establish that the upstream contributor had authority to dedicate every digitized edition to the public domain.
+- The download page documents public access to its JSON endpoint, but its licence model describes the source texts as public-domain originals rather than giving a separate blanket licence for i-muslim's API metadata or service. If using the API rather than the underlying public-domain text, confirm whether mirroring, caching, and republication are allowed; do not copy i-muslim's metadata or editorial additions without permission.
+- No Bengali translation rights are established by this source. Do not import grades, non-Arabic translations, or other protected editorial metadata.
+
+Decision: promising lead, but not approved for bulk import/publication yet. The public-domain claim is explicit and the six Arabic endpoints are available, but the underlying edition/provenance concern is the same unresolved fawazahmed0 chain already documented above. Before use, request written confirmation from i-muslim identifying the source edition/rightsholder for each of the six Arabic collections and confirming the right to redistribute the exact Arabic text in a separate website/app. Independently compare samples and numbering against recognized editions. If those checks are satisfactory, use only Arabic text and the minimum factual citation fields; keep all other translations and metadata excluded.
+
+References:
+- Downloads page and six Arabic endpoints: https://i-muslim.com/ur/downloads
+- Licence model (linked from the same page): https://i-muslim.com/ur/downloads
+- Example upstream Arabic source linked for Bukhari: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari.min.json
+- Existing upstream provenance issues: https://github.com/fawazahmed0/hadith-api/issues/129 and https://github.com/fawazahmed0/hadith-api/issues/138
