@@ -688,6 +688,20 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
 .tasbih-progress,.tasbih-final span {color:#e3e8f0}
 
 
+/* Six canonical hadith books */
+.six-books-panel{margin:20px 0 24px;padding:18px;border:1px solid #dce3ed;border-radius:18px;background:linear-gradient(145deg,#f5f7fa,#edf1f6)}
+.six-books-panel h3,.topic-hadith-heading{margin:0 0 7px;color:#17243b;font-size:19px}
+.six-books-intro{margin:0 0 14px;color:#667085;font-size:13px}
+.six-books-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.six-book{display:flex;flex-direction:column;gap:4px;text-align:left;padding:13px;border:1px solid #d7dee8;border-radius:12px;background:#fff;color:#17243b;font:inherit;cursor:pointer;min-width:0}
+.six-book strong{font-size:14px}.six-book span{font-size:11px;color:#788397}
+.six-book.active{border:1.5px solid #526987;background:#e8edf4;box-shadow:0 0 0 2px rgba(82,105,135,.08)}
+.six-book-search-row{display:flex;gap:8px;align-items:stretch}
+.six-book-search-row input{flex:1;min-width:0;padding:12px;border:1px solid #bdc8d8;border-radius:11px;background:#fff;color:#17243b;font:inherit}
+.six-book-search-row button{padding:0 18px;border:0;border-radius:11px;background:#17243b;color:white;font:inherit;cursor:pointer}
+.hadith-divider{height:1px;background:#e2e7ef;margin:24px 0}
+.topic-hadith-heading{margin:0 0 12px}
+@media(max-width:420px){.six-books-panel{padding:13px}.six-book{padding:11px 9px}.six-book strong{font-size:13px}.six-book-search-row{flex-direction:column}.six-book-search-row button{min-height:44px}}
 /* Hadith library - refreshed search-first design */
 .hadith-mode .hero,.hadith-mode .container:not(#hadith-reader),.hadith-mode footer {display:none!important}
 .hadith-mode #hadith-reader {display:block!important}
@@ -822,6 +836,28 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
     <button class="hadith-back" id="hadithBack" type="button">← সেবাসমূহে ফিরে যান</button>
     <h2>হাদিস লাইব্রেরি</h2>
     <p class="hadith-subtitle">আরবি মূল ও বাংলা অনুবাদ · বিষয়ভিত্তিক নির্ভরযোগ্য হাদিস</p>
+    <section class="six-books-panel" aria-labelledby="sixBooksTitle">
+      <h3 id="sixBooksTitle">হাদিসের মূল ছয়টি গ্রন্থ</h3>
+      <p class="six-books-intro">বই নির্বাচন করে হাদিস নম্বর অথবা আরবি শব্দ দিয়ে খুঁজুন।</p>
+      <div class="six-books-grid">
+        <button type="button" class="six-book active" data-book="bukhari"><strong>সহিহ আল-বুখারি</strong><span>Sahih al-Bukhari</span></button>
+        <button type="button" class="six-book" data-book="muslim"><strong>সহিহ মুসলিম</strong><span>Sahih Muslim</span></button>
+        <button type="button" class="six-book" data-book="abudawud"><strong>সুনান আবু দাউদ</strong><span>Sunan Abi Dawud</span></button>
+        <button type="button" class="six-book" data-book="tirmidhi"><strong>জামে আত-তিরমিজি</strong><span>Jami at-Tirmidhi</span></button>
+        <button type="button" class="six-book" data-book="nasai"><strong>সুনান আন-নাসাঈ</strong><span>Sunan an-Nasa'i</span></button>
+        <button type="button" class="six-book" data-book="ibnmajah"><strong>সুনান ইবনে মাজাহ</strong><span>Sunan Ibn Majah</span></button>
+      </div>
+      <label class="hadith-search-label" for="sixBookSearch">নির্বাচিত বইয়ে হাদিস খুঁজুন</label>
+      <div class="six-book-search-row">
+        <input id="sixBookSearch" type="search" placeholder="হাদিস নম্বর অথবা আরবি শব্দ লিখুন" autocomplete="off">
+        <button id="sixBookSearchBtn" type="button">খুঁজুন</button>
+      </div>
+      <p id="sixBookStatus" class="hadith-status" role="status">সহিহ আল-বুখারি নির্বাচন করা আছে। নম্বর অথবা আরবি শব্দ লিখে খুঁজুন।</p>
+      <div id="sixBookResults" class="hadith-results"></div>
+      <p class="hadith-note">আরবি পাঠের উৎস: fawazahmed0/hadith-api (The Unlicense)। এই সংযোগে কেবল উৎসে লাইসেন্স-পরিষ্কার হিসেবে সরবরাহ করা রেকর্ড দেখানো হবে। বাংলা অনুবাদের পুনঃপ্রকাশের অধিকার নিশ্চিত না হওয়ায় এখানে অননুমোদিত অনুবাদ দেখানো হচ্ছে না।</p>
+    </section>
+    <div class="hadith-divider"></div>
+    <h3 class="topic-hadith-heading">বিষয়ভিত্তিক নির্বাচিত হাদিস</h3>
     <label class="hadith-search-label" for="hadithSearch">⌕ হাদিস খুঁজুন</label>
     <input id="hadithSearch" type="search" placeholder="বাংলা / আরবি শব্দ বা হাদিস আইডি লিখুন" autocomplete="off" style="width:100%;min-height:50px;padding:13px 14px;border:1.5px solid #aebbd0;border-radius:13px;background:#fff;color:#17243b;font:inherit">
     <button id="hadithSearchButton" class="hadith-more" type="button" style="max-width:220px;margin:10px 0 14px">খুঁজুন</button>
@@ -1330,5 +1366,103 @@ changeLanguage(currentLanguage);
 })();
 </script>
 
+<script>
+(() => {
+  const apiBase = "https://sahih-al-bukhari.com/api/v1";
+  const bookNames = {
+    bukhari:"সহিহ আল-বুখারি", muslim:"সহিহ মুসলিম",
+    abudawud:"সুনান আবু দাউদ", tirmidhi:"জামে আত-তিরমিজি",
+    nasai:"সুনান আন-নাসাঈ", ibnmajah:"সুনান ইবনে মাজাহ"
+  };
+  const panel = document.querySelector(".six-books-panel");
+  if (!panel) return;
+  let selectedBook = "bukhari";
+  const search = document.getElementById("sixBookSearch");
+  const status = document.getElementById("sixBookStatus");
+  const results = document.getElementById("sixBookResults");
+  const buttons = [...panel.querySelectorAll(".six-book")];
+
+  async function getJSON(url) {
+    const response = await fetch(url, {mode:"cors"});
+    const data = await response.json();
+    if (!response.ok) throw new Error(data?.error?.message || ("HTTP " + response.status));
+    return data;
+  }
+  function make(tag, cls, txt) {
+    const el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (txt !== undefined) el.textContent = txt;
+    return el;
+  }
+  function showHadith(item) {
+    const number = item.number || item.hadith_number || item.hadithNumber || item.id;
+    if (!number) return;
+    const card = make("article","hadith-detail");
+    card.append(make("h3","",item.reference || (bookNames[selectedBook] + " · হাদিস " + number)));
+    if (item.chapter?.title || item.chapter_title) {
+      card.append(make("p","hadith-meta","অধ্যায়: " + (item.chapter?.title || item.chapter_title)));
+    }
+    const arabic = make("p","hadith-arabic",item.arabic || item.text_ar || "এই রেকর্ডে আরবি পাঠ পাওয়া যায়নি।");
+    arabic.lang = "ar";
+    card.append(arabic);
+    if (item.grade?.label) {
+      card.append(make("p","hadith-meta","হাদিসের মান: " + item.grade.label + (item.grade.grader ? " · মান নির্ধারণকারী: " + item.grade.grader : "")));
+    }
+    if (item.canonical) {
+      const link = make("a","","মূল উৎসে দেখুন");
+      link.href = item.canonical; link.target = "_blank"; link.rel = "noopener noreferrer";
+      card.append(link);
+    }
+    results.replaceChildren(card);
+  }
+  async function searchBooks() {
+    const q = search.value.trim();
+    if (!q) { status.textContent = "হাদিস নম্বর অথবা আরবি শব্দ লিখুন।"; return; }
+    status.textContent = "নির্বাচিত বইয়ে খোঁজা হচ্ছে...";
+    results.replaceChildren();
+    try {
+      if (/^\d+(?:\.\d+)?$/.test(q)) {
+        const item = await getJSON(apiBase + "/hadith/" + selectedBook + "/" + encodeURIComponent(q));
+        if (item.status === "ok" && item.arabic) {
+          showHadith(item);
+          status.textContent = bookNames[selectedBook] + " থেকে " + (item.reference || ("হাদিস " + q)) + " দেখানো হচ্ছে।";
+        } else {
+          status.textContent = "এই নম্বরের পাঠ পাওয়া যায়নি অথবা উৎসের লাইসেন্সে অন্তর্ভুক্ত নয়।";
+        }
+        return;
+      }
+      const data = await getJSON(apiBase + "/search?q=" + encodeURIComponent(q) + "&book=" + selectedBook + "&limit=30");
+      const items = Array.isArray(data) ? data : (data.results || data.data || data.hadiths || []);
+      if (!items.length) { status.textContent = "কোনো ফল পাওয়া যায়নি। আরবি শব্দ দিয়ে আবার চেষ্টা করুন।"; return; }
+      items.forEach(item => {
+        const number = item.number || item.hadith_number || item.hadithNumber || item.id;
+        const button = make("button","hadith-result");
+        button.type = "button";
+        button.append(make("strong","",item.reference || (bookNames[selectedBook] + " · " + (number || ""))));
+        button.append(make("span","",item.arabic || item.snippet || item.text || "হাদিসের আরবি পাঠ খুলুন"));
+        button.addEventListener("click", async () => {
+          if (!number) return;
+          status.textContent = "হাদিসের বিস্তারিত আনা হচ্ছে...";
+          try { showHadith(await getJSON(apiBase + "/hadith/" + selectedBook + "/" + encodeURIComponent(number))); status.textContent = "হাদিসের বিস্তারিত দেখানো হচ্ছে।"; }
+          catch (e) { status.textContent = "এই হাদিসটি পাওয়া যায়নি বা উৎসের লাইসেন্সে অন্তর্ভুক্ত নয়।"; }
+        });
+        results.append(button);
+      });
+      status.textContent = bookNames[selectedBook] + " থেকে " + items.length + "টি ফল পাওয়া গেছে।";
+    } catch (error) {
+      status.textContent = "এখন হাদিস আনা যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।";
+      console.error("Six-book hadith API:",error);
+    }
+  }
+  buttons.forEach(button => button.addEventListener("click", () => {
+    selectedBook = button.dataset.book;
+    buttons.forEach(b => b.classList.toggle("active", b === button));
+    results.replaceChildren();
+    status.textContent = bookNames[selectedBook] + " নির্বাচন করা হয়েছে। নম্বর অথবা আরবি শব্দ লিখে খুঁজুন।";
+  }));
+  document.getElementById("sixBookSearchBtn").addEventListener("click",searchBooks);
+  search.addEventListener("keydown",e => { if (e.key === "Enter") searchBooks(); });
+})();
+</script>
 </body>
 </html>
