@@ -33,6 +33,21 @@ The repository's README describes six major collections among its dataset, says 
 
 Important limitation: the CC0 statement covers the dataset's structured data/organization, and the repository's own assertion about Arabic texts is not independent proof that its mass extraction and redistribution comply with sunnah.com's terms or that every record is accurate. Because the source identifies sunnah.com as the extraction origin, do not import or publish this dataset until the applicable upstream terms are checked and, where needed, written permission is obtained. Do not use its English translations. Arabic-only use remains on hold pending this review.
 
+
+### CTAN `hadith` package — promising candidate, not yet approved for publication
+
+Package page: https://www.ctan.org/tex-archive/macros/unicodetex/latex/hadith
+
+The CTAN package page describes Arabic text for all six planned collections and states that its distributed Hadith text data files (`.def`) are public domain, attributing the data source to `fawazahmed0/hadith-api` and The Unlicense. It also lists collection counts and chapters. This is a stronger, more specific rights statement for the package's own distributed text files than a repository software licence alone.
+
+Remaining checks before use:
+- Inspect the actual downloaded package and confirm the Arabic data files are included and covered by the stated public-domain designation.
+- Compare a sample from each of the six books against a reliable printed/recognized Arabic edition, including original numbering and chapter references.
+- Exclude English translations and grade labels unless their separate sources and rights are independently established.
+- Preserve the required source credit and note the exact CTAN package version/revision.
+
+The upstream `fawazahmed0/hadith-api` repository has an Unlicense file, but its `editions.json` often lists Arabic edition authors as “Unknown” and leaves source fields blank; its References.md lists multiple websites, including sources with different reuse conditions. Therefore, do not treat the upstream repository's code/data licence as blanket proof for every included text. The CTAN package's own stated status is a candidate for further verification, not blanket approval of all upstream editions.
+
 ## Requirements before enabling the six-book reader
 
 - Verify the Arabic text source and redistribution rights for each collection and edition.
