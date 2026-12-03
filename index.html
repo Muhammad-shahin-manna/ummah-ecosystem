@@ -819,8 +819,9 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
       <select id="hadithCategory" aria-label="হাদিসের বিষয় নির্বাচন">
         <option value="">বিষয়ের তালিকা লোড হচ্ছে...</option>
       </select>
-      <input id="hadithSearch" type="search" placeholder="এই তালিকায় নম্বর বা বাংলা/আরবি শব্দ খুঁজুন">
+      <input id="hadithSearch" type="search" placeholder="সব হাদিসে বাংলা/আরবি শব্দ খুঁজুন">
     </div>
+    <button id="hadithSearchButton" class="hadith-more" type="button">হাদিস খুঁজুন</button>
     <p class="hadith-status" id="hadithStatus" role="status">বাংলা হাদিসের তালিকা লোড হচ্ছে...</p>
     <div id="hadithResults" class="hadith-results"></div>
     <button id="hadithMore" class="hadith-more" type="button" hidden>আরও হাদিস দেখুন</button>
@@ -1249,18 +1250,51 @@ changeLanguage(currentLanguage);
       }
       const meta = [];
       meta.push("HadeethEnc আইডি: " + id);
-      if (ar.grade || ar.grade_text || bn.grade || bn.grade_text) meta.push("হাদিসের মান: " + (ar.grade || ar.grade_text || bn.grade || bn.grade_text));
+      if (ar.attribution || bn.attribution) meta.push("বর্ণনার মান/অবস্থা: " + (ar.attribution || bn.attribution));
+      if (ar.grade || bn.grade) meta.push("হাদিসের মান: " + (ar.grade || bn.grade));
       if (ar.reference || bn.reference) meta.push("রেফারেন্স: " + (ar.reference || bn.reference));
       meta.push("উৎস: HadeethEnc.com · বাংলা সংস্করণ v1.56.0");
       detail.appendChild(element("p","hadith-meta",meta.join("\n")));
-      const sourceLink = element("a","","মূল উৎসে বিস্তারিত দেখুন");
-      sourceLink.href = "https://hadeethenc.com/bn/show/" + id;
+      const sourceLink = element("a","","HadeethEnc-এর মূল উৎস");
+      sourceLink.href = "https://hadeethenc.com/bn";
       sourceLink.target = "_blank";
       sourceLink.rel = "noopener noreferrer";
       detail.appendChild(sourceLink);
     } catch (error) {
       detail.replaceChildren(element("p","hadith-status","এই হাদিসটি এখন লোড করা যায়নি। পরে আবার চেষ্টা করুন।"));
       console.error("Hadith detail:", error);
+    }
+  }
+  async function performSearch() {
+    const phrase = search.value.trim();
+    if (!phrase) {
+      await loadPage(true);
+      return;
+    }
+    const token = ++requestToken;
+    more.hidden = true;
+    more.disabled = true;
+    detail.hidden = true;
+    status.textContent = "বাংলা/আরবি শব্দ দিয়ে হাদিস খোঁজা হচ্ছে...";
+    try {
+      const data = await getJson(api + "/hadeeths/search/?phrase=" + encodeURIComponent(phrase) + "&language=bn");
+      if (token !== requestToken) return;
+      const items = Array.isArray(data) ? data : (Array.isArray(data.data) ? data.data : []);
+      results.replaceChildren();
+      items.forEach(item => {
+        const button = element("button","hadith-result");
+        button.type = "button";
+        button.append(element("strong","", "HadeethEnc আইডি: " + item.id));
+        button.append(element("span","", item.title || item.hadith_text || "হাদিস"));
+        button.addEventListener("click", () => loadDetail(item.id));
+        results.appendChild(button);
+      });
+      status.textContent = items.length ? "সার্চে " + items.length + "টি ফলাফল পাওয়া গেছে।" : "কোনো ফলাফল পাওয়া যায়নি। বানান বদলে আবার চেষ্টা করুন।";
+    } catch (error) {
+      status.textContent = "সার্চ করা যায়নি। পরে আবার চেষ্টা করুন।";
+      console.error("Hadith search:", error);
+    } finally {
+      more.disabled = false;
     }
   }
   async function init() {
@@ -1282,7 +1316,8 @@ changeLanguage(currentLanguage);
     }
   }
   category.addEventListener("change", () => loadPage(true));
-  search.addEventListener("input", renderList);
+  search.addEventListener("keydown", event => { if (event.key === "Enter") performSearch(); });
+  document.getElementById("hadithSearchButton").addEventListener("click", performSearch);
   more.addEventListener("click", () => { page++; loadPage(false); });
   init();
 })();
