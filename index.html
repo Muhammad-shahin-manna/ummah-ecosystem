@@ -838,7 +838,7 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
     <p class="hadith-subtitle">আরবি মূল ও বাংলা অনুবাদ · বিষয়ভিত্তিক নির্ভরযোগ্য হাদিস</p>
     <section class="six-books-panel" aria-labelledby="sixBooksTitle">
       <h3 id="sixBooksTitle">হাদিসের গ্রন্থসমূহ</h3>
-      <p class="six-books-intro">একটি গ্রন্থ নির্বাচন করে তার অধ্যায় থেকে হাদিস পড়ুন।</p>
+      <p class="six-books-intro">একটি গ্রন্থ নির্বাচন করুন। তারপর হাদিস নম্বর বা আরবি শব্দ দিয়ে সরাসরি খুঁজুন।</p>
       <div class="six-books-grid" id="sixBooksGrid">
         <button type="button" class="six-book" data-book="bukhari"><strong>সহিহ আল-বুখারি</strong><span>Sahih al-Bukhari</span></button>
         <button type="button" class="six-book" data-book="muslim"><strong>সহিহ মুসলিম</strong><span>Sahih Muslim</span></button>
@@ -846,12 +846,6 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
         <button type="button" class="six-book" data-book="tirmidhi"><strong>জামে আত-তিরমিজি</strong><span>Jami at-Tirmidhi</span></button>
         <button type="button" class="six-book" data-book="nasai"><strong>সুনান আন-নাসাঈ</strong><span>Sunan an-Nasa'i</span></button>
         <button type="button" class="six-book" data-book="ibnmajah"><strong>সুনান ইবনে মাজাহ</strong><span>Sunan Ibn Majah</span></button>
-      </div>
-      <div id="sixBookReader" hidden>
-        <button type="button" class="hadith-back" id="sixBookBack">← সব গ্রন্থ</button>
-        <h3 id="sixBookHeading"></h3>
-        <div id="sixBookChapters" class="hadith-results"></div>
-        <div id="sixBookHadiths" class="hadith-results" hidden></div>
       </div>
       <label class="hadith-search-label" for="sixBookSearch">হাদিস খুঁজুন</label>
       <div class="six-book-search-row">
@@ -1386,11 +1380,6 @@ changeLanguage(currentLanguage);
   const search = document.getElementById("sixBookSearch");
   const status = document.getElementById("sixBookStatus");
   const results = document.getElementById("sixBookResults");
-  const grid = document.getElementById("sixBooksGrid");
-  const reader = document.getElementById("sixBookReader");
-  const heading = document.getElementById("sixBookHeading");
-  const chapters = document.getElementById("sixBookChapters");
-  const hadiths = document.getElementById("sixBookHadiths");
   const buttons = [...panel.querySelectorAll(".six-book")];
 
   async function getJSON(url) {
@@ -1405,18 +1394,21 @@ changeLanguage(currentLanguage);
     if (txt !== undefined) el.textContent = txt;
     return el;
   }
-  function extractList(data, keys) {
+  function extractList(data) {
     if (Array.isArray(data)) return data;
-    for (const key of keys) if (Array.isArray(data?.[key])) return data[key];
+    for (const key of ["results","data","hadiths"]) {
+      if (Array.isArray(data?.[key])) return data[key];
+    }
     return [];
   }
   function showHadith(item) {
     const number = item.number || item.hadith_number || item.hadithNumber || item.id;
-    if (!number) return;
     const card = make("article","hadith-detail");
-    card.append(make("h3","",item.reference || (bookNames[selectedBook] + " · হাদিস " + number)));
-    if (item.chapter?.title || item.chapter_title) card.append(make("p","hadith-meta","অধ্যায়: " + (item.chapter?.title || item.chapter_title)));
-    const arabic = make("p","hadith-arabic",item.arabic || item.text_ar || "এই রেকর্ডে আরবি পাঠ পাওয়া যায়নি।");
+    card.append(make("h3","",item.reference || (bookNames[selectedBook] + (number ? " · হাদিস " + number : ""))));
+    if (item.chapter?.title || item.chapter_title) {
+      card.append(make("p","hadith-meta","অধ্যায়: " + (item.chapter?.title || item.chapter_title)));
+    }
+    const arabic = make("p","hadith-arabic",item.arabic || item.text_ar || item.text || "এই রেকর্ডে আরবি পাঠ পাওয়া যায়নি।");
     arabic.lang = "ar";
     card.append(arabic);
     if (item.grade?.label) card.append(make("p","hadith-meta","হাদিসের মান: " + item.grade.label + (item.grade.grader ? " · মান নির্ধারণকারী: " + item.grade.grader : "")));
@@ -1425,89 +1417,23 @@ changeLanguage(currentLanguage);
       link.href = item.canonical; link.target = "_blank"; link.rel = "noopener noreferrer";
       card.append(link);
     }
-    hadiths.hidden = false;
-    hadiths.replaceChildren(card);
-  }
-  async function openBook(book) {
-    selectedBook = book;
-    grid.hidden = true;
-    reader.hidden = false;
-    heading.textContent = bookNames[book];
-    chapters.replaceChildren(make("p","hadith-status","অধ্যায়ের তালিকা আনা হচ্ছে..."));
-    hadiths.hidden = true;
-    hadiths.replaceChildren();
-    results.replaceChildren();
-    status.textContent = bookNames[book] + " খোলা হয়েছে।";
-    try {
-      const data = await getJSON(apiBase + "/books/" + book + "/chapters");
-      const items = extractList(data,["chapters","books","data","results"]);
-      chapters.replaceChildren();
-      if (!items.length) throw new Error("Chapter list unavailable");
-      items.forEach(ch => {
-        const slug = ch.slug ?? ch.number ?? ch.id;
-        const title = ch.title || ch.name || ch.name_simple || ("অধ্যায় " + (slug || ""));
-        const range = ch.first_number && ch.last_number ? "হাদিস " + ch.first_number + "–" + ch.last_number : "";
-        const btn = make("button","hadith-result");
-        btn.type = "button";
-        btn.append(make("strong","",title));
-        if (range) btn.append(make("span","",range));
-        btn.addEventListener("click",() => openChapter(slug,title));
-        chapters.append(btn);
-      });
-    } catch (e) {
-      chapters.replaceChildren(make("p","hadith-status","অধ্যায়ের তালিকা এখন আনা যাচ্ছে না। পরে আবার চেষ্টা করুন।"));
-      console.error("Hadith chapters:",e);
-    }
-  }
-  async function openChapter(slug,title) {
-    chapters.hidden = true;
-    hadiths.hidden = false;
-    hadiths.replaceChildren(make("p","hadith-status","এই অধ্যায়ের হাদিসের তালিকা আনা হচ্ছে..."));
-    try {
-      const data = await getJSON(apiBase + "/books/" + selectedBook + "/chapters/" + encodeURIComponent(slug));
-      const entries = extractList(data,["hadiths","numbers","items","data","results"]);
-      const nums = entries.map(x => typeof x === "object" ? (x.number ?? x.hadith_number ?? x.hadithNumber ?? x.id) : x).filter(Boolean);
-      hadiths.replaceChildren(make("h3","",title));
-      if (!nums.length) {
-        hadiths.append(make("p","hadith-status","এই অধ্যায়ে প্রদর্শনের মতো হাদিস পাওয়া যায়নি।"));
-        return;
-      }
-      nums.forEach(num => {
-        const btn = make("button","hadith-result");
-        btn.type = "button";
-        btn.append(make("strong","",bookNames[selectedBook] + " · হাদিস " + num));
-        btn.addEventListener("click",async () => {
-          btn.disabled = true;
-          try {
-            const item = await getJSON(apiBase + "/hadith/" + selectedBook + "/" + encodeURIComponent(num));
-            showHadith(item);
-            hadiths.scrollIntoView({behavior:"smooth",block:"nearest"});
-          } catch(e) {
-            status.textContent = "এই হাদিসটি এখন পাওয়া যাচ্ছে না।";
-          } finally { btn.disabled = false; }
-        });
-        hadiths.append(btn);
-      });
-    } catch(e) {
-      hadiths.replaceChildren(make("p","hadith-status","এই অধ্যায়ের তালিকা এখন আনা যাচ্ছে না।"));
-      console.error("Hadith chapter items:",e);
-    }
+    results.replaceChildren(card);
   }
   async function searchBooks() {
     const q = search.value.trim();
-    if (!selectedBook) { status.textContent = "আগে একটি হাদিসের গ্রন্থ নির্বাচন করুন।"; return; }
+    if (!selectedBook) { status.textContent = "আগে একটি গ্রন্থ নির্বাচন করুন।"; return; }
     if (!q) { status.textContent = "হাদিস নম্বর অথবা আরবি শব্দ লিখুন।"; return; }
-    status.textContent = "খোঁজা হচ্ছে...";
+    status.textContent = "হাদিস খোঁজা হচ্ছে...";
     results.replaceChildren();
     try {
-      if (/^\d+(?:\.\d+)?$/.test(q)) {
+      if (/^\\d+(?:\\.\\d+)?$/.test(q)) {
         showHadith(await getJSON(apiBase + "/hadith/" + selectedBook + "/" + encodeURIComponent(q)));
-        status.textContent = "হাদিস দেখানো হচ্ছে।";
+        status.textContent = "হাদিস পাওয়া গেছে।";
         return;
       }
       const data = await getJSON(apiBase + "/search?q=" + encodeURIComponent(q) + "&book=" + selectedBook + "&limit=30");
-      const items = extractList(data,["results","data","hadiths"]);
-      if (!items.length) { status.textContent = "কোনো ফল পাওয়া যায়নি। আরবি শব্দ দিয়ে চেষ্টা করুন।"; return; }
+      const items = extractList(data);
+      if (!items.length) { status.textContent = "কোনো ফল পাওয়া যায়নি। অন্য আরবি শব্দ দিয়ে চেষ্টা করুন।"; return; }
       items.forEach(item => {
         const number = item.number || item.hadith_number || item.hadithNumber || item.id;
         const btn = make("button","hadith-result");
@@ -1515,23 +1441,28 @@ changeLanguage(currentLanguage);
         btn.append(make("strong","",item.reference || (bookNames[selectedBook] + (number ? " · হাদিস " + number : ""))));
         btn.append(make("span","",item.arabic || item.snippet || item.text || "হাদিসটি খুলুন"));
         btn.addEventListener("click",async () => {
-          try { showHadith(await getJSON(apiBase + "/hadith/" + selectedBook + "/" + encodeURIComponent(number))); }
-          catch(e) { status.textContent = "এই হাদিসটি এখন পাওয়া যাচ্ছে না।"; }
+          status.textContent = "হাদিস খোলা হচ্ছে...";
+          try {
+            const detail = number ? await getJSON(apiBase + "/hadith/" + selectedBook + "/" + encodeURIComponent(number)) : item;
+            showHadith(detail);
+            status.textContent = "হাদিস পাওয়া গেছে।";
+          } catch (error) { status.textContent = "হাদিসটি এখন খোলা যাচ্ছে না।"; }
         });
         results.append(btn);
       });
       status.textContent = items.length + "টি ফল পাওয়া গেছে।";
-    } catch(e) {
+    } catch (error) {
       status.textContent = "এখন হাদিস আনা যাচ্ছে না। পরে আবার চেষ্টা করুন।";
-      console.error("Six-book hadith API:",e);
+      console.error("Six-book hadith API:",error);
     }
   }
-  buttons.forEach(btn => btn.addEventListener("click",() => openBook(btn.dataset.book)));
-  document.getElementById("sixBookBack").addEventListener("click",() => {
-    reader.hidden = true; grid.hidden = false; chapters.hidden = false;
-    hadiths.hidden = true; selectedBook = "";
-    status.textContent = "পড়ার জন্য একটি গ্রন্থ নির্বাচন করুন।";
-  });
+  buttons.forEach(btn => btn.addEventListener("click",() => {
+    selectedBook = btn.dataset.book;
+    buttons.forEach(item => item.classList.toggle("active",item === btn));
+    status.textContent = bookNames[selectedBook] + " নির্বাচন করা হয়েছে। এখন হাদিস নম্বর বা আরবি শব্দ লিখুন।";
+    results.replaceChildren();
+    search.focus();
+  }));
   document.getElementById("sixBookSearchBtn").addEventListener("click",searchBooks);
   search.addEventListener("keydown",e => { if (e.key === "Enter") searchBooks(); });
 })();
