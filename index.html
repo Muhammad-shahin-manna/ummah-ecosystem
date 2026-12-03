@@ -688,29 +688,36 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
 .tasbih-progress,.tasbih-final span {color:#e3e8f0}
 
 
-/* Hadith library - first UI stage */
+/* Hadith library - refreshed search-first design */
 .hadith-mode .hero,.hadith-mode .container:not(#hadith-reader),.hadith-mode footer {display:none!important}
 .hadith-mode #hadith-reader {display:block!important}
 #hadith-reader[hidden] {display:none!important}
-.hadith-box {max-width:900px;margin:24px auto;padding:20px;background:#fff;border:1px solid #e4e7ed;border-radius:18px;box-shadow:0 8px 28px rgba(20,35,60,.06)}
-.hadith-box h2 {color:#17243b;margin-bottom:6px}
+.hadith-mode {background:#f1f4f8!important}
+.hadith-mode #hadith-reader {width:100%;max-width:none;margin:0;padding:26px 16px 50px;background:linear-gradient(145deg,#edf1f6 0%,#f8f9fb 48%,#e9eef5 100%);min-height:100vh}
+.hadith-box {max-width:900px;margin:0 auto;padding:24px;background:#fff;border:1px solid #dce3ed;border-radius:22px;box-shadow:0 14px 40px rgba(23,36,59,.09)}
+.hadith-box h2 {color:#17243b;margin:4px 0 6px;font-size:25px}
 .hadith-subtitle,.hadith-status,.hadith-source {color:#667085;font-size:13px}
-.hadith-controls {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-.hadith-controls input,.hadith-controls select {width:100%;min-width:0;padding:12px;border:1px solid #d9dee8;border-radius:11px;background:#fff;color:#17243b;font:inherit}
-.hadith-back {padding:8px 15px;border:1px solid #17243b;border-radius:20px;background:#fff;color:#17243b;font:inherit;cursor:pointer;margin-bottom:12px}
+.hadith-controls {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.hadith-search-label,.hadith-category-label {display:block;color:#344054;font-size:13px;font-weight:700;margin:14px 0 7px}
+.hadith-controls input,.hadith-controls select {width:100%;min-width:0;min-height:49px;padding:13px 14px;border:1px solid #cbd5e1;border-radius:13px;background:#f8fafc;color:#17243b;font:inherit;outline:none}
+.hadith-controls input:focus,.hadith-controls select:focus {border-color:#647995;box-shadow:0 0 0 3px rgba(100,121,149,.13);background:#fff}
+#hadithSearch {background:#fff;border:1.5px solid #aebbd0;font-size:15px}
+#hadithSearch::placeholder {color:#8792a3}
+#hadithSearchButton {max-width:220px;margin:4px 0 12px}
+.hadith-back {padding:9px 15px;border:1px solid #cbd5e1;border-radius:22px;background:#f8fafc;color:#17243b;font:inherit;cursor:pointer;margin-bottom:12px}
 .hadith-notice {padding:14px;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;color:#344054;font-size:13px;line-height:1.8}
 .hadith-source a {color:#17243b}
-@media(max-width:600px){.hadith-controls{grid-template-columns:1fr}.hadith-box{padding:15px}}
-.hadith-results{display:grid;gap:9px;margin:14px 0}
-.hadith-result{width:100%;padding:13px 14px;text-align:right;border:1px solid #e1e5ec;border-radius:12px;background:#fff;color:#17243b;font:inherit;cursor:pointer}
-.hadith-result strong{display:block;text-align:left;font-size:12px;color:#667085;margin-bottom:5px}
-.hadith-result:hover{border-color:#9aa8bd;background:#f8fafc}
-.hadith-more{width:100%;padding:11px;border:1px solid #17243b;border-radius:11px;background:#17243b;color:#fff;font:inherit;cursor:pointer}
-.hadith-detail{margin-top:18px;padding:17px;border:1px solid #dce2eb;border-radius:14px;background:#fbfcfe}
-.hadith-detail h3{font-size:17px;color:#17243b;margin-bottom:12px}
-.hadith-arabic{direction:rtl;text-align:right;font-size:25px;line-height:2.1;color:#17243b;margin:14px 0}
+@media(max-width:600px){.hadith-mode #hadith-reader{padding:14px 10px 36px}.hadith-controls{grid-template-columns:1fr}.hadith-box{padding:17px;border-radius:17px}#hadithSearchButton{max-width:none}}
+.hadith-results{display:grid;gap:10px;margin:14px 0}
+.hadith-result{width:100%;padding:15px;text-align:right;border:1px solid #dfe5ee;border-radius:14px;background:#f7f9fc;color:#17243b;font:inherit;cursor:pointer}
+.hadith-result strong{display:block;text-align:left;font-size:12px;color:#667085;margin-bottom:6px}
+.hadith-result:hover{border-color:#9aa8bd;background:#eef2f7}
+.hadith-more{width:100%;padding:12px;border:1px solid #17243b;border-radius:12px;background:#17243b;color:#fff;font:inherit;cursor:pointer}
+.hadith-detail{margin-top:18px;padding:19px;border:1px solid #dce2eb;border-radius:16px;background:#f8fafc}
+.hadith-detail h3{font-size:18px;color:#17243b;margin-bottom:12px}
+.hadith-arabic{direction:rtl;text-align:right;font-size:25px;line-height:2.1;color:#17243b;margin:14px 0;padding:16px;background:#eef2f7;border-radius:13px}
 .hadith-bengali{font-size:16px;line-height:2;color:#252b36;white-space:pre-wrap}
-.hadith-meta{font-size:12px;line-height:1.8;color:#667085;margin-top:13px;border-top:1px solid #e3e7ee;padding-top:10px}
+.hadith-meta{font-size:12px;line-height:1.8;color:#667085;margin-top:13px;border-top:1px solid #e3e7ee;padding-top:10px;white-space:pre-line}
 .hadith-note{font-size:12px;color:#667085;line-height:1.8;margin-top:12px}
 .hadith-detail[hidden],.hadith-results[hidden]{display:none!important}
 
@@ -815,13 +822,15 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
     <button class="hadith-back" id="hadithBack" type="button">← সেবাসমূহে ফিরে যান</button>
     <h2>হাদিস লাইব্রেরি</h2>
     <p class="hadith-subtitle">আরবি মূল ও বাংলা অনুবাদ · বিষয়ভিত্তিক নির্ভরযোগ্য হাদিস</p>
+    <label class="hadith-search-label" for="hadithSearch">⌕ হাদিস খুঁজুন</label>
     <div class="hadith-controls">
+      <input id="hadithSearch" type="search" placeholder="বাংলা / আরবি শব্দ বা হাদিস আইডি লিখুন" autocomplete="off">
       <select id="hadithCategory" aria-label="হাদিসের বিষয় নির্বাচন">
         <option value="">বিষয়ের তালিকা লোড হচ্ছে...</option>
       </select>
-      <input id="hadithSearch" type="search" placeholder="সব হাদিসে বাংলা/আরবি শব্দ খুঁজুন">
     </div>
-    <button id="hadithSearchButton" class="hadith-more" type="button">হাদিস খুঁজুন</button>
+    <button id="hadithSearchButton" class="hadith-more" type="button">খুঁজুন</button>
+    <label class="hadith-category-label" for="hadithCategory">বিষয় অনুযায়ী হাদিস দেখুন</label>
     <p class="hadith-status" id="hadithStatus" role="status">বাংলা হাদিসের তালিকা লোড হচ্ছে...</p>
     <div id="hadithResults" class="hadith-results"></div>
     <button id="hadithMore" class="hadith-more" type="button" hidden>আরও হাদিস দেখুন</button>
