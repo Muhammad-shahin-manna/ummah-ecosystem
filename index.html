@@ -787,6 +787,53 @@ nav a:hover {color:#087442 !important}
 .social-links a {color:#145c38 !important;border-color:#a8cdb3 !important}
 footer {background:#0b472d !important;color:#e9f4ec !important;border-top:1px solid #0b472d !important}
 
+
+/* Prayer dashboard */
+.prayer-panel,.prayer-rakats {
+  max-width:900px;margin:0 auto 18px;padding:20px;
+  background:#fff;border:1px solid #c7ddce;border-radius:18px;
+  box-shadow:0 8px 24px rgba(20,82,48,.07);
+}
+.prayer-panel label {display:block;color:#14583d;font-weight:600;margin-bottom:7px}
+#prayerDistrict {
+  width:100%;padding:12px;border:1px solid #a9cbb3;border-radius:11px;
+  background:#f7fbf8;color:#174b30;font:inherit;
+}
+.prayer-date {text-align:center;color:#607568;font-size:13px;margin:12px 0}
+.prayer-next {
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:17px;margin:10px 0 16px;border-radius:14px;
+  color:#fff;background:linear-gradient(135deg,#176b43,#0b472d);
+}
+.prayer-next span {font-size:13px;opacity:.9}
+.prayer-next strong {font-size:21px}
+.prayer-next b {font-size:27px;letter-spacing:2px}
+.prayer-times-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.prayer-times-grid div {
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:12px 5px;border:1px solid #dce9df;border-radius:11px;
+  background:#f7fbf8;color:#285943;font-size:13px
+}
+.prayer-times-grid strong {font-size:16px;color:#0b5a37}
+.prayer-source,.prayer-error {font-size:11px;color:#738579;text-align:center;margin-top:12px}
+.prayer-error {color:#a33;min-height:18px}
+.prayer-rakats h3 {color:#14583d;font-size:19px;margin-bottom:12px}
+.rakat-row {
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  padding:11px 0;border-bottom:1px solid #e5eee7;font-size:13px
+}
+.rakat-row b {width:58px;color:#14583d}
+.rakat-row span,.rakat-row strong,.rakat-row small {
+  padding:4px 9px;border-radius:20px;background:#edf6ef;color:#285943;font-size:12px
+}
+.rakat-row strong {background:#176344;color:#fff}
+.rakat-note {font-size:11px;color:#738579;margin-top:13px;line-height:1.8}
+@media(max-width:600px) {
+  .prayer-panel,.prayer-rakats {padding:14px}
+  .prayer-times-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .prayer-next b {font-size:24px}
+}
+
 </style>
 </head>
 
@@ -810,6 +857,40 @@ footer {background:#0b472d !important;color:#e9f4ec !important;border-top:1px so
   <h1>Ummah Ecosystem</h1>
   <p data-bn="ইসলামিক জ্ঞান, শিক্ষা এবং প্রয়োজনীয় ডিজিটাল সেবার একটি আধুনিক সমন্বিত প্ল্যাটফর্ম।" data-en="A modern integrated platform for Islamic knowledge, education and essential digital services.">ইসলামিক জ্ঞান, শিক্ষা এবং প্রয়োজনীয় ডিজিটাল সেবার একটি আধুনিক সমন্বিত প্ল্যাটফর্ম।</p>
   <a href="#services" class="hero-btn" data-bn="সেবাগুলো দেখুন" data-en="Explore Services">সেবাগুলো দেখুন</a>
+</section>
+
+
+<section class="container" id="prayer-dashboard">
+  <div class="section-heading">
+    <h2 data-bn="আজকের নামাজের সময়" data-en="Today's Prayer Times">আজকের নামাজের সময়</h2>
+    <p data-bn="নিজের জেলা নির্বাচন করে সময় ও পরবর্তী নামাজের কাউন্টডাউন দেখুন" data-en="Choose your district to see prayer times and the next-prayer countdown">নিজের জেলা নির্বাচন করে সময় ও পরবর্তী নামাজের কাউন্টডাউন দেখুন</p>
+  </div>
+  <div class="prayer-panel">
+    <label for="prayerDistrict" data-bn="আপনার জেলা" data-en="Your district">আপনার জেলা</label>
+    <select id="prayerDistrict"><option value="23.8103,90.4125">ঢাকা</option></select>
+    <p id="prayerDate" class="prayer-date">সময়সূচি লোড হচ্ছে…</p>
+    <div class="prayer-next">
+      <span data-bn="পরবর্তী নামাজ" data-en="Next prayer">পরবর্তী নামাজ</span>
+      <strong id="nextPrayerName">—</strong>
+      <b id="prayerCountdown">--:--:--</b>
+    </div>
+    <div class="prayer-times-grid" id="prayerTimesGrid">
+      <div>ফজর <strong>—</strong></div><div>যোহর <strong>—</strong></div>
+      <div>আসর <strong>—</strong></div><div>মাগরিব <strong>—</strong></div>
+      <div>ইশা <strong>—</strong></div>
+    </div>
+    <p class="prayer-source">সময়: AlAdhan Prayer Times API · গণনা পদ্ধতি: Karachi · হানাফি আসর</p>
+    <p id="prayerError" class="prayer-error" role="status"></p>
+  </div>
+  <div class="prayer-rakats">
+    <h3 data-bn="পাঁচ ওয়াক্ত নামাজের রাকাত" data-en="Rakats in the five daily prayers">পাঁচ ওয়াক্ত নামাজের রাকাত</h3>
+    <div class="rakat-row"><b>ফজর</b><span>২ সুন্নত</span><strong>২ ফরজ</strong></div>
+    <div class="rakat-row"><b>যোহর</b><span>৪ সুন্নত</span><strong>৪ ফরজ</strong><span>২ সুন্নত</span><small>২ নফল</small></div>
+    <div class="rakat-row"><b>আসর</b><span>৪ সুন্নত (গায়রে মুয়াক্কাদা)</span><strong>৪ ফরজ</strong></div>
+    <div class="rakat-row"><b>মাগরিব</b><strong>৩ ফরজ</strong><span>২ সুন্নত</span><small>২ নফল</small></div>
+    <div class="rakat-row"><b>ইশা</b><span>৪ সুন্নত (গায়রে মুয়াক্কাদা)</span><strong>৪ ফরজ</strong><span>২ সুন্নত</span><small>৩ বিতর + ২ নফল</small></div>
+    <p class="rakat-note">নোট: এটি বাংলাদেশে প্রচলিত হানাফি পদ্ধতির একটি সাধারণ তালিকা। সুন্নত/নফল রাকাতের আমল ও শ্রেণিবিভাগে মতভেদ থাকতে পারে। ফরজ রাকাত আলাদা করে দেখানো হয়েছে।</p>
+  </div>
 </section>
 
 <section class="container">
@@ -919,5 +1000,81 @@ changeLanguage(currentLanguage);
 </script>
 
 </script>
+
+<script>
+(() => {
+  const districts = [
+    ["ঢাকা","23.8103,90.4125"],["গাজীপুর","24.0023,90.4264"],["নারায়ণগঞ্জ","23.6238,90.5000"],["নরসিংদী","23.9229,90.7177"],["মুন্সিগঞ্জ","23.5422,90.5305"],["মানিকগঞ্জ","23.8644,90.0047"],["ফরিদপুর","23.6070,89.8429"],["গোপালগঞ্জ","23.0051,89.8266"],["মাদারীপুর","23.1641,90.1897"],["রাজবাড়ী","23.7574,89.6445"],["শরীয়তপুর","23.2423,90.4348"],["কিশোরগঞ্জ","24.4449,90.7766"],["টাঙ্গাইল","24.2513,89.9167"],
+    ["চট্টগ্রাম","22.3569,91.7832"],["কক্সবাজার","21.4272,92.0058"],["কুমিল্লা","23.4607,91.1809"],["ব্রাহ্মণবাড়িয়া","23.9571,91.1119"],["চাঁদপুর","23.2333,90.6712"],["ফেনী","23.0159,91.3976"],["লক্ষ্মীপুর","22.9447,90.8282"],["নোয়াখালী","22.8696,91.0995"],["রাঙ্গামাটি","22.7324,92.2985"],["খাগড়াছড়ি","23.1193,91.9847"],["বান্দরবান","22.1953,92.2184"],
+    ["রাজশাহী","24.3745,88.6042"],["নাটোর","24.4206,89.0000"],["নওগাঁ","24.7936,88.9318"],["চাঁপাইনবাবগঞ্জ","24.5965,88.2775"],["পাবনা","24.0064,89.2372"],["সিরাজগঞ্জ","24.4534,89.7007"],["বগুড়া","24.8465,89.3778"],["জয়পুরহাট","25.0968,89.0227"],
+    ["রংপুর","25.7439,89.2752"],["কুড়িগ্রাম","25.8054,89.6362"],["গাইবান্ধা","25.3288,89.5281"],["লালমনিরহাট","25.9165,89.4532"],["নীলফামারী","25.9318,88.8560"],["দিনাজপুর","25.6279,88.6332"],["ঠাকুরগাঁও","26.0337,88.4617"],["পঞ্চগড়","26.3411,88.5542"],
+    ["খুলনা","22.8456,89.5403"],["যশোর","23.1664,89.2081"],["সাতক্ষীরা","22.7185,89.0705"],["বাগেরহাট","22.6516,89.7859"],["নড়াইল","23.1725,89.5127"],["মাগুরা","23.4873,89.4199"],["ঝিনাইদহ","23.5448,89.1539"],["কুষ্টিয়া","23.9013,89.1205"],["চুয়াডাঙ্গা","23.6402,88.8418"],["মেহেরপুর","23.7622,88.6318"],
+    ["বরিশাল","22.7010,90.3535"],["ভোলা","22.6859,90.6482"],["পটুয়াখালী","22.3596,90.3299"],["বরগুনা","22.1592,90.1266"],["ঝালকাঠি","22.6406,90.1987"],["পিরোজপুর","22.5841,89.9720"],
+    ["সিলেট","24.8949,91.8687"],["মৌলভীবাজার","24.4829,91.7774"],["হবিগঞ্জ","24.3745,91.4155"],["সুনামগঞ্জ","25.0658,91.3950"],
+    ["ময়মনসিংহ","24.7471,90.4203"],["জামালপুর","24.9375,89.9372"],["শেরপুর","25.0204,90.0152"],["নেত্রকোনা","24.8700,90.7278"]
+  ];
+  const select = document.getElementById("prayerDistrict");
+  if (!select) return;
+  select.innerHTML = districts.map(([name,coords]) => '<option value="' + coords + '">' + name + '</option>').join("");
+  const saved = localStorage.getItem("ummahPrayerDistrict") || "25.8054,89.6362";
+  select.value = saved;
+  const names = {Fajr:"ফজর",Dhuhr:"যোহর",Asr:"আসর",Maghrib:"মাগরিব",Isha:"ইশা"};
+  const englishNames = {Fajr:"Fajr",Dhuhr:"Dhuhr",Asr:"Asr",Maghrib:"Maghrib",Isha:"Isha"};
+  let todayTimes = null;
+  let loading = false;
+  const grid = document.getElementById("prayerTimesGrid");
+  const dateEl = document.getElementById("prayerDate");
+  const errorEl = document.getElementById("prayerError");
+  function cleanTime(v) { return String(v || "").split(" ")[0].slice(0,5); }
+  function makeDate(hhmm, dayOffset) {
+    const [h,m] = hhmm.split(":").map(Number);
+    const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + dayOffset); d.setHours(h,m,0,0); return d;
+  }
+  function tick() {
+    if (!todayTimes) return;
+    const now = new Date();
+    const order = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+    let upcoming = null;
+    for (const key of order) {
+      const at = makeDate(cleanTime(todayTimes[key]),0);
+      if (at > now) { upcoming = {key,at}; break; }
+    }
+    if (!upcoming) upcoming = {key:"Fajr",at:makeDate(cleanTime(todayTimes.Fajr),1)};
+    const ms = Math.max(0,upcoming.at-now);
+    const hours = String(Math.floor(ms/3600000)).padStart(2,"0");
+    const mins = String(Math.floor(ms%3600000/60000)).padStart(2,"0");
+    const secs = String(Math.floor(ms%60000/1000)).padStart(2,"0");
+    document.getElementById("nextPrayerName").textContent = names[upcoming.key] + " (" + englishNames[upcoming.key] + ")";
+    document.getElementById("prayerCountdown").textContent = hours+":"+mins+":"+secs;
+  }
+  async function loadTimes() {
+    if (loading) return;
+    loading = true; errorEl.textContent = ""; dateEl.textContent = "নামাজের সময় লোড হচ্ছে…";
+    const [lat,lon] = select.value.split(",");
+    try {
+      const url = "https://api.aladhan.com/v1/timings?latitude="+lat+"&longitude="+lon+"&method=1&school=1";
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("API response");
+      const json = await response.json();
+      if (json.code !== 200 || !json.data?.timings) throw new Error("No prayer data");
+      todayTimes = json.data.timings;
+      const order = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+      grid.innerHTML = order.map(key => '<div>'+names[key]+'<strong>'+cleanTime(todayTimes[key])+'</strong></div>').join("");
+      const g = json.data.date?.gregorian?.date || "";
+      const h = json.data.date?.hijri?.date || "";
+      dateEl.textContent = (g ? "তারিখ: "+g : "") + (h ? "  ·  হিজরি: "+h : "");
+      tick();
+    } catch (e) {
+      todayTimes = null;
+      errorEl.textContent = "সময় লোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার জেলা নির্বাচন করুন।";
+      dateEl.textContent = "নামাজের সময় পাওয়া যায়নি";
+    } finally { loading = false; }
+  }
+  select.addEventListener("change", () => { localStorage.setItem("ummahPrayerDistrict",select.value); loadTimes(); });
+  loadTimes();
+  setInterval(tick,1000);
+})();
+</script>
+
 </body>
 </html>
