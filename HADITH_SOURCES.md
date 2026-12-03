@@ -217,3 +217,44 @@ References:
 - Licence model (linked from the same page): https://i-muslim.com/ur/downloads
 - Example upstream Arabic source linked for Bukhari: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari.min.json
 - Existing upstream provenance issues: https://github.com/fawazahmed0/hadith-api/issues/129 and https://github.com/fawazahmed0/hadith-api/issues/138
+
+
+### New candidate: Open-Hadith-Data / Islam Ware files — explicit database licences, but upstream file-rights chain is unclear
+
+Repositories:
+- Open-Hadith-Data: https://github.com/mhashim6/Open-Hadith-Data
+- Original-file mirror: https://github.com/ceefour/hadith-islamware
+
+Reviewed on 3 December 2026:
+- Open-Hadith-Data README says it contains all six planned collections, plus Muwatta Malik, Musnad Ahmad, and Sunan al-Darimi. It provides Arabic with diacritics and a separate unvocalized text file; its README also describes an elaboration/commentary column. This project must exclude elaboration/commentary unless separately cleared.
+- Open-Hadith-Data's LICENSE explicitly applies the Open Database License (ODbL 1.0) to the database and the Database Contents License (DbCL 1.0) to rights in individual database contents. These are real, identifiable licences, not just a repository's software licence. ODbL has attribution/share-alike obligations for adapted databases; the exact obligations must be followed if this dataset is ever used.
+- However, its README points to the original ceefour/hadith-islamware repository as the source of the CSV files. That repository's README says the files are a Hadith database from Islam Ware, gives “Copyright (C) 2006-2014 Islam Ware,” and says they were provided for preservation purposes. The mirror repository has an Unlicense text, but the README does not establish that the person who uploaded it owned Islam Ware's rights or was authorized to dedicate the underlying database/text to the public domain.
+- The upstream Islam Ware downloads URL is listed as the original source, but no clear, independently verifiable grant from Islam Ware for redistribution of these exact six digital editions was found in this review.
+- The ODbL/DbCL licence from the later Open-Hadith-Data project is a meaningful licence statement for the database compilation and contents to the extent its publisher had rights to grant them. It cannot by itself resolve possible third-party rights retained by Islam Ware or prove the uploader had authority to relicense the source files.
+- The README describes the files as containing hadith plus elaboration. Do not import the elaboration column, editorial material, or unverified numbering. The repository's statement that it includes the six books does not independently verify accuracy, completeness, or standard hadith numbering.
+
+Decision: not approved for publication yet. This is a genuinely different data lineage from fawazahmed0 and is worth following up, but the chain from Islam Ware to the preservation mirror to Open-Hadith-Data needs written clarification. Ask Islam Ware (or the verified rights holder) to confirm that the exact six Arabic digital collections may be redistributed, and ask the Open-Hadith-Data maintainer to confirm the scope of its ODbL/DbCL grant and any upstream permission. If rights are confirmed, use Arabic text only, exclude elaboration and all translations, follow ODbL/DbCL attribution/share-alike terms, and independently validate sample texts and numbering before import.
+
+References:
+- Open-Hadith-Data README: https://github.com/mhashim6/Open-Hadith-Data
+- Open-Hadith-Data ODbL/DbCL licence: https://github.com/mhashim6/Open-Hadith-Data/blob/master/LICENSE
+- Islam Ware mirror README and copyright attribution: https://github.com/ceefour/hadith-islamware
+- Islam Ware mirror licence file: https://github.com/ceefour/hadith-islamware/blob/master/LICENSE
+- Independent source/rights caution and Wikisource note: https://everyapp.pro/hadith
+
+### Alternative: Arabic Wikisource — CC BY-SA 4.0 for contributed text, but incomplete/edition-specific
+
+Source example and licence description: https://www.halalcalculator.com/hadith/
+
+Reviewed on 3 December 2026:
+- HalalCalculator states that its Arabic chapters are loaded from Arabic Wikisource and identifies the Wikisource contributors' material as CC BY-SA 4.0. It says the source text is displayed as supplied, with the chapter links preserving that source edition.
+- This is a distinct licensing route from the fawazahmed0 JSON family. For material actually contributed to Wikisource under CC BY-SA 4.0, reuse is possible if attribution and ShareAlike conditions are followed. Adapted material must retain the applicable licence; do not mix it into a proprietary-only dataset without checking compatibility.
+- The same page warns that the Wikisource edition has not been independently checked by the site, its chapter index may be incomplete, and numbering differs between editions. It does not claim collection-wide completeness or scholarly certification.
+- This route therefore may be suitable for carefully attributed, individually checked Arabic excerpts or chapters where the exact Wikisource page and edition are recorded. It is not yet a safe source for bulk-populating all six collections or claiming canonical numbering.
+
+Decision: conditional candidate for limited, source-linked Arabic material only; not approved for a complete six-book import. Before use, inspect each target collection's actual Arabic Wikisource coverage, identify the exact edition/page and contributor licence, preserve attribution and CC BY-SA notices, and verify every displayed hadith number against the same edition. Do not use any HadeethEnc material or translation.
+
+References:
+- HalalCalculator source/edition and licence notes: https://www.halalcalculator.com/hadith/
+- Arabic Wikisource: https://ar.wikisource.org/
+- Creative Commons Attribution-ShareAlike 4.0: https://creativecommons.org/licenses/by-sa/4.0/
