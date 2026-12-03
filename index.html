@@ -810,11 +810,13 @@ footer {background:#0b472d !important;color:#e9f4ec !important;border-top:1px so
 .prayer-next b {font-size:27px;letter-spacing:2px}
 .prayer-times-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .prayer-times-grid div {
-  display:flex;flex-direction:column;align-items:center;gap:4px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;
   padding:12px 5px;border:1px solid #dce9df;border-radius:11px;
   background:#f7fbf8;color:#285943;font-size:13px
 }
-.prayer-times-grid strong {font-size:16px;color:#0b5a37}
+.prayer-time-card b {font-size:14px;color:#14583d}
+.prayer-time-card strong {font-size:15px;color:#0b5a37}
+.prayer-time-card span {font-size:11px;color:#687d70}
 .prayer-source,.prayer-error {font-size:11px;color:#738579;text-align:center;margin-top:12px}
 .prayer-error {color:#a33;min-height:18px}
 .prayer-rakats h3 {color:#14583d;font-size:19px;margin-bottom:12px}
@@ -875,9 +877,11 @@ footer {background:#0b472d !important;color:#e9f4ec !important;border-top:1px so
       <b id="prayerCountdown">--:--:--</b>
     </div>
     <div class="prayer-times-grid" id="prayerTimesGrid">
-      <div>ফজর <strong>—</strong></div><div>যোহর <strong>—</strong></div>
-      <div>আসর <strong>—</strong></div><div>মাগরিব <strong>—</strong></div>
-      <div>ইশা <strong>—</strong></div>
+      <div class="prayer-time-card"><b>ফজর</b><strong>শুরু —</strong><span>শেষ —</span></div>
+      <div class="prayer-time-card"><b>যোহর</b><strong>শুরু —</strong><span>শেষ —</span></div>
+      <div class="prayer-time-card"><b>আসর</b><strong>শুরু —</strong><span>শেষ —</span></div>
+      <div class="prayer-time-card"><b>মাগরিব</b><strong>শুরু —</strong><span>শেষ —</span></div>
+      <div class="prayer-time-card"><b>এশা</b><strong>শুরু —</strong><span>শেষ —</span></div>
     </div>
     <p class="prayer-source">সময়: AlAdhan Prayer Times API · গণনা পদ্ধতি: Karachi · হানাফি আসর</p>
     <p id="prayerError" class="prayer-error" role="status"></p>
@@ -1058,8 +1062,13 @@ changeLanguage(currentLanguage);
       const json = await response.json();
       if (json.code !== 200 || !json.data?.timings) throw new Error("No prayer data");
       todayTimes = json.data.timings;
-      const order = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
-      grid.innerHTML = order.map(key => '<div>'+names[key]+'<strong>'+cleanTime(todayTimes[key])+'</strong></div>').join("");
+      const prayerRows = [
+        ["Fajr","Sunrise"],["Dhuhr","Asr"],["Asr","Maghrib"],["Maghrib","Isha"],["Isha","Fajr"]
+      ];
+      grid.innerHTML = prayerRows.map(([key,endKey],index) => {
+        const endTime = cleanTime(todayTimes[endKey]);
+        return '<div class="prayer-time-card"><b>'+names[key]+'</b><strong>শুরু '+cleanTime(todayTimes[key])+'</strong><span>শেষ '+endTime+(key==="Isha" ? " (পরদিন)" : "")+'</span></div>';
+      }).join("");
       const g = json.data.date?.gregorian?.date || "";
       const h = json.data.date?.hijri?.date || "";
       dateEl.textContent = (g ? "তারিখ: "+g : "") + (h ? "  ·  হিজরি: "+h : "");
