@@ -104,3 +104,14 @@ A review of public issues in the cited upstream repository found that the proven
 - Issue #140 concerns a formatting defect in an English Muslim record; it is not evidence about Arabic text accuracy, but it shows that records can contain data-quality defects.
 
 These issue discussions do not prove that redistribution is prohibited. They do mean that the upstream source edition and rights chain are not sufficiently documented for this project's standard. CTAN's Public Domain declaration is useful evidence about the package distributor's stated status for its `.def` files, but the upstream provenance questions remain unresolved. Keep all six collections on hold; do not bulk import or publish until the actual archive contents, source edition, and redistribution basis are established. Do not use English translations or grades.
+
+
+## Alternative-source review (3 December 2026)
+
+A search for alternative reusable Arabic data did not identify an independent six-book corpus with sufficiently documented edition-level provenance and redistribution rights.
+
+- The API documentation at sahih-al-bukhari.com describes a curated dataset based largely on the same fawazahmed0/hadith-api source. It explicitly excludes records where licensing/source is unclear (419 records across the six collections in the version described) and distinguishes usable Arabic from English translations. This is useful evidence that individual records need filtering, but its documentation does not itself grant Ummah Ecosystem permission to republish its API output. Do not copy its records or API data without reviewing its own terms and source permissions.
+- i-muslim's downloads page also attributes Arabic editions to the same upstream hadith-api and labels the Arabic public domain, while distinguishing third-party translations as proprietary. It does not independently identify the printed/digital source edition for each collection; therefore it does not resolve the provenance gap.
+- Other discovered datasets either reuse the same upstream sources, have unclear or non-commercial-only terms, or do not provide adequate per-edition source details. Do not assume that a dataset described as “open” or “public domain” has cleared the rights of all included source texts.
+
+Decision: no alternative source is approved for bulk import at this time. Continue to keep the six-book reader as a placeholder. A future candidate must provide (1) the exact source edition for each collection, (2) a clear redistribution grant or public-domain basis covering the actual digitized text, (3) numbering and chapter metadata that can be checked against recognized editions, and (4) a way to exclude any separately copyrighted translations and annotations.
