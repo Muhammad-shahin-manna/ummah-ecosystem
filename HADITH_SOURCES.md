@@ -1,53 +1,38 @@
 # Hadith data sources and licensing review
 
-This note records the publication checks for the Ummah Ecosystem Hadith section. It is not legal advice.
+This document tracks source, edition, and reuse checks for the Ummah Ecosystem Hadith section. It is not legal advice.
 
 ## Current publication status
 
-The Hadith page is temporarily showing a licensing-review notice. The previous implementation fetched both `ben-*` Bengali editions and `ara-*` Arabic editions from the fawazahmed0 Hadith API and described both as covered by the Unlicense. That blanket statement was not sufficiently supported, so the live page no longer displays those records until the rights for each edition are confirmed.
+The Hadith section currently displays the names of the six planned collections only. It does not publish copied hadith records, translations, grades, or commentary. This is intentional: no bulk dataset will be enabled until the source and redistribution permission for each edition and translation are confirmed.
 
 ## Sources reviewed
-
-### HadeethEnc (Bengali)
-
-Website: https://hadeethenc.com/bn/
-
-Its published terms allow downloading and republishing its translations only if:
-- the content is not modified, added to, or deleted from;
-- HadeethEnc and the publisher are clearly credited;
-- the version number and transcript information are retained;
-- translations are kept up to date with the latest version;
-- notes about translations are reported to the source; and
-- inappropriate advertisements are not shown with the hadith content.
-
-This is a curated hadith encyclopedia, not a complete Bengali translation of all six major collections. Use only records actually supplied by HadeethEnc and comply with all of its conditions.
 
 ### HadithBD
 
 Website: https://www.hadithbd.com/
 
-HadithBD states that ordinary reading, learning, and sharing individual hadith for dawah are permitted, but copying, scraping, or downloading whole books, chapters, or large amounts of its digital data for websites, apps, APIs, datasets, software, or public repositories requires its written permission. Therefore, do not use its Bengali translation dataset in this app without written permission.
+HadithBD states that copying, scraping, or downloading whole books, chapters, or large amounts of its digital data for websites, apps, APIs, datasets, software, public repositories, or print requires written permission. Do not use its digital dataset in this project unless written permission is obtained.
 
-### fawazahmed0/hadith-api
+### Sunnah.com
 
-Repository: https://github.com/fawazahmed0/hadith-api
+Website: https://sunnah.com/
 
-The project provides multiple language editions, but the existence of a repository-level open-source licence is not by itself proof that every included translation or digitized edition can be redistributed. Confirm the source and redistribution rights for each specific edition, especially Bengali, before enabling it. Do not label all Arabic and Bengali content as Unlicense without edition-level evidence.
+Sunnah.com states that scraping and mass reproduction of entire books or collections on other websites are not permitted. Its terms allow reproducing individual hadith or selected excerpts for teaching and presentation purposes. Sunnah.com provides an API for a portion of its data; an API key is required. Request the key and obtain the applicable written terms before integrating, caching, or republishing API records. Do not use scraping or bulk-copying as a substitute for API permission.
 
-### Sunnah.com API
+### Digitized Arabic editions and open-data repositories
 
-Developer information: https://sunnah.com/developers
-
-Sunnah.com says its API provides access to a portion of its data and requires an API key. Request access and review the applicable terms before integration or redistribution.
+A repository's software licence does not automatically prove that every included digitized book, Arabic text edition, database, or translation can be redistributed. For each proposed collection edition, identify the underlying printed edition or publisher, check the rights attached to the digitized text and database, and retain evidence of permission or a clearly applicable open licence. Do not make a blanket licence claim for all records in a repository.
 
 ## Requirements before enabling the six-book reader
 
-- Confirm the source and redistribution licence/permission for each Arabic edition.
-- Confirm the translator, publisher, and reuse permission for each Bengali translation.
-- Keep the original collection name, hadith number, edition/numbering note, and source attribution with every record.
-- Do not scrape or bulk-copy content from a website whose terms prohibit it.
-- If permission is limited to unchanged text or excludes ads/commercial use, implement those limits in the app.
-- Keep a record of the source URL, edition/version, licence/permission, and date checked.
+- Verify the Arabic text source and redistribution rights for each collection and edition.
+- Verify the Bengali translator, publisher, edition, and permission for each translation.
+- Preserve the original collection name, book/chapter reference, hadith number, edition/numbering note, and source attribution.
+- Do not invent hadith text, numbers, narrator details, grades, or commentary.
+- Do not scrape or bulk-copy content where the source terms prohibit it.
+- Keep a record of the source URL, edition/version, licence or written permission, and date checked.
+- If permission has limits (for example, attribution, no modification, or no commercial use), implement those limits in the website.
 
 ## Planned collections
 
@@ -58,19 +43,16 @@ Sunnah.com says its API provides access to a portion of its data and requires an
 5. Sunan an-Nasa'i
 6. Sunan Ibn Majah
 
-
 ## Review update (3 December 2026)
 
-- The HadeethEnc Bengali site explicitly permits downloading and republishing its translations subject to the seven conditions listed above. The site also provides a content-download feature and identifies an API service for developers through IslamHouse. This makes it a suitable candidate for a later compliant integration, but the conditions must be implemented and the current version/API access details confirmed. It is a selected encyclopedia of translated Prophetic hadiths and explanations, not a complete Bengali edition of all six collections.
-- The current website now links users to HadeethEnc Bengali for selected translated hadiths rather than copying its content into Ummah Ecosystem.
-- The fawazahmed0 repository README documents API endpoints and repository licensing, while its editions metadata lists Bengali editions with author/source fields marked "Unknown" or blank. A repository-level Unlicense notice alone does not establish the provenance and redistribution rights of every included third-party text. Keep the six-book Bengali/Arabic dataset disabled until each edition's source and rights are confirmed.
-- IslamHouse lists a dedicated Hadith Encyclopedia API for developers. Contact/request the official API documentation and access conditions before implementing an API integration.
-- Sunnah.com also offers a developer API; access and applicable terms must be confirmed before use.
+- HadithBD's current notice requires written permission for large-scale digital reuse.
+- Sunnah.com's current reproduction policy does not permit scraping or mass reproduction of complete collections. Its developer page describes API access by key; obtain and review the applicable terms before integration.
+- No Bengali translation edition has yet been approved for bulk publication in this project.
+- The six-book page therefore remains a collection selector/placeholder until edition-level rights and accurate data are verified.
 
-### Review references
+## References
 
-- HadeethEnc Bengali terms and download information: https://hadeethenc.com/bn/
-- IslamHouse developer services (includes Hadith Encyclopedia API): https://s.islamhouse.com/service/tech-services/ar
-- fawazahmed0 API README: https://github.com/fawazahmed0/hadith-api
-- fawazahmed0 editions metadata: https://github.com/fawazahmed0/hadith-api/blob/1/editions.json
+- HadithBD reuse notice: https://www.hadithbd.com/
+- Sunnah.com reproduction and source notes: https://sunnah.com/about
 - Sunnah.com developer information: https://sunnah.com/developers
+- Bangladesh Copyright Office: https://copyrightoffice.gov.bd/
