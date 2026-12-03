@@ -94,6 +94,16 @@ nav a:hover {color:var(--gold)}
   padding:20px;transition:.25s;
 }
 .service-card:hover {transform:translateY(-5px);border-color:rgba(214,182,109,.5)}
+.service-open {cursor:pointer}
+.service-open:focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.service-detail {display:none;margin-top:20px;padding:20px;border:1px solid rgba(214,182,109,.35);border-radius:17px;background:rgba(255,255,255,.04)}
+.service-detail.active {display:block}
+.service-detail h3 {color:var(--gold);font-size:21px;margin-bottom:8px}
+.service-detail p {color:var(--muted);margin-bottom:12px}
+.detail-options {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+.detail-option {padding:12px;border:1px solid var(--border);border-radius:11px;background:rgba(255,255,255,.035);color:var(--text);font:inherit;text-align:left}
+.detail-note {font-size:12px;color:var(--muted);margin-top:12px}
+.tasbih-widget[hidden] {display:none}
 .service-icon {font-size:25px;display:block;margin-bottom:7px;filter:grayscale(1)}
 .service-card h3 {color:#e7ce91;font-size:16px;margin-bottom:5px}
 .service-card p {color:#b4c7bd;font-size:13px}
@@ -243,21 +253,21 @@ footer p {margin:4px}
   </div>
 
   <div class="services">
-    <div class="service-card"><span class="service-icon">📖</span><h3 data-bn="আল-কুরআন" data-en="Al-Quran">আল-কুরআন</h3><p data-bn="১১৪টি সূরা, আরবি আয়াত ও বাংলা অনুবাদ" data-en="114 Surahs, Arabic verses and Bengali translation">১১৪টি সূরা, আরবি আয়াত ও বাংলা অনুবাদ</p><a class="status" href="#quran-reader" style="text-decoration:none" data-bn="কুরআন পড়ুন" data-en="Read Quran">কুরআন পড়ুন</a></div>
+    <div class="service-card service-open" data-service="quran" role="button" tabindex="0""><span class="service-icon">📖</span><h3 data-bn="আল-কুরআন" data-en="Al-Quran">আল-কুরআন</h3><p data-bn="১১৪টি সূরা, আরবি আয়াত ও বাংলা অনুবাদ" data-en="114 Surahs, Arabic verses and Bengali translation">১১৪টি সূরা, আরবি আয়াত ও বাংলা অনুবাদ</p><a class="status" href="#quran-reader" style="text-decoration:none" data-bn="কুরআন পড়ুন" data-en="Read Quran">কুরআন পড়ুন</a></div>
 
-    <div class="service-card"><span class="service-icon">📚</span><h3 data-bn="হাদিস" data-en="Hadith">হাদিস</h3><p data-bn="সহিহ হাদিসের সংগ্রহ ও পাঠ" data-en="Authentic Hadith collection and reading">সহিহ হাদিসের সংগ্রহ ও পাঠ</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="hadith" role="button" tabindex="0""><span class="service-icon">📚</span><h3 data-bn="হাদিস" data-en="Hadith">হাদিস</h3><p data-bn="সহিহ হাদিসের সংগ্রহ ও পাঠ" data-en="Authentic Hadith collection and reading">সহিহ হাদিসের সংগ্রহ ও পাঠ</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card"><span class="service-icon">🕌</span><h3 data-bn="নামাজের সময়" data-en="Prayer Times">নামাজের সময়</h3><p data-bn="দৈনিক পাঁচ ওয়াক্ত নামাজের সময়সূচি" data-en="Daily five prayer schedules">দৈনিক পাঁচ ওয়াক্ত নামাজের সময়সূচি</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="prayer" role="button" tabindex="0""><span class="service-icon">🕌</span><h3 data-bn="নামাজের সময়" data-en="Prayer Times">নামাজের সময়</h3><p data-bn="দৈনিক পাঁচ ওয়াক্ত নামাজের সময়সূচি" data-en="Daily five prayer schedules">দৈনিক পাঁচ ওয়াক্ত নামাজের সময়সূচি</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card"><span class="service-icon">🧭</span><h3 data-bn="কিবলা নির্ণয়" data-en="Qibla Direction">কিবলা নির্ণয়</h3><p data-bn="কিবলার সঠিক দিক নির্ণয়" data-en="Find the correct Qibla direction">কিবলার সঠিক দিক নির্ণয়</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="qibla" role="button" tabindex="0""><span class="service-icon">🧭</span><h3 data-bn="কিবলা নির্ণয়" data-en="Qibla Direction">কিবলা নির্ণয়</h3><p data-bn="কিবলার সঠিক দিক নির্ণয়" data-en="Find the correct Qibla direction">কিবলার সঠিক দিক নির্ণয়</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card"><span class="service-icon">🤲</span><h3 data-bn="দোয়া ও যিকির" data-en="Dua & Dhikr">দোয়া ও যিকির</h3><p data-bn="দৈনন্দিন দোয়া ও সকাল-সন্ধ্যার যিকির" data-en="Daily duas and morning-evening dhikr">দৈনন্দিন দোয়া ও সকাল-সন্ধ্যার যিকির</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="dua" role="button" tabindex="0""><span class="service-icon">🤲</span><h3 data-bn="দোয়া ও যিকির" data-en="Dua & Dhikr">দোয়া ও যিকির</h3><p data-bn="দৈনন্দিন দোয়া ও সকাল-সন্ধ্যার যিকির" data-en="Daily duas and morning-evening dhikr">দৈনন্দিন দোয়া ও সকাল-সন্ধ্যার যিকির</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card tasbih-service">
+    <div class="service-card service-open" data-service="tasbih" role="button" tabindex="0" tasbih-service">
       <span class="service-icon">📿</span>
       <h3 data-bn="ডিজিটাল তাসবিহ" data-en="Digital Tasbih">ডিজিটাল তাসবিহ</h3>
       <p data-bn="প্রতিটি যিকির ৩৩ বার গণনা করুন" data-en="Count each dhikr 33 times">প্রতিটি যিকির ৩৩ বার গণনা করুন</p>
-      <div class="tasbih-widget">
+      <div class="tasbih-widget" hidden>
         <div id="tasbihName" class="tasbih-name">সুবহানাল্লাহ</div>
         <div id="tasbihCount" class="tasbih-count">০ / ৩৩</div>
         <button id="tasbihTap" class="tasbih-tap" type="button">যিকির গণনা</button>
@@ -267,21 +277,27 @@ footer p {margin:4px}
       </div>
     </div>
 
-    <div class="service-card"><span class="service-icon">🌙</span><h3 data-bn="ইসলামিক ক্যালেন্ডার" data-en="Islamic Calendar">ইসলামিক ক্যালেন্ডার</h3><p data-bn="হিজরি তারিখ, রমজান ও গুরুত্বপূর্ণ দিন" data-en="Hijri dates, Ramadan and important days">হিজরি তারিখ, রমজান ও গুরুত্বপূর্ণ দিন</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="calendar" role="button" tabindex="0""><span class="service-icon">🌙</span><h3 data-bn="ইসলামিক ক্যালেন্ডার" data-en="Islamic Calendar">ইসলামিক ক্যালেন্ডার</h3><p data-bn="হিজরি তারিখ, রমজান ও গুরুত্বপূর্ণ দিন" data-en="Hijri dates, Ramadan and important days">হিজরি তারিখ, রমজান ও গুরুত্বপূর্ণ দিন</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card"><span class="service-icon">⚖</span><h3 data-bn="ইসলামিক মাসআলা" data-en="Islamic Masail">ইসলামিক মাসআলা</h3><p data-bn="পবিত্রতা, নামাজ, রোজা, যাকাত ও পারিবারিক মাসআলা" data-en="Guidance on purity, prayer, fasting, zakat and family matters">পবিত্রতা, নামাজ, রোজা, যাকাত ও পারিবারিক মাসআলা</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="masail" role="button" tabindex="0""><span class="service-icon">⚖</span><h3 data-bn="ইসলামিক মাসআলা" data-en="Islamic Masail">ইসলামিক মাসআলা</h3><p data-bn="পবিত্রতা, নামাজ, রোজা, যাকাত ও পারিবারিক মাসআলা" data-en="Guidance on purity, prayer, fasting, zakat and family matters">পবিত্রতা, নামাজ, রোজা, যাকাত ও পারিবারিক মাসআলা</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card"><span class="service-icon">❓</span><h3 data-bn="ইসলামিক প্রশ্নোত্তর" data-en="Islamic Q&A">ইসলামিক প্রশ্নোত্তর</h3><p data-bn="আলেমদের যাচাইকৃত প্রশ্নোত্তর" data-en="Answers reviewed by qualified scholars">আলেমদের যাচাইকৃত প্রশ্নোত্তর</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="qa" role="button" tabindex="0""><span class="service-icon">❓</span><h3 data-bn="ইসলামিক প্রশ্নোত্তর" data-en="Islamic Q&A">ইসলামিক প্রশ্নোত্তর</h3><p data-bn="আলেমদের যাচাইকৃত প্রশ্নোত্তর" data-en="Answers reviewed by qualified scholars">আলেমদের যাচাইকৃত প্রশ্নোত্তর</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card"><span class="service-icon">📕</span><h3 data-bn="ইসলামিক লাইব্রেরি" data-en="Islamic Library">ইসলামিক লাইব্রেরি</h3><p data-bn="ইসলামিক বই, প্রবন্ধ ও শিক্ষামূলক লেখা" data-en="Islamic books, articles and educational content">ইসলামিক বই, প্রবন্ধ ও শিক্ষামূলক লেখা</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="library" role="button" tabindex="0""><span class="service-icon">📕</span><h3 data-bn="ইসলামিক লাইব্রেরি" data-en="Islamic Library">ইসলামিক লাইব্রেরি</h3><p data-bn="ইসলামিক বই, প্রবন্ধ ও শিক্ষামূলক লেখা" data-en="Islamic books, articles and educational content">ইসলামিক বই, প্রবন্ধ ও শিক্ষামূলক লেখা</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card"><span class="service-icon">🕋</span><h3 data-bn="হজ ও উমরাহ গাইড" data-en="Hajj & Umrah Guide">হজ ও উমরাহ গাইড</h3><p data-bn="হজ ও উমরাহর নিয়মকানুন ও প্রস্তুতি" data-en="Guidance and preparation for Hajj and Umrah">হজ ও উমরাহর নিয়মকানুন ও প্রস্তুতি</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="hajj" role="button" tabindex="0""><span class="service-icon">🕋</span><h3 data-bn="হজ ও উমরাহ গাইড" data-en="Hajj & Umrah Guide">হজ ও উমরাহ গাইড</h3><p data-bn="হজ ও উমরাহর নিয়মকানুন ও প্রস্তুতি" data-en="Guidance and preparation for Hajj and Umrah">হজ ও উমরাহর নিয়মকানুন ও প্রস্তুতি</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card"><span class="service-icon">🌿</span><h3 data-bn="নবী ও সাহাবিদের জীবনী" data-en="Prophets & Companions">নবী ও সাহাবিদের জীবনী</h3><p data-bn="নবী-রাসুল ও সাহাবিদের জীবনকাহিনি" data-en="Stories of Prophets and Companions">নবী-রাসুল ও সাহাবিদের জীবনকাহিনি</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="prophets" role="button" tabindex="0""><span class="service-icon">🌿</span><h3 data-bn="নবী ও সাহাবিদের জীবনী" data-en="Prophets & Companions">নবী ও সাহাবিদের জীবনী</h3><p data-bn="নবী-রাসুল ও সাহাবিদের জীবনকাহিনি" data-en="Stories of Prophets and Companions">নবী-রাসুল ও সাহাবিদের জীবনকাহিনি</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card"><span class="service-icon">🎓</span><h3 data-bn="ইসলামিক শিক্ষা" data-en="Islamic Education">ইসলামিক শিক্ষা</h3><p data-bn="আকিদা, ফিকহ, আরবি ও কুরআন শিক্ষা" data-en="Aqidah, Fiqh, Arabic and Quran learning">আকিদা, ফিকহ, আরবি ও কুরআন শিক্ষা</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="education" role="button" tabindex="0""><span class="service-icon">🎓</span><h3 data-bn="ইসলামিক শিক্ষা" data-en="Islamic Education">ইসলামিক শিক্ষা</h3><p data-bn="আকিদা, ফিকহ, আরবি ও কুরআন শিক্ষা" data-en="Aqidah, Fiqh, Arabic and Quran learning">আকিদা, ফিকহ, আরবি ও কুরআন শিক্ষা</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
-    <div class="service-card"><span class="service-icon">🏛</span><h3 data-bn="ইসলামের ইতিহাস" data-en="Islamic History">ইসলামের ইতিহাস</h3><p data-bn="ইসলামের ইতিহাস ও গুরুত্বপূর্ণ ঘটনা" data-en="Islamic history and important events">ইসলামের ইতিহাস ও গুরুত্বপূর্ণ ঘটনা</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+    <div class="service-card service-open" data-service="history" role="button" tabindex="0""><span class="service-icon">🏛</span><h3 data-bn="ইসলামের ইতিহাস" data-en="Islamic History">ইসলামের ইতিহাস</h3><p data-bn="ইসলামের ইতিহাস ও গুরুত্বপূর্ণ ঘটনা" data-en="Islamic history and important events">ইসলামের ইতিহাস ও গুরুত্বপূর্ণ ঘটনা</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
+  </div>
+  <div id="serviceDetail" class="service-detail" aria-live="polite">
+    <h3 id="serviceDetailTitle"></h3>
+    <p id="serviceDetailIntro"></p>
+    <div id="serviceDetailOptions" class="detail-options"></div>
+    <p id="serviceDetailNote" class="detail-note"></p>
   </div>
 </section>
 
@@ -491,6 +507,87 @@ changeLanguage(currentLanguage);
     if (surahSelect.value) loadSurah(surahSelect.value);
   });
   loadSurahs();
+})();
+</script>
+
+
+<script>
+(() => {
+  const content = {
+    hadith:["হাদিসের বই","সহিহ বুখারি","সহিহ মুসলিম","সুনান আবু দাউদ","জামে আত-তিরমিজি","বিষয়ভিত্তিক হাদিস"],
+    prayer:["নামাজের সময়","ফজর","যোহর","আসর","মাগরিব","ইশা","আজানের সময়সূচি"],
+    qibla:["কিবলা নির্ণয়","কম্পাস দিয়ে দিক","মক্কার দিকনির্দেশনা","অবস্থান অনুমতি"],
+    dua:["দৈনন্দিন দোয়া","সকাল-সন্ধ্যার যিকির","ঘুমের দোয়া","খাবারের দোয়া","সালাতের পরের যিকির"],
+    calendar:["হিজরি ক্যালেন্ডার","আজকের হিজরি তারিখ","রমজান","ঈদুল ফিতর","ঈদুল আজহা"],
+    masail:["পবিত্রতা","অজু ও গোসল","নামাজ","রোজা","যাকাত","পারিবারিক মাসআলা","লেনদেন"],
+    qa:["ঈমান ও আকিদা","ইবাদত","পবিত্রতা","পরিবার","দৈনন্দিন জীবন"],
+    library:["কুরআন বিষয়ক বই","হাদিসের বই","আকিদা ও ফিকহ","ইসলামিক প্রবন্ধ","শিক্ষামূলক লেখা"],
+    hajj:["হজের প্রস্তুতি","ইহরাম","তাওয়াফ ও সাঈ","আরাফাত","উমরাহর নিয়ম"],
+    prophets:["নবী-রাসুলদের জীবনী","সিরাতুন নবী ﷺ","খুলাফায়ে রাশেদিন","সাহাবিদের জীবনী"],
+    education:["কুরআন শিক্ষা","আরবি ভাষা","আকিদা","ফিকহ","ইসলামের মৌলিক শিক্ষা"],
+    history:["নবীজির যুগ","খুলাফায়ে রাশেদিন","ইসলামের বিস্তার","মুসলিম সভ্যতা"]
+  };
+  const labels = {
+    hadith:"হাদিস", prayer:"নামাজের সময়", qibla:"কিবলা নির্ণয়", dua:"দোয়া ও যিকির",
+    calendar:"ইসলামিক ক্যালেন্ডার", masail:"ইসলামিক মাসআলা", qa:"ইসলামিক প্রশ্নোত্তর",
+    library:"ইসলামিক লাইব্রেরি", hajj:"হজ ও উমরাহ গাইড", prophets:"নবী ও সাহাবিদের জীবনী",
+    education:"ইসলামিক শিক্ষা", history:"ইসলামের ইতিহাস"
+  };
+  const panel = document.getElementById("serviceDetail");
+  const title = document.getElementById("serviceDetailTitle");
+  const intro = document.getElementById("serviceDetailIntro");
+  const options = document.getElementById("serviceDetailOptions");
+  const note = document.getElementById("serviceDetailNote");
+  function openService(card) {
+    const id = card.dataset.service;
+    if (id === "quran") {
+      document.getElementById("quran-reader").scrollIntoView({behavior:"smooth"});
+      return;
+    }
+    if (id === "tasbih") {
+      const widget = card.querySelector(".tasbih-widget");
+      widget.hidden = false;
+      widget.scrollIntoView({behavior:"smooth",block:"center"});
+      return;
+    }
+    title.textContent = labels[id] || "ইসলামিক সেবা";
+    intro.textContent = "এই বিভাগের বিষয়গুলো থেকে প্রয়োজনীয় অংশ বেছে নিন।";
+    options.replaceChildren();
+    (content[id] || []).forEach(item => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "detail-option";
+      button.textContent = item;
+      button.addEventListener("click", () => {
+        note.textContent = item + " — এই বিষয়ের নির্ভরযোগ্য কনটেন্ট পরবর্তী ধাপে যুক্ত করা হবে।";
+      });
+      options.appendChild(button);
+    });
+    note.textContent = "একটি বিষয় চাপ দিলে তার কনটেন্টের জায়গা খুলবে।";
+    panel.classList.add("active");
+    panel.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  document.querySelectorAll(".service-open").forEach(card => {
+    card.addEventListener("click", event => {
+      if (event.target.closest("a,button")) return;
+      openService(card);
+    });
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openService(card);
+      }
+    });
+  });
+  document.querySelectorAll(".quick-item").forEach((item, index) => {
+    if (index === 0) return;
+    item.style.cursor = "pointer";
+    item.addEventListener("click", () => {
+      const ids = ["quran","hadith","prayer","dua"];
+      const card = document.querySelector('[data-service="' + ids[index] + '"]');
+      if (card) openService(card);
+    });
+  });
 })();
 </script>
 
