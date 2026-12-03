@@ -24,7 +24,6 @@ Sunnah.com states that scraping and mass reproduction of entire books or collect
 
 A repository's software licence does not automatically prove that every included digitized book, Arabic text edition, database, or translation can be redistributed. For each proposed collection edition, identify the underlying printed edition or publisher, check the rights attached to the digitized text and database, and retain evidence of permission or a clearly applicable open licence. Do not make a blanket licence claim for all records in a repository.
 
-
 ### Open Hadith Data (Jaguar16/open-hadith-data) — candidate, not approved for publication
 
 Repository: https://github.com/Jaguar16/open-hadith-data
@@ -33,18 +32,27 @@ The repository's README describes six major collections among its dataset, says 
 
 Important limitation: the CC0 statement covers the dataset's structured data/organization, and the repository's own assertion about Arabic texts is not independent proof that its mass extraction and redistribution comply with sunnah.com's terms or that every record is accurate. Because the source identifies sunnah.com as the extraction origin, do not import or publish this dataset until the applicable upstream terms are checked and, where needed, written permission is obtained. Do not use its English translations. Arabic-only use remains on hold pending this review.
 
-
 ### CTAN `hadith` package — promising candidate, not yet approved for publication
 
 Package page: https://www.ctan.org/tex-archive/macros/unicodetex/latex/hadith
 
 The CTAN package page describes Arabic text for all six planned collections and states that its distributed Hadith text data files (`.def`) are public domain, attributing the data source to `fawazahmed0/hadith-api` and The Unlicense. It also lists collection counts and chapters. This is a stronger, more specific rights statement for the package's own distributed text files than a repository software licence alone.
 
+#### Preliminary inspection (3 December 2026)
+
+- The CTAN package directory exposes separate text-data folders for all six planned books, plus Muwatta Malik. The Bukhari folder lists chapter files; its chapter 1 file contains Bukhari hadith numbers 1–7.
+- The Bukhari number 1 record includes Arabic text and an English translation in the same generated record. Any future Arabic-only extraction must deliberately exclude the English translation and must not accidentally publish it.
+- The Bukhari number 1 Arabic text begins with the well-known report “إنما الأعمال بالنيات”. This is only a preliminary spot-check; it does not establish accuracy of all records or any of the other five collections.
+- CTAN's README page reports 36,390 hadiths across seven collections, while an indexed copy of the package PDF reports a different total (34,532 across six collections). This discrepancy must be resolved against the actual package files before relying on collection counts.
+- The package page identifies version 1.1.0. The package's own README states that its `.def` text data files are public domain, but the upstream data source is `fawazahmed0/hadith-api`. The chain of rights for the underlying digitized text still needs stronger confirmation; a claim in a downstream package does not independently settle all upstream rights or terms.
+
 Remaining checks before use:
 - Inspect the actual downloaded package and confirm the Arabic data files are included and covered by the stated public-domain designation.
-- Compare a sample from each of the six books against a reliable printed/recognized Arabic edition, including original numbering and chapter references.
+- Compare samples from each of the six books against reliable printed/recognized Arabic editions, including original numbering and chapter references.
+- Resolve the conflicting total counts and check for missing, duplicate, or malformed records.
 - Exclude English translations and grade labels unless their separate sources and rights are independently established.
 - Preserve the required source credit and note the exact CTAN package version/revision.
+- Do not publish any records until the upstream redistribution question and all accuracy checks are resolved.
 
 The upstream `fawazahmed0/hadith-api` repository has an Unlicense file, but its `editions.json` often lists Arabic edition authors as “Unknown” and leaves source fields blank; its References.md lists multiple websites, including sources with different reuse conditions. Therefore, do not treat the upstream repository's code/data licence as blanket proof for every included text. The CTAN package's own stated status is a candidate for further verification, not blanket approval of all upstream editions.
 
@@ -79,4 +87,6 @@ The upstream `fawazahmed0/hadith-api` repository has an Unlicense file, but its 
 - HadithBD reuse notice: https://www.hadithbd.com/
 - Sunnah.com reproduction and source notes: https://sunnah.com/about
 - Sunnah.com developer information: https://sunnah.com/developers
+- CTAN hadith package: https://www.ctan.org/tex-archive/macros/unicodetex/latex/hadith
+- CTAN package data directory: https://ctan.katoptra.org/macros/unicodetex/latex/hadith/tex/
 - Bangladesh Copyright Office: https://copyrightoffice.gov.bd/
