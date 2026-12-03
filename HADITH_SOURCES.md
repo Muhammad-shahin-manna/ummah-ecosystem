@@ -174,3 +174,25 @@ References:
 - Repository README: https://github.com/ibnmukthar/thehadithproject
 - Data licence: https://raw.githubusercontent.com/ibnmukthar/thehadithproject/main/LICENSE-DATA.md
 - Bukhari source and numbering dossier: https://raw.githubusercontent.com/ibnmukthar/thehadithproject/main/data/collections/bukhari/README.md
+
+
+### New candidate: sahih-al-bukhari.com Hadith API — useful record-level filtering, not approved for Ummah Ecosystem
+
+API documentation: https://sahih-al-bukhari.com/api/
+Source notes: https://sahih-al-bukhari.com/about/
+
+Reviewed on 3 December 2026:
+- The API documentation says it serves Arabic records for all six target collections and gives a per-record source and licence field. It says English is always null in the API, which fits this project's Arabic-only initial-release constraint.
+- The documentation says Arabic records are served only when identical to the `fawazahmed0/hadith-api` dataset, which it describes as released under The Unlicense/public-domain dedication. It says each record was checked against that dataset on 9 November 2026.
+- It explicitly excludes records sourced from an OpenITI edition under CC BY-NC-SA 4.0, records from AhmedBaset/hadith-json where no data licence is stated, and some Sunan records whose source could not be confirmed. The API documentation reports 33,971 served records and 419 excluded for licence/source reasons across the six books in the described build. These are the API publisher's reported figures, not independently audited counts.
+- The API asks users to cite the collection and number, link the API publisher's canonical hadith page, and credit fawazahmed0 for the Arabic. It states that its own numbering, book/chapter structure, grades, topic tags, confirmation counts, search index and permalinks are copyrighted by the API publisher. Do not copy those metadata fields into Ummah Ecosystem without a separate permission or licence covering them.
+- The API's About page confirms that the Arabic in the served Bukhari and most served Muslim records comes from fawazahmed0; it also explains that Muslim uses reader numbering and is not necessarily the standard numbering used elsewhere. It reports other sources for some records on the reading website, but the API documentation says those records are excluded from API output.
+- This is more transparent than a raw bulk JSON dump because it provides record-level source/licence information and excludes some records with unclear rights. However, it relies on the same fawazahmed0 upstream source whose exact original edition and rights chain remain unresolved in this audit. The API publisher's own declaration does not independently establish that the upstream source had authority to dedicate every digitized text to the public domain.
+- The API documentation describes free access and rate limits, but it is not a clear, complete licence grant to mirror/cache/re-publish the API's full dataset in a separate website or app. Its attribution request and copyright notice for metadata must be respected; obtain written clarification before bulk integration or mirroring.
+
+Decision: do not bulk download, mirror, or publish this API's records in Ummah Ecosystem yet. It may be considered for a small, record-by-record reference integration only after confirming the current API terms, whether caching/display in a separate public website is allowed, and the rights chain for the exact Arabic source. If reconsidered, use only records whose response explicitly marks the Arabic as permitted, exclude all English and publisher-owned metadata unless separately licensed, preserve the requested attribution/canonical link, and independently verify Arabic text and numbering against recognized editions. Keep the six-book reader as a placeholder for now.
+
+References:
+- API documentation and record-level licence/attribution rules: https://sahih-al-bukhari.com/api/
+- Publisher's source notes: https://sahih-al-bukhari.com/about/
+- Upstream provenance questions already tracked above: https://github.com/fawazahmed0/hadith-api/issues/129 and https://github.com/fawazahmed0/hadith-api/issues/138
