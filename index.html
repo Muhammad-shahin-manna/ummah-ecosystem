@@ -161,6 +161,11 @@ footer p {margin:4px}
   .section-heading h2 {font-size:21px}
 }
 
+body.reader-mode .hero,
+body.reader-mode .container:not(#quran-reader),
+body.reader-mode footer {display:none!important}
+body.reader-mode #quran-reader {display:block!important;margin:24px auto;min-height:70vh}
+.quran-back {display:inline-block;margin:0 0 14px;padding:8px 16px;border:1px solid var(--gold);border-radius:20px;color:var(--gold);background:transparent;font:inherit;cursor:pointer}
 .quran-reader-box {
   max-width:850px;margin:auto;padding:22px;
   background:rgba(255,255,255,.045);
@@ -307,6 +312,7 @@ footer p {margin:4px}
     <h2 data-bn="আল-কুরআন পাঠ" data-en="Read the Quran">আল-কুরআন পাঠ</h2>
     <p data-bn="আরবি আয়াতের সঙ্গে বাংলা অনুবাদ" data-en="Arabic verses with Bengali translation">আরবি আয়াতের সঙ্গে বাংলা অনুবাদ</p>
   </div>
+  <button class="quran-back" id="quranBack" type="button">← ফিরে যান</button>
   <div class="quran-reader-box">
     <label for="surahSelect" data-bn="সূরা নির্বাচন করুন" data-en="Select Surah">সূরা নির্বাচন করুন</label>
     <select id="surahSelect"><option value="">সূরার তালিকা লোড হচ্ছে...</option></select>
@@ -538,12 +544,21 @@ changeLanguage(currentLanguage);
   const intro = document.getElementById("serviceDetailIntro");
   const options = document.getElementById("serviceDetailOptions");
   const note = document.getElementById("serviceDetailNote");
+  function showQuran() {
+    document.body.classList.add("reader-mode");
+    document.getElementById("quran-reader").scrollIntoView({behavior:"instant",block:"start"});
+  }
+  function closeQuran() {
+    document.body.classList.remove("reader-mode");
+    document.getElementById("services").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  document.getElementById("quranBack").addEventListener("click", closeQuran);
+  document.querySelectorAll('a[href="#quran-reader"]').forEach(link => {
+    link.addEventListener("click", event => { event.preventDefault(); showQuran(); });
+  });
   function openService(card) {
     const id = card.dataset.service;
-    if (id === "quran") {
-      document.getElementById("quran-reader").scrollIntoView({behavior:"smooth"});
-      return;
-    }
+    if (id === "quran") { showQuran(); return; }
     if (id === "tasbih") {
       const widget = card.querySelector(".tasbih-widget");
       widget.hidden = false;
