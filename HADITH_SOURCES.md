@@ -57,3 +57,20 @@ Sunnah.com says its API provides access to a portion of its data and requires an
 4. Jami' at-Tirmidhi
 5. Sunan an-Nasa'i
 6. Sunan Ibn Majah
+
+
+## Review update (3 December 2026)
+
+- The HadeethEnc Bengali site explicitly permits downloading and republishing its translations subject to the seven conditions listed above. The site also provides a content-download feature and identifies an API service for developers through IslamHouse. This makes it a suitable candidate for a later compliant integration, but the conditions must be implemented and the current version/API access details confirmed. It is a selected encyclopedia of translated Prophetic hadiths and explanations, not a complete Bengali edition of all six collections.
+- The current website now links users to HadeethEnc Bengali for selected translated hadiths rather than copying its content into Ummah Ecosystem.
+- The fawazahmed0 repository README documents API endpoints and repository licensing, while its editions metadata lists Bengali editions with author/source fields marked "Unknown" or blank. A repository-level Unlicense notice alone does not establish the provenance and redistribution rights of every included third-party text. Keep the six-book Bengali/Arabic dataset disabled until each edition's source and rights are confirmed.
+- IslamHouse lists a dedicated Hadith Encyclopedia API for developers. Contact/request the official API documentation and access conditions before implementing an API integration.
+- Sunnah.com also offers a developer API; access and applicable terms must be confirmed before use.
+
+### Review references
+
+- HadeethEnc Bengali terms and download information: https://hadeethenc.com/bn/
+- IslamHouse developer services (includes Hadith Encyclopedia API): https://s.islamhouse.com/service/tech-services/ar
+- fawazahmed0 API README: https://github.com/fawazahmed0/hadith-api
+- fawazahmed0 editions metadata: https://github.com/fawazahmed0/hadith-api/blob/1/editions.json
+- Sunnah.com developer information: https://sunnah.com/developers
