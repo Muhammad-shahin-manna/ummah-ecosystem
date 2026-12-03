@@ -71,7 +71,7 @@ const key=new URLSearchParams(location.search).get("service")||"hadith";
 const item=services[key]||services.hadith;let language="bn";
 const $=id=>document.getElementById(id);
 function render(){ $("icon").textContent=item.icon;$("title").textContent=language==="bn"?item.bn:item.en;$("desc").textContent=language==="bn"?item.db:item.de;$("status").textContent=key==="tasbih"?(language==="bn"?"যিকির গণনা করুন":"Count Dhikr"):(language==="bn"?"শীঘ্রই আসছে":"Coming Soon");$("back").textContent=language==="bn"?"← হোমে ফিরে যান":"← Back to Home";$("lang").textContent=language==="bn"?"English":"বাংলা";}
-$("lang").addEventListener("click",()=>{language=language==="bn"?"en":"bn";render();if(key==="calendar"){drawCalendar();$("todayLabel").textContent=language==="bn"?"আজকের হিজরি তারিখ":"Today’s Hijri date";$("eventTitle").textContent=language==="bn"?"আসন্ন গুরুত্বপূর্ণ ইসলামি দিবস":"Upcoming Islamic occasions";}});
+$("lang").addEventListener("click",()=>{language=language==="bn"?"en":"bn";render();});
 render();
 if(key==="calendar"){
   $("status").textContent=language==="bn"?"আজকের ইসলামিক তারিখ":"Today’s Islamic Date";
@@ -123,6 +123,7 @@ if(key==="calendar"){
   $("prevMonth").addEventListener("click",()=>{shownMonth.setMonth(shownMonth.getMonth()-1);drawCalendar();});
   $("nextMonth").addEventListener("click",()=>{shownMonth.setMonth(shownMonth.getMonth()+1);drawCalendar();});
   drawCalendar();
+  $("lang").addEventListener("click",()=>{drawCalendar();$("todayLabel").textContent=language==="bn"?"আজকের হিজরি তারিখ":"Today’s Hijri date";$("eventTitle").textContent=language==="bn"?"আসন্ন গুরুত্বপূর্ণ ইসলামি দিবস":"Upcoming Islamic occasions";});
   const today=new Date();today.setHours(0,0,0,0);
   const upcoming=events.filter(ev=>new Date(ev.date+"T00:00:00")>=today);
   $("eventList").innerHTML=upcoming.map(ev=>{
