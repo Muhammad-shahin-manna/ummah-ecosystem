@@ -171,7 +171,7 @@ if(key==="hadith"){
   function setStatus(message){status.textContent=message;}
   function renderHadithList(items){
     if(!items.length){results.innerHTML='<div class="hadith-empty">এই পাতায় কোনো মিল পাওয়া যায়নি। অন্য শব্দ লিখে চেষ্টা করুন।</div>';return;}
-    results.innerHTML=items.map(h=>'<article class="hadith-card"><div class="hadith-ref">HadeethEnc · ID '+esc(h.id)+'</div><strong>'+esc(h.title)+'</strong><button class="hadith-more" type="button" data-hadith-id="'+esc(h.id)+'" style="margin:13px 0 0">হাদিসটি পড়ুন</button></article>').join("");
+    results.innerHTML=items.map(h=>'<article class="hadith-card"><div class="hadith-ref">HadeethEnc বাংলা অনুবাদ</div><strong>'+esc(h.title)+'</strong><button class="hadith-more" type="button" data-hadith-id="'+esc(h.id)+'" style="margin:13px 0 0">হাদিসটি পড়ুন</button></article>').join("");
     results.querySelectorAll("[data-hadith-id]").forEach(btn=>btn.addEventListener("click",()=>loadHadith(btn.getAttribute("data-hadith-id"),btn)));
   }
   async function loadCategory(categoryId,page=1,append=false){
@@ -200,7 +200,7 @@ if(key==="hadith"){
       if(!bnResponse.ok||!arResponse.ok)throw new Error("Hadith details unavailable");
       const [bn,ar]=await Promise.all([bnResponse.json(),arResponse.json()]);
       const article=document.createElement("article");article.className="hadith-card";
-      const ref=document.createElement("div");ref.className="hadith-ref";ref.textContent="HadeethEnc · ID "+id;article.appendChild(ref);
+      const ref=document.createElement("div");ref.className="hadith-ref";ref.textContent="HadeethEnc বাংলা অনুবাদ";article.appendChild(ref);
       const arabic=document.createElement("div");arabic.className="hadith-ar";arabic.dir="rtl";arabic.lang="ar";arabic.textContent=ar.hadeeth||"";article.appendChild(arabic);
       const translation=document.createElement("div");translation.className="hadith-bn";translation.textContent=bn.hadeeth||bn.title||"";article.appendChild(translation);
       if(bn.grade){const grade=document.createElement("div");grade.className="hadith-grade";grade.textContent="মান: "+bn.grade;article.appendChild(grade);}
