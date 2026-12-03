@@ -258,3 +258,20 @@ References:
 - HalalCalculator source/edition and licence notes: https://www.halalcalculator.com/hadith/
 - Arabic Wikisource: https://ar.wikisource.org/
 - Creative Commons Attribution-ShareAlike 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+
+
+## Website integration update (3 December 2026)
+
+A limited source-linked reader has been added to `service.html` for the first two Arabic Wikisource chapters covering Sahih al-Bukhari hadith numbers 1–10:
+- Book of the Beginning of Revelation (numbers 1–7): https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_بدء_الوحي
+- Book of Belief (numbers 8–10): https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_الإيمان
+
+Implementation decision:
+- The website links to the original Wikisource pages; it does not copy or host the Arabic hadith text in this pilot.
+- Attribution is shown to Wikisource contributors, with a link to CC BY-SA 4.0 and to the source/edition disclosure at https://www.halalcalculator.com/hadith/.
+- HalalCalculator's disclosure says the Arabic chapters are loaded from Wikisource and identifies contributor text as CC BY-SA 4.0, but also warns that its edition has not been independently checked, chapter indexing may be incomplete, and numbering differs by edition.
+- Therefore this is a source-linked reading convenience, not approval of a complete dataset, not independent verification of the hadith text, and not a claim of scholarly certification.
+- No Arabic text was copied into Ummah Ecosystem, no Bengali or English translation was added, and no HadeethEnc or fawazahmed0 data was used.
+- The other five collections remain placeholders while independent source and licence checks continue.
+
+This source-linking approach avoids republishing the underlying text in this pilot; it does not eliminate all legal questions about branding, link presentation, or later copying. Before any text is mirrored or bulk-imported, check the exact Wikisource page's licence/history and preserve the applicable attribution and ShareAlike requirements.
