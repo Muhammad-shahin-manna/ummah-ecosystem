@@ -880,7 +880,7 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
       বাংলা সংস্করণ: v1.56.0 (১২ জুন ২০২৬)। অনুবাদ অপরিবর্তিতভাবে দেখানো হবে; প্রকাশক/উৎস ও সংস্করণ উল্লেখ থাকবে।
       <a href="https://hadeethenc.com/en/check/bn/v1.56.0" target="_blank" rel="noopener noreferrer">সর্বশেষ সংস্করণ যাচাই</a>।
     </p>
-    <p class="hadith-note">গুরুত্বপূর্ণ: এই উৎসটি বিষয়ভিত্তিক নির্বাচিত হাদিসের বিশ্বকোষ; এটি সহিহ বুখারি, সহিহ মুসলিমসহ ছয়টি মূল গ্রন্থের পূর্ণাঙ্গ বিকল্প নয়। এখানে হাদিসের নম্বর হলো HadeethEnc-এর নিজস্ব আইডি, মূল গ্রন্থের নম্বর নয়।</p>
+    <p class="hadith-note">গুরুত্বপূর্ণ: এই উৎসটি বিষয়ভিত্তিক নির্বাচিত হাদিসের বিশ্বকোষ; এটি সহিহ বুখারি, সহিহ মুসলিমসহ ছয়টি মূল গ্রন্থের পূর্ণাঙ্গ বিকল্প নয়।</p>
   </div>
 </section>
 
@@ -1233,7 +1233,7 @@ changeLanguage(currentLanguage);
     filtered.forEach(item => {
       const button = element("button","hadith-result");
       button.type = "button";
-      const id = element("strong","", "হাদিস আইডি: " + item.id);
+      const id = element("strong","", item.reference || "হাদিসের বিবরণ");
       const title = element("span","", item.title || "হাদিসের বিবরণ");
       button.append(id,title);
       button.addEventListener("click", () => loadDetail(item.id));
@@ -1333,7 +1333,7 @@ changeLanguage(currentLanguage);
       items.forEach(item => {
         const button = element("button","hadith-result");
         button.type = "button";
-        button.append(element("strong","", "HadeethEnc আইডি: " + item.id));
+        button.append(element("strong","", item.title || "হাদিসের বিবরণ"));
         button.append(element("span","", item.title || item.hadith_text || "হাদিস"));
         button.addEventListener("click", () => loadDetail(item.id));
         results.appendChild(button);
