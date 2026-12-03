@@ -687,6 +687,21 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
 .tasbih-reset {background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.4)}
 .tasbih-progress,.tasbih-final span {color:#e3e8f0}
 
+
+/* Hadith library - first UI stage */
+.hadith-mode .hero,.hadith-mode .container:not(#hadith-reader),.hadith-mode footer {display:none!important}
+.hadith-mode #hadith-reader {display:block!important}
+#hadith-reader[hidden] {display:none!important}
+.hadith-box {max-width:900px;margin:24px auto;padding:20px;background:#fff;border:1px solid #e4e7ed;border-radius:18px;box-shadow:0 8px 28px rgba(20,35,60,.06)}
+.hadith-box h2 {color:#17243b;margin-bottom:6px}
+.hadith-subtitle,.hadith-status,.hadith-source {color:#667085;font-size:13px}
+.hadith-controls {display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.hadith-controls input,.hadith-controls select {width:100%;min-width:0;padding:12px;border:1px solid #d9dee8;border-radius:11px;background:#fff;color:#17243b;font:inherit}
+.hadith-back {padding:8px 15px;border:1px solid #17243b;border-radius:20px;background:#fff;color:#17243b;font:inherit;cursor:pointer;margin-bottom:12px}
+.hadith-notice {padding:14px;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;color:#344054;font-size:13px;line-height:1.8}
+.hadith-source a {color:#17243b}
+@media(max-width:600px){.hadith-controls{grid-template-columns:1fr}.hadith-box{padding:15px}}
+
 </style>
 </head>
 
@@ -780,6 +795,36 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
   </div>
 </section>
 
+
+
+<section class="container" id="hadith-reader" hidden>
+  <div class="hadith-box">
+    <button class="hadith-back" id="hadithBack" type="button">← সেবাসমূহে ফিরে যান</button>
+    <h2>হাদিস লাইব্রেরি</h2>
+    <p class="hadith-subtitle">আরবি মূল ও বাংলা অনুবাদ · নির্ভরযোগ্য সূত্র ও রেফারেন্সসহ</p>
+    <div class="hadith-controls">
+      <select id="hadithBook" aria-label="হাদিসের বই নির্বাচন">
+        <option value="bukhari">সহিহ আল-বুখারি</option>
+        <option value="muslim">সহিহ মুসলিম</option>
+        <option value="abudawud">সুনান আবু দাউদ</option>
+        <option value="tirmidhi">জামে আত-তিরমিজি</option>
+        <option value="nasai">সুনান আন-নাসাঈ</option>
+        <option value="ibnmajah">সুনান ইবন মাজাহ</option>
+        <option value="nawawi">ইমাম নববীর ৪০ হাদিস</option>
+      </select>
+      <input id="hadithSearch" type="search" placeholder="হাদিস নম্বর / বাংলা বা আরবি শব্দ দিয়ে খুঁজুন" disabled>
+    </div>
+    <p class="hadith-status" id="hadithStatus" role="status">হাদিসের বাংলা অনুবাদের উৎস ও পুনঃপ্রকাশের অনুমতি যাচাই করা হচ্ছে।</p>
+    <div class="hadith-notice">
+      <strong>ডেটা ব্যবহারের স্বচ্ছতা:</strong> সম্ভাব্য উন্মুক্ত হাদিস ডেটাসেটে একাধিক বইয়ের বাংলা সংস্করণ পাওয়া যায়। তবে তালিকায় অনুবাদকের নাম ও মূল উৎস অনুল্লিখিত। তাই অনুমতি ও অনুবাদ-স্বত্ব নিশ্চিত না হওয়া পর্যন্ত কোনো অনুবাদ প্রকাশ করা হচ্ছে না।
+    </div>
+    <p class="hadith-source" style="margin-top:14px">
+      সম্ভাব্য ডেটা প্রকল্প: <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener noreferrer">Hadith API (GitHub)</a> ·
+      প্রকল্পের লাইসেন্স: <a href="https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE" target="_blank" rel="noopener noreferrer">Unlicense</a>।
+      প্রতিটি অনুবাদের স্বতন্ত্র উৎস ও অনুমতি আলাদাভাবে যাচাই প্রয়োজন।
+    </p>
+  </div>
+</section>
 
 <section class="container" id="quran-reader">
   <div class="section-heading">
@@ -1022,6 +1067,17 @@ changeLanguage(currentLanguage);
     document.body.classList.add("reader-mode");
     document.getElementById("quran-reader").scrollIntoView({behavior:"instant",block:"start"});
   }
+  function showHadith() {
+    document.body.classList.add("hadith-mode");
+    document.getElementById("hadith-reader").hidden = false;
+    document.getElementById("hadith-reader").scrollIntoView({behavior:"instant",block:"start"});
+  }
+  function closeHadith() {
+    document.body.classList.remove("hadith-mode");
+    document.getElementById("hadith-reader").hidden = true;
+    document.getElementById("services").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  document.getElementById("hadithBack").addEventListener("click", closeHadith);
   function closeQuran() {
     document.body.classList.remove("reader-mode");
     document.getElementById("services").scrollIntoView({behavior:"smooth",block:"start"});
@@ -1033,6 +1089,7 @@ changeLanguage(currentLanguage);
   function openService(card) {
     const id = card.dataset.service;
     if (id === "quran") { showQuran(); return; }
+    if (id === "hadith") { showHadith(); return; }
     if (id === "tasbih") {
       const widget = card.querySelector(".tasbih-widget");
       widget.hidden = false;
