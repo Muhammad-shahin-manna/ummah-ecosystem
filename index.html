@@ -823,14 +823,12 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
     <h2>হাদিস লাইব্রেরি</h2>
     <p class="hadith-subtitle">আরবি মূল ও বাংলা অনুবাদ · বিষয়ভিত্তিক নির্ভরযোগ্য হাদিস</p>
     <label class="hadith-search-label" for="hadithSearch">⌕ হাদিস খুঁজুন</label>
-    <div class="hadith-controls">
-      <input id="hadithSearch" type="search" placeholder="বাংলা / আরবি শব্দ বা হাদিস আইডি লিখুন" autocomplete="off">
-      <select id="hadithCategory" aria-label="হাদিসের বিষয় নির্বাচন">
-        <option value="">বিষয়ের তালিকা লোড হচ্ছে...</option>
-      </select>
-    </div>
-    <button id="hadithSearchButton" class="hadith-more" type="button">খুঁজুন</button>
+    <input id="hadithSearch" type="search" placeholder="বাংলা / আরবি শব্দ বা হাদিস আইডি লিখুন" autocomplete="off" style="width:100%;min-height:50px;padding:13px 14px;border:1.5px solid #aebbd0;border-radius:13px;background:#fff;color:#17243b;font:inherit">
+    <button id="hadithSearchButton" class="hadith-more" type="button" style="max-width:220px;margin:10px 0 14px">খুঁজুন</button>
     <label class="hadith-category-label" for="hadithCategory">বিষয় অনুযায়ী হাদিস দেখুন</label>
+    <select id="hadithCategory" aria-label="হাদিসের বিষয় নির্বাচন" style="width:100%;min-height:49px;padding:13px 14px;border:1px solid #cbd5e1;border-radius:13px;background:#f8fafc;color:#17243b;font:inherit">
+      <option value="">বিষয়ের তালিকা লোড হচ্ছে...</option>
+    </select>
     <p class="hadith-status" id="hadithStatus" role="status">বাংলা হাদিসের তালিকা লোড হচ্ছে...</p>
     <div id="hadithResults" class="hadith-results"></div>
     <button id="hadithMore" class="hadith-more" type="button" hidden>আরও হাদিস দেখুন</button>
