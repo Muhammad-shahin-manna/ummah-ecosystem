@@ -40,9 +40,10 @@ The CTAN package page describes Arabic text for all six planned collections and 
 
 #### Preliminary inspection (3 December 2026)
 
-- The CTAN package directory exposes separate text-data folders for all six planned books, plus Muwatta Malik. The Bukhari folder lists chapter files; its chapter 1 file contains Bukhari hadith numbers 1–7.
+- The CTAN package directory exposes separate text-data folders for all six planned books, plus Muwatta Malik.
+- The visible directory listings contain 98 Bukhari chapter files, 57 Muslim, 43 Abu Dawud, 49 Tirmidhi, 52 Nasa'i, and 38 Ibn Majah. These are directory/file counts, not independently verified hadith totals.
+- The Bukhari folder's chapter 1 file contains hadith numbers 1–7. Bukhari number 1 begins with the Arabic wording “إنما الأعمال بالنيات”. This is only a preliminary spot-check; it does not establish accuracy of all records or any of the other five collections.
 - The Bukhari number 1 record includes Arabic text and an English translation in the same generated record. Any future Arabic-only extraction must deliberately exclude the English translation and must not accidentally publish it.
-- The Bukhari number 1 Arabic text begins with the well-known report “إنما الأعمال بالنيات”. This is only a preliminary spot-check; it does not establish accuracy of all records or any of the other five collections.
 - CTAN's README page reports 36,390 hadiths across seven collections, while an indexed copy of the package PDF reports a different total (34,532 across six collections). This discrepancy must be resolved against the actual package files before relying on collection counts.
 - The package page identifies version 1.1.0. The package's own README states that its `.def` text data files are public domain, but the upstream data source is `fawazahmed0/hadith-api`. The chain of rights for the underlying digitized text still needs stronger confirmation; a claim in a downstream package does not independently settle all upstream rights or terms.
 
