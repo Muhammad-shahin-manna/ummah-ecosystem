@@ -92,3 +92,15 @@ The upstream `fawazahmed0/hadith-api` repository has an Unlicense file, but its 
 - CTAN package documentation: https://ctan.katoptra.org/macros/unicodetex/latex/hadith/doc/hadith-doc.pdf
 - CTAN package data directory: https://ctan.katoptra.org/macros/unicodetex/latex/hadith/tex/
 - Bangladesh Copyright Office: https://copyrightoffice.gov.bd/
+
+
+## Additional upstream provenance review (3 December 2026)
+
+A review of public issues in the cited upstream repository found that the provenance question remains unresolved:
+
+- Issue #129 asks for the source and licence of the Arabic texts. The only reply points to the repository's Unlicense file; it does not identify the original printed/digital edition or provide a separate permission statement for the source text.
+- Issue #138 specifically asks which edition/source was used for `ara-bukhari`, whether redistribution permission was obtained, and whether the Unlicense covers the text itself or only the repository contribution/compilation. The issue remains open with no maintainer answer visible at the time of review.
+- Issue #128 also asks which Arabic edition was used and who translated certain other-language editions; it remains open. This reinforces that edition-level provenance is not consistently documented.
+- Issue #140 concerns a formatting defect in an English Muslim record; it is not evidence about Arabic text accuracy, but it shows that records can contain data-quality defects.
+
+These issue discussions do not prove that redistribution is prohibited. They do mean that the upstream source edition and rights chain are not sufficiently documented for this project's standard. CTAN's Public Domain declaration is useful evidence about the package distributor's stated status for its `.def` files, but the upstream provenance questions remain unresolved. Keep all six collections on hold; do not bulk import or publish until the actual archive contents, source edition, and redistribution basis are established. Do not use English translations or grades.
