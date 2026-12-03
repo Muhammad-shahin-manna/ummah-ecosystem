@@ -700,7 +700,7 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
 
 <nav>
   <a href="#home" data-bn="হোম" data-en="Home">হোম</a>
-  <a href="#quran-reader" data-bn="আল-কুরআন" data-en="Al-Quran">আল-কুরআন</a>
+  <a href="quran.html" data-bn="আল-কুরআন" data-en="Al-Quran">আল-কুরআন</a>
   <a href="#services" data-bn="ইসলামিক সেবা" data-en="Islamic Services">ইসলামিক সেবা</a>
   <a href="#social" data-bn="উম্মাহ সোশ্যাল" data-en="Ummah Social">উম্মাহ সোশ্যাল</a>
   <a href="#founder" data-bn="প্রতিষ্ঠাতা" data-en="Founder">প্রতিষ্ঠাতা</a>
@@ -719,7 +719,7 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
     <p data-bn="প্রয়োজনীয় ইসলামিক সেবাগুলো এক জায়গায়" data-en="Essential Islamic services in one place">প্রয়োজনীয় ইসলামিক সেবাগুলো এক জায়গায়</p>
   </div>
   <div class="quick-links">
-    <a class="quick-item" href="#quran-reader" style="text-decoration:none"><span class="quick-icon">📖</span><span data-bn="আল-কুরআন" data-en="Al-Quran">আল-কুরআন</span></a>
+    <a class="quick-item" href="quran.html" style="text-decoration:none"><span class="quick-icon">📖</span><span data-bn="আল-কুরআন" data-en="Al-Quran">আল-কুরআন</span></a>
     <div class="quick-item"><span class="quick-icon">📖</span><span data-bn="হাদিস" data-en="Hadith">হাদিস</span></div>
     <div class="quick-item"><span class="quick-icon">🕌</span><span data-bn="নামাজের সময়" data-en="Prayer Times">নামাজের সময়</span></div>
     <div class="quick-item"><span class="quick-icon">🤲</span><span data-bn="দোয়া ও যিকির" data-en="Dua & Dhikr">দোয়া ও যিকির</span></div>
@@ -733,7 +733,7 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
   </div>
 
   <div class="services">
-    <div class="service-card service-open" data-service="quran" role="button" tabindex="0""><span class="service-icon">📖</span><h3 data-bn="আল-কুরআন" data-en="Al-Quran">আল-কুরআন</h3><p data-bn="১১৪টি সূরা, আরবি আয়াত ও বাংলা অনুবাদ" data-en="114 Surahs, Arabic verses and Bengali translation">১১৪টি সূরা, আরবি আয়াত ও বাংলা অনুবাদ</p><a class="status" href="#quran-reader" style="text-decoration:none" data-bn="কুরআন পড়ুন" data-en="Read Quran">কুরআন পড়ুন</a></div>
+    <a class="service-card" href="quran.html" style="text-decoration:none;color:inherit"><span class="service-icon">📖</span><h3 data-bn="আল-কুরআন" data-en="Al-Quran">আল-কুরআন</h3><p data-bn="১১৪টি সূরা, আরবি আয়াত ও বাংলা অনুবাদ" data-en="114 Surahs, Arabic verses and Bengali translation">১১৪টি সূরা, আরবি আয়াত ও বাংলা অনুবাদ</p><span class="status" data-bn="কুরআন পড়ুন" data-en="Read Quran">কুরআন পড়ুন</span></a>
 
     <div class="service-card"><span class="service-icon">📚</span><h3 data-bn="হাদিস" data-en="Hadith">হাদিস</h3><p data-bn="হাদিস বিভাগ প্রস্তুত করা হচ্ছে" data-en="The Hadith section is being prepared">হাদিস বিভাগ প্রস্তুত করা হচ্ছে</p><span class="status" data-bn="শীঘ্রই আসছে" data-en="Coming Soon">শীঘ্রই আসছে</span></div>
 
@@ -782,24 +782,6 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
 </section>
 
 
-
-<section class="container" id="quran-reader">
-  <div class="section-heading">
-    <h2 data-bn="আল-কুরআন পাঠ" data-en="Read the Quran">আল-কুরআন পাঠ</h2>
-    <p data-bn="আরবি আয়াতের সঙ্গে বাংলা অনুবাদ" data-en="Arabic verses with Bengali translation">আরবি আয়াতের সঙ্গে বাংলা অনুবাদ</p>
-  </div>
-  <button class="quran-back" id="quranBack" type="button">← ফিরে যান</button>
-  <div class="quran-reader-box">
-    <label for="surahSelect" data-bn="সূরা নির্বাচন করুন" data-en="Select Surah">সূরা নির্বাচন করুন</label>
-    <select id="surahSelect"><option value="">সূরার তালিকা লোড হচ্ছে...</option></select>
-    <p id="quranStatus" class="quran-status" role="status">কুরআনের তথ্য লোড হচ্ছে...</p>
-    <div id="quranVerses"></div>
-    <p class="quran-credit">
-      আরবি পাঠ: <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" style="color:#d6b66d">Tanzil.net</a> (CC BY 3.0, অপরিবর্তিত)। বাংলা অনুবাদ: ড. আবু বকর মুহাম্মদ যাকারিয়া, <a href="https://quranenc.com" target="_blank" rel="noopener noreferrer" style="color:#d6b66d">QuranEnc.com</a>, সংস্করণ 1.1.1। ডেটাসেট: <a href="https://quran-json.risanb.com" target="_blank" rel="noopener noreferrer" style="color:#d6b66d">Quran JSON</a>।
-      <br><span>Source: quran-json.risanb.com · Translation is shown unchanged with attribution.</span>
-    </p>
-  </div>
-</section>
 
 <section class="container" id="social">
   <div class="social-section">
@@ -893,104 +875,7 @@ changeLanguage(currentLanguage);
 </script>
 
 
-<script>
-(() => {
-  const base = "https://quran-json.risanb.com";
-  const surahSelect = document.getElementById("surahSelect");
-  const status = document.getElementById("quranStatus");
-  const versesBox = document.getElementById("quranVerses");
 
-  async function getJson(path) {
-    const response = await fetch(base + path, { mode: "cors" });
-    if (!response.ok) throw new Error("HTTP " + response.status + " — " + path);
-    return response.json();
-  }
-
-  async function loadSurahs() {
-    status.textContent = "সূরার তালিকা লোড হচ্ছে...";
-    try {
-      let data = await getJson("/chapters.json");
-      let chapters = Array.isArray(data) ? data : (data.chapters || data.data || []);
-      if (!Array.isArray(chapters) || chapters.length === 0) {
-        chapters = Array.from({length:114}, (_,i) => ({id:i+1, transliteration:"Surah " + (i+1)}));
-      }
-      surahSelect.innerHTML = "";
-      chapters.forEach((surah) => {
-        const option = document.createElement("option");
-        option.value = surah.id;
-        option.textContent = surah.id + ". " +
-          (surah.transliteration || surah.name_simple || surah.name || "Surah");
-        surahSelect.appendChild(option);
-      });
-      await loadSurah(1);
-    } catch (error) {
-      // Even if chapter metadata is unavailable, allow selecting any of the 114 surahs.
-      surahSelect.innerHTML = "";
-      for (let id=1; id<=114; id++) {
-        const option=document.createElement("option");
-        option.value=id;
-        option.textContent="সূরা " + id;
-        surahSelect.appendChild(option);
-      }
-      status.textContent = "সূরার তালিকা পাওয়া যায়নি; নম্বর দিয়ে সূরা বেছে নিন।";
-      console.error("Quran chapters:", error);
-      await loadSurah(1);
-    }
-  }
-
-  async function loadSurah(id) {
-    status.textContent = "আয়াত লোড হচ্ছে...";
-    versesBox.innerHTML = "";
-    surahSelect.disabled = true;
-    try {
-      const [arabicData, translationData] = await Promise.all([
-        getJson("/text/uthmani/chapters/" + id + ".json"),
-        getJson("/translations/bn-zakaria/chapters/" + id + ".json")
-      ]);
-      const arabicVerses = Array.isArray(arabicData.verses) ? arabicData.verses : [];
-      const translationVerses = Array.isArray(translationData.verses) ? translationData.verses : [];
-      const translations = new Map(
-        translationVerses.map((verse, index) => [
-          Number(verse.id || verse.aya || index + 1),
-          verse.translation || verse.text || ""
-        ])
-      );
-      const fragment = document.createDocumentFragment();
-      arabicVerses.forEach((verse, index) => {
-        const verseId = Number(verse.id || index + 1);
-        const card = document.createElement("article");
-        card.className = "ayah-card";
-        const number = document.createElement("div");
-        number.className = "ayah-number";
-        number.textContent = "আয়াত " + verseId;
-        const arabic = document.createElement("div");
-        arabic.className = "ayah-arabic";
-        arabic.lang = "ar";
-        arabic.textContent = verse.text || "";
-        const translation = document.createElement("p");
-        translation.className = "ayah-translation";
-        translation.lang = "bn";
-        translation.textContent = translations.get(verseId) || "এই আয়াতের অনুবাদ পাওয়া যায়নি।";
-        card.append(number, arabic, translation);
-        fragment.appendChild(card);
-      });
-      if (!arabicVerses.length) throw new Error("এই সূরার আরবি আয়াতের তালিকা খালি।");
-      versesBox.appendChild(fragment);
-      status.textContent = "মোট " + arabicVerses.length + "টি আয়াত";
-    } catch (error) {
-      status.textContent = "লোড হয়নি: " + (error.message || "ইন্টারনেট সংযোগ পরীক্ষা করুন");
-      console.error("Quran reader:", error);
-    } finally {
-      surahSelect.disabled = false;
-    }
-  }
-
-  surahSelect.addEventListener("change", () => {
-    if (surahSelect.value) loadSurah(surahSelect.value);
-  });
-  loadSurahs();
-})();
-</script>
 
 
 <script>
@@ -1019,21 +904,8 @@ changeLanguage(currentLanguage);
   const intro = document.getElementById("serviceDetailIntro");
   const options = document.getElementById("serviceDetailOptions");
   const note = document.getElementById("serviceDetailNote");
-  function showQuran() {
-    document.body.classList.add("reader-mode");
-    document.getElementById("quran-reader").scrollIntoView({behavior:"instant",block:"start"});
-  }
-  function closeQuran() {
-    document.body.classList.remove("reader-mode");
-    document.getElementById("services").scrollIntoView({behavior:"smooth",block:"start"});
-  }
-  document.getElementById("quranBack").addEventListener("click", closeQuran);
-  document.querySelectorAll('a[href="#quran-reader"]').forEach(link => {
-    link.addEventListener("click", event => { event.preventDefault(); showQuran(); });
-  });
   function openService(card) {
     const id = card.dataset.service;
-    if (id === "quran") { showQuran(); return; }
     if (id === "tasbih") {
       const widget = card.querySelector(".tasbih-widget");
       widget.hidden = false;
