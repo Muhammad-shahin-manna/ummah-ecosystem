@@ -24,6 +24,15 @@ Sunnah.com states that scraping and mass reproduction of entire books or collect
 
 A repository's software licence does not automatically prove that every included digitized book, Arabic text edition, database, or translation can be redistributed. For each proposed collection edition, identify the underlying printed edition or publisher, check the rights attached to the digitized text and database, and retain evidence of permission or a clearly applicable open licence. Do not make a blanket licence claim for all records in a repository.
 
+
+### Open Hadith Data (Jaguar16/open-hadith-data) — candidate, not approved for publication
+
+Repository: https://github.com/Jaguar16/open-hadith-data
+
+The repository's README describes six major collections among its dataset, says the dataset is extracted from sunnah.com, and labels its structured data CC0. Its DATA_LICENSE.md separately claims the original Arabic hadith texts are public domain, while warning that the English translations come from sunnah.com and may have separate rights. The repository also explicitly disclaims guarantees of completeness or correctness.
+
+Important limitation: the CC0 statement covers the dataset's structured data/organization, and the repository's own assertion about Arabic texts is not independent proof that its mass extraction and redistribution comply with sunnah.com's terms or that every record is accurate. Because the source identifies sunnah.com as the extraction origin, do not import or publish this dataset until the applicable upstream terms are checked and, where needed, written permission is obtained. Do not use its English translations. Arabic-only use remains on hold pending this review.
+
 ## Requirements before enabling the six-book reader
 
 - Verify the Arabic text source and redistribution rights for each collection and edition.
