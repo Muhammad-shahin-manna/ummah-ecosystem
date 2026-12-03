@@ -154,3 +154,23 @@ References:
 - README: https://github.com/A-Kamran/SemanticHadith-V2/blob/main/README.md
 - MIRO provenance documentation: https://github.com/A-Kamran/SemanticHadith-V2/blob/main/MIRO.md
 - CC0 text: https://github.com/A-Kamran/SemanticHadith-V2/blob/main/LICENSE
+
+
+### New candidate: ibnmukthar/thehadithproject — Bukhari dossier; licence scope and upstream rights unresolved
+
+Repository: https://github.com/ibnmukthar/thehadithproject
+
+Reviewed on 3 December 2026:
+- The repository README describes a public hadith research project and says its collection files live under `data/collections/<id>/`. The Bukhari collection README documents 7,589 source-reference records, a standard-number crosswalk, and machine-proposed isnad/matn parsing. It explicitly says machine-generated chains and splits are proposals, not verified readings.
+- The Bukhari source dossier identifies two upstream sources: Open-Hadith-Data CSV files under ODbL 1.0 (database) + DbCL 1.0 (contents), and fawazahmed0/hadith-api under the Unlicense for the repository, with a public-domain claim for Arabic text typeset on sunnah.com. The dossier says its own text spine is taken from Open-Hadith-Data where aligned, while fawazahmed0 supplies numbering/book-boundary crosswalk and text of last resort.
+- The project root's LICENSE-DATA.md declares CC BY 4.0 for everything under `src/data/`, generated files under `public/api/`, and research memos under `docs/research/`. However, the collection README places the Bukhari collection under root-level `data/collections/`, which is not among those listed licensed paths. Therefore the repository's CC BY 4.0 statement does not clearly cover the Bukhari collection files themselves.
+- The underlying Open-Hadith-Data and fawazahmed0 rights/provenance questions are already unresolved in this audit. The project's careful alignment and numbering notes are useful research documentation, but they do not independently establish upstream redistribution rights or guarantee every text is correct.
+- The Bukhari README documents that its numbering follows the Muhammad Fu'ad Abd al-Baqi numbering used on sunnah.com, including sub-number conventions, and explains that the Open-Hadith-Data row numbers are not the standard numbering. This is useful for auditability but still depends on the cited upstream witnesses.
+- The repository's stated CC BY 4.0 licence is not a reason to assume every file in the repository is covered; exact path scope and upstream obligations must be respected.
+
+Decision: research lead only; not approved for import or public display. Do not use the Bukhari files unless the project maintainer clarifies in writing whether root-level `data/collections/` is intentionally licensed and identifies the rights basis for the upstream Open-Hadith-Data and fawazahmed0 Arabic text. Any future review must also inspect the exact frozen files, exclude modern protected annotations, and independently check numbering and text against identified printed editions. This candidate currently documents Bukhari, not a cleared six-collection release.
+
+References:
+- Repository README: https://github.com/ibnmukthar/thehadithproject
+- Data licence: https://raw.githubusercontent.com/ibnmukthar/thehadithproject/main/LICENSE-DATA.md
+- Bukhari source and numbering dossier: https://raw.githubusercontent.com/ibnmukthar/thehadithproject/main/data/collections/bukhari/README.md
