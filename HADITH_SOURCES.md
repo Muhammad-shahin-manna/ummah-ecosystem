@@ -134,3 +134,23 @@ References:
 - Repository README: https://github.com/samt-qa/open-hadith-data
 - Provenance ledger: https://github.com/samt-qa/open-hadith-data/blob/main/PROVENANCE.md
 - Data licence: https://github.com/samt-qa/open-hadith-data/blob/main/LICENSE-DATA.md
+
+
+### New candidate: A-Kamran/SemanticHadith-V2 — CC0 declared, source-text rights not independently cleared
+
+Repository: https://github.com/A-Kamran/SemanticHadith-V2
+
+Reviewed on 3 December 2026:
+- The repository contains a Semantic Hadith knowledge graph and ontology, with Arabic hadith text, narrator chains, and linked metadata. Its GitHub repository metadata identifies CC0 1.0, and the repository includes a CC0 legal text.
+- The project's MIRO documentation identifies `http://www.islamicurdubooks.com/` as the source knowledge location. It does not identify the exact printed/digital edition for each of the six collections, nor provide a collection-by-collection rights statement or a permission record from that source website.
+- CC0 is a declaration by the repository affirmer to the extent of rights that person owns. The CC0 text itself disclaims responsibility for clearing rights belonging to other people. Therefore, the repository's CC0 declaration is not independent proof that third-party transcribed source texts or database material were theirs to dedicate.
+- The ontology documentation is useful for understanding the data model and narrator-chain structure, but that does not establish hadith text accuracy, completeness, or canonical numbering. The research paper citation in the README is not a substitute for a documented source edition and reuse permission.
+- A separate downstream project, arriqaaq/ilm, reports 34,457 records across the six collections and labels the source “Academic open access”; that is a downstream project's description, not a license grant from the original source website or proof of edition-level rights. Do not rely on that label as clearance.
+
+Decision: research lead only; not approved for Ummah Ecosystem publication or bulk import. Before reconsidering, obtain written clarification from the SemanticHadith authors and, if applicable, the source website/rightsholder covering redistribution of the exact Arabic text and database. Then independently verify collection coverage, printed edition, hadith numbering, and sample text accuracy. Exclude English translations and any separately protected annotations. Keep the six-book reader as a placeholder meanwhile.
+
+References:
+- Repository: https://github.com/A-Kamran/SemanticHadith-V2
+- README: https://github.com/A-Kamran/SemanticHadith-V2/blob/main/README.md
+- MIRO provenance documentation: https://github.com/A-Kamran/SemanticHadith-V2/blob/main/MIRO.md
+- CC0 text: https://github.com/A-Kamran/SemanticHadith-V2/blob/main/LICENSE
