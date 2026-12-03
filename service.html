@@ -14,12 +14,15 @@ main{max-width:760px;margin:34px auto;padding:16px}.back{display:inline-block;co
 .status{display:inline-block;margin-top:18px;padding:9px 17px;border-radius:20px;background:#f0f1f4;color:#4b5565;font-size:14px}
 .tasbih{margin-top:22px;padding:22px;border:1px solid #cbd8ee;border-radius:18px;background:linear-gradient(145deg,#eaf2ff 0%,#e9e7ff 52%,#f2edff 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}.tasbih-name{font-size:23px;font-weight:700;margin:6px}.count{font-size:48px;font-weight:700;margin:16px}.primary,.secondary{border:0;border-radius:14px;padding:14px 22px;font-size:16px;cursor:pointer}.primary{background:#17243b;color:#fff;min-width:190px}.secondary{background:#eef0f4;color:#25334a;margin-left:8px}.hint{color:#687386;font-size:14px;line-height:1.8}.final{font-size:20px;line-height:2.1;margin-top:20px}
 @media(max-width:520px){.panel{padding:22px 16px}.panel h1{font-size:23px}.secondary{margin:10px 0 0}}
+
+.calendar-wrap{margin-top:22px;text-align:left}.today-card{padding:20px;border-radius:18px;background:linear-gradient(135deg,#e8f5ec,#f4fbf5);border:1px solid #cfe5d5;text-align:center}.today-card .hijri{font-size:25px;font-weight:700;color:#145b36;margin:8px 0}.today-card .greg{color:#647568;font-size:14px}.event-title{font-size:19px;margin:24px 0 12px;color:#174b30}.event-list{display:grid;gap:10px}.event{padding:13px 15px;border:1px solid #e2e9e3;border-radius:14px;background:#fff}.event strong{display:block;color:#1e5134}.event small{display:block;color:#6c786f;margin-top:5px;line-height:1.6}.event .left{color:#21663e;font-weight:700;font-size:13px;margin-top:7px}.calendar-note{font-size:12px;color:#78847b;line-height:1.7;margin-top:14px}
+
 </style>
 </head>
 <body>
 <header><a class="brand" href="index.html">Ummah Ecosystem</a><button class="lang" id="lang">English</button></header>
 <main><a class="back" href="index.html" id="back">← হোমে ফিরে যান</a>
-<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">শীঘ্রই আসছে</span><div id="tasbihArea"></div></section>
+<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">শীঘ্রই আসছে</span><div id="tasbihArea"></div><div id="calendarArea"></div></section>
 </main>
 <script>
 const services={
@@ -43,6 +46,40 @@ const $=id=>document.getElementById(id);
 function render(){ $("icon").textContent=item.icon;$("title").textContent=language==="bn"?item.bn:item.en;$("desc").textContent=language==="bn"?item.db:item.de;$("status").textContent=key==="tasbih"?(language==="bn"?"যিকির গণনা করুন":"Count Dhikr"):(language==="bn"?"শীঘ্রই আসছে":"Coming Soon");$("back").textContent=language==="bn"?"← হোমে ফিরে যান":"← Back to Home";$("lang").textContent=language==="bn"?"English":"বাংলা";}
 $("lang").addEventListener("click",()=>{language=language==="bn"?"en":"bn";render();});
 render();
+if(key==="calendar"){
+  $("status").textContent=language==="bn"?"আজকের ইসলামিক তারিখ":"Today’s Islamic Date";
+  $("calendarArea").innerHTML='<div class="calendar-wrap"><div class="today-card"><div id="todayLabel">আজকের হিজরি তারিখ</div><div class="hijri" id="hijriToday">লোড হচ্ছে...</div><div class="greg" id="gregToday"></div></div><h2 class="event-title" id="eventTitle">আসন্ন গুরুত্বপূর্ণ ইসলামি দিবস</h2><div class="event-list" id="eventList"></div><p class="calendar-note" id="calendarNote">তারিখগুলো বাংলাদেশে চাঁদ দেখার ওপর নির্ভরশীল। এখানে দেখানো ইংরেজি তারিখগুলো সম্ভাব্য; ইসলামিক ফাউন্ডেশন/জাতীয় চাঁদ দেখা কমিটির ঘোষণাই চূড়ান্ত।</p></div>';
+  try{
+    const now=new Date();
+    const hijri=new Intl.DateTimeFormat("bn-BD-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(now);
+    $("hijriToday").textContent=hijri;
+    $("gregToday").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+  }catch(e){$("hijriToday").textContent="হিজরি তারিখ দেখানো যাচ্ছে না";}
+  const events=[
+    {name:"শবে মেরাজ",hijri:"২৭ রজব ১৪৪৮",date:"2027-01-06"},
+    {name:"শবে বরাত",hijri:"১৫ শাবান ১৪৪৮",date:"2027-01-24"},
+    {name:"রমজান শুরু (সম্ভাব্য)",hijri:"১ রমজান ১৪৪৮",date:"2027-02-09"},
+    {name:"শবে কদর",hijri:"২৭ রমজান ১৪৪৮",date:"2027-03-07"},
+    {name:"ঈদুল ফিতর",hijri:"১ শাওয়াল ১৪৪৮",date:"2027-03-10"},
+    {name:"আরাফার দিন",hijri:"৯ জিলহজ ১৪৪৮",date:"2027-05-16"},
+    {name:"ঈদুল আজহা",hijri:"১০ জিলহজ ১৪৪৮",date:"2027-05-17"},
+    {name:"হিজরি নববর্ষ",hijri:"১ মহররম ১৪৪৯",date:"2027-06-06"}
+  ];
+  const fmt=d=>new Intl.DateTimeFormat("bn-BD",{day:"numeric",month:"long",year:"numeric"}).format(d);
+  const today=new Date();today.setHours(0,0,0,0);
+  const upcoming=events.filter(ev=>new Date(ev.date+"T00:00:00")>=today);
+  $("eventList").innerHTML=upcoming.map(ev=>{
+    const d=new Date(ev.date+"T00:00:00");
+    const days=Math.ceil((d-today)/86400000);
+    return '<div class="event"><strong>'+ev.name+'</strong><small>'+ev.hijri+' · '+fmt(d)+'</small><div class="left">'+(days===0?"আজ":days+" দিন বাকি")+'</div></div>';
+  }).join("");
+  if(language==="en"){
+    $("todayLabel").textContent="Today’s Hijri date";
+    $("eventTitle").textContent="Upcoming Islamic occasions";
+    $("calendarNote").textContent="Dates in Bangladesh depend on local moon sighting. Gregorian dates shown are estimates; follow the official announcement by the National Moon Sighting Committee and Islamic Foundation Bangladesh.";
+    $("eventList").innerHTML=upcoming.map(ev=>{const d=new Date(ev.date+"T00:00:00");const days=Math.ceil((d-today)/86400000);return '<div class="event"><strong>'+ev.name+'</strong><small>'+ev.hijri+' · '+new Intl.DateTimeFormat("en",{day:"numeric",month:"long",year:"numeric"}).format(d)+'</small><div class="left">'+(days===0?"Today":days+" days left")+'</div></div>';}).join("");
+  }
+}
 if(key==="tasbih"){
 $("tasbihArea").innerHTML='<div class="tasbih"><div class="tasbih-name" id="dhikrName">সুবহানাল্লাহ</div><div class="count" id="dhikrCount">০ / ৩৩</div><button class="primary" id="tap">যিকির গণনা</button><button class="secondary" id="reset">রিসেট</button><p class="hint" id="progress">১ম যিকির</p><div class="final" id="final" hidden>لَا إِلَٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ<br><span>লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু, ওয়া হুয়া আলা কুল্লি শাইয়িন কাদীর</span></div></div>';
 const names=["সুবহানাল্লাহ","আলহামদুলিল্লাহ","আল্লাহু আকবার"];let stage=0,count=0;
