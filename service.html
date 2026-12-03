@@ -162,17 +162,28 @@ if(key==="calendar"){
 }
 
 if(key==="hadith"){
-  $("status").textContent="হাদিসের কিতাবসমূহ";
-  $("hadithArea").innerHTML='<div class="hadith-app"><div class="hadith-card"><h2 style="margin-top:0;color:#07543d">হাদিসের কিতাবসমূহ</h2><p class="hadith-bn">প্রতিটি কিতাব আলাদাভাবে সাজানো হবে। নির্ভরযোগ্য আরবি মূল পাঠ, বাংলা অনুবাদ, হাদিস নম্বর ও প্রকাশনার অনুমতি যাচাই না হওয়া পর্যন্ত কোনো হাদিস এখানে দেখানো হবে না।</p><div class="hadith-list" id="hadithBooks"></div><p class="hadith-source">নীতিমালা: ভুল নম্বর, অযাচাইকৃত বর্ণনা, বানানো সূত্র বা অনুমতি ছাড়া কপি করা অনুবাদ প্রকাশ করা হবে না।</p></div></div>';
+  $("status").textContent=language==="bn"?"হাদিসের কিতাবসমূহ":"Hadith collections";
+  $("hadithArea").innerHTML='<div class="hadith-app"><div class="hadith-card"><h2 style="margin-top:0;color:#07543d" id="hadithHeading">হাদিসের কিতাবসমূহ</h2><p class="hadith-bn" id="hadithIntro">প্রথমে নির্ভরযোগ্য মূল উৎসের সঙ্গে সংযুক্ত পাঠক দেওয়া হচ্ছে। এই পাইলটে হাদিসের লেখা আমাদের সার্ভারে কপি করা হচ্ছে না; মূল পাঠ Wikisource-এ দেখা যাবে।</p><div class="hadith-list" id="hadithBooks"></div><p class="hadith-source" id="hadithCredit">আরবি উৎস: Wikisource contributors · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (অবদানকৃত পাঠের ক্ষেত্রে)। <a href="https://www.halalcalculator.com/hadith/" target="_blank" rel="noopener">উৎস ও সংস্করণ-সংক্রান্ত নোট</a>।</p><p class="hadith-source" id="hadithCaution">সতর্কতা: Wikisource-এর এই সংস্করণ স্বাধীনভাবে সম্পূর্ণ যাচাই করা হয়নি; অধ্যায়সূচি অসম্পূর্ণ হতে পারে এবং সংস্করণভেদে নম্বর আলাদা হতে পারে। তাই এটিকে এখনো পূর্ণাঙ্গ বা আলেম-যাচাইকৃত ডেটাসেট বলা হচ্ছে না।</p></div></div>';
   const books=[
-    {name:"সহিহ বুখারি",en:"Sahih al-Bukhari"},
+    {name:"সহিহ বুখারি",en:"Sahih al-Bukhari",links:[{bn:"ওহির সূচনা — হাদিস ১–৭",en:"Beginning of Revelation — Hadith 1–7",url:"https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_بدء_الوحي"},{bn:"ঈমান — হাদিস ৮–১০",en:"Belief — Hadith 8–10",url:"https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_الإيمان"}]},
     {name:"সহিহ মুসলিম",en:"Sahih Muslim"},
     {name:"সুনান আবু দাউদ",en:"Sunan Abi Dawud"},
     {name:"জামে আত-তিরমিজি",en:"Jami' at-Tirmidhi"},
     {name:"সুনান আন-নাসায়ি",en:"Sunan an-Nasa'i"},
     {name:"সুনান ইবনে মাজাহ",en:"Sunan Ibn Majah"}
   ];
-  $("hadithBooks").innerHTML=books.map((book,index)=>'<article class="hadith-card"><div class="hadith-ref">কিতাব '+(index+1)+'</div><h3 style="margin:4px 0;color:#07543d">'+book.name+'</h3><div class="hadith-bn">'+book.en+'</div><div class="hadith-source">যাচাইকৃত বাংলা হাদিসের তথ্য যুক্ত হওয়ার অপেক্ষায়</div></article>').join("");
+  function renderHadithBooks(){
+    $("hadithHeading").textContent=language==="bn"?"হাদিসের কিতাবসমূহ":"Hadith collections";
+    $("hadithIntro").textContent=language==="bn"?"প্রথমে নির্ভরযোগ্য মূল উৎসের সঙ্গে সংযুক্ত পাঠক দেওয়া হচ্ছে। এই পাইলটে হাদিসের লেখা আমাদের সার্ভারে কপি করা হচ্ছে না; মূল পাঠ Wikisource-এ দেখা যাবে।":"A source-linked reader is being introduced first. This pilot does not copy hadith text to our server; the original text remains on Wikisource.";
+    $("hadithBooks").innerHTML=books.map((book,index)=>{
+      const links=book.links?book.links.map(link=>'<div class="hadith-source"><a href="'+link.url+'" target="_blank" rel="noopener">'+(language==="bn"?link.bn:link.en)+' ↗</a></div>').join(""):'<div class="hadith-source">'+(language==="bn"?"নির্ভরযোগ্য উৎস ও লাইসেন্স যাচাই চলছে":"Source and licence review pending")+'</div>';
+      return '<article class="hadith-card"><div class="hadith-ref">'+(language==="bn"?"কিতাব ":"Collection ")+(index+1)+'</div><h3 style="margin:4px 0;color:#07543d">'+(language==="bn"?book.name:book.en)+'</h3>'+links+'</article>';
+    }).join("");
+    $("hadithCredit").innerHTML=(language==="bn"?"আরবি উৎস: Wikisource contributors · ":"Arabic source: Wikisource contributors · ")+'<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> '+(language==="bn"?"(অবদানকৃত পাঠের ক্ষেত্রে)। ":"(for contributed text). ")+'<a href="https://www.halalcalculator.com/hadith/" target="_blank" rel="noopener">'+(language==="bn"?"উৎস ও সংস্করণ-সংক্রান্ত নোট":"Source and edition notes")+'</a>.';
+    $("hadithCaution").textContent=language==="bn"?"সতর্কতা: Wikisource-এর এই সংস্করণ স্বাধীনভাবে সম্পূর্ণ যাচাই করা হয়নি; অধ্যায়সূচি অসম্পূর্ণ হতে পারে এবং সংস্করণভেদে নম্বর আলাদা হতে পারে। তাই এটিকে এখনো পূর্ণাঙ্গ বা আলেম-যাচাইকৃত ডেটাসেট বলা হচ্ছে না.":"Caution: This Wikisource edition has not been independently checked in full; its chapter index may be incomplete and numbering can differ by edition. It is not presented as a complete or scholar-certified dataset.";
+  }
+  renderHadithBooks();
+  $("lang").addEventListener("click",renderHadithBooks);
 }
 
 if(key==="tasbih"){
