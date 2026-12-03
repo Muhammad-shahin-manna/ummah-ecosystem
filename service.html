@@ -63,12 +63,14 @@ main{max-width:820px!important;margin:34px auto!important}
 .calendar-controls button{border-radius:12px!important}
 @media(max-width:520px){main{margin:22px auto!important}.panel{border-radius:20px!important}}
 
-</style>
+
+.hadith-app{margin-top:22px;text-align:left}.hadith-tools{display:grid;gap:11px;margin-bottom:16px}.hadith-select,.hadith-search{width:100%;padding:14px 15px;border:1px solid #d7e5da;border-radius:13px;background:#fff;color:#214333;font:inherit;outline:none}.hadith-search:focus,.hadith-select:focus{border-color:#16815b;box-shadow:0 0 0 3px #16815b18}.hadith-status{font-size:13px;color:#718176;margin:8px 2px 14px}.hadith-list{display:grid;gap:13px}.hadith-card{padding:18px;border:1px solid #dce9df;border-radius:17px;background:linear-gradient(145deg,#fff,#f9fcf9);box-shadow:0 7px 20px rgba(18,70,46,.045)}.hadith-ref{font-size:12px;color:#14704d;font-weight:700;margin-bottom:12px}.hadith-ar{font-family:"Times New Roman",serif;font-size:25px;line-height:2.05;text-align:right;direction:rtl;color:#173d35;margin:6px 0 14px}.hadith-bn{font-size:16px;line-height:1.95;color:#31483b;white-space:pre-wrap}.hadith-grade{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:30px;background:#edf6ef;color:#26704b;font-size:12px}.hadith-source{font-size:12px;line-height:1.7;color:#718176;margin-top:18px}.hadith-source a{color:#08734f}.hadith-more{display:block;margin:18px auto 0;padding:12px 20px;border:0;border-radius:12px;background:#08734f;color:white;font:inherit}.hadith-empty{padding:22px;text-align:center;color:#758176;background:#f7faf7;border-radius:14px}
+\n</style>
 </head>
 <body>
 <header><a class="brand" href="index.html">Ummah Ecosystem</a><button class="lang" id="lang">English</button></header>
 <main><a class="back" href="index.html" id="back">← হোমে ফিরে যান</a>
-<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">শীঘ্রই আসছে</span><div id="tasbihArea"></div><div id="calendarArea"></div></section>
+<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">শীঘ্রই আসছে</span><div id="tasbihArea"></div><div id="calendarArea"></div><div id="hadithArea"></div></section>
 </main>
 <script>
 const services={
@@ -157,7 +159,58 @@ if(key==="calendar"){
     $("eventList").innerHTML=upcoming.map(ev=>{const d=new Date(ev.date+"T00:00:00");const days=Math.ceil((d-today)/86400000);return '<div class="event"><strong>'+ev.name+'</strong><small>'+ev.hijri+' · '+new Intl.DateTimeFormat("en",{day:"numeric",month:"long",year:"numeric"}).format(d)+'</small><div class="left">'+(days===0?"Today":days+" days left")+'</div></div>';}).join("");
   }
 }
-if(key==="tasbih"){
+
+if(key==="hadith"){
+  $("status").textContent="হাদিস পড়ুন ও খুঁজুন";
+  $("hadithArea").innerHTML='<div class="hadith-app"><div class="hadith-tools"><select class="hadith-select" id="hadithBook" aria-label="হাদিসের বই"><option value="bukhari">সহিহ বুখারি</option><option value="muslim">সহিহ মুসলিম</option><option value="abudawud">সুনান আবু দাউদ</option><option value="tirmidhi">জামে আত-তিরমিজি</option><option value="nasai">সুনান আন-নাসায়ি</option><option value="ibnmajah">সুনান ইবনে মাজাহ</option></select><input class="hadith-search" id="hadithSearch" type="search" placeholder="হাদিস নম্বর বা বাংলা/আরবি শব্দ লিখে খুঁজুন..."><div class="hadith-status" id="hadithStatus">হাদিস লোড হচ্ছে...</div></div><div class="hadith-list" id="hadithList"></div><button class="hadith-more" id="hadithMore" type="button" hidden>আরও হাদিস দেখুন</button><p class="hadith-source">তথ্যসূত্র: <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener">fawazahmed0 Hadith API</a> (Unlicense dataset)। আরবি ও বাংলা পাঠ মূল ডেটাসেট থেকে নেওয়া। হাদিসের নম্বর সংস্করণভেদে ভিন্ন হতে পারে।</p></div>';
+  const books={
+    bukhari:{bn:"সহিহ বুখারি",bnEdition:"ben-bukhari",arEdition:"ara-bukhari"},
+    muslim:{bn:"সহিহ মুসলিম",bnEdition:"ben-muslim",arEdition:"ara-muslim"},
+    abudawud:{bn:"সুনান আবু দাউদ",bnEdition:"ben-abudawud",arEdition:"ara-abudawud"},
+    tirmidhi:{bn:"জামে আত-তিরমিজি",bnEdition:"ben-tirmidhi",arEdition:"ara-tirmidhi"},
+    nasai:{bn:"সুনান আন-নাসায়ি",bnEdition:"ben-nasai",arEdition:"ara-nasai"},
+    ibnmajah:{bn:"সুনান ইবনে মাজাহ",bnEdition:"ben-ibnmajah",arEdition:"ara-ibnmajah"}
+  };
+  let current=[],filtered=[],shown=0,loading=false;
+  const pageSize=15;
+  const api="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
+  function safeText(s){return String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+  function renderHadith(reset=true){
+    if(reset){shown=0;$("hadithList").innerHTML="";}
+    const batch=filtered.slice(shown,shown+pageSize);
+    if(reset&&!batch.length){$("hadithList").innerHTML='<div class="hadith-empty">কোনো হাদিস পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>';}
+    const html=batch.map(h=>'<article class="hadith-card"><div class="hadith-ref">'+safeText(books[$("hadithBook").value].bn)+' · হাদিস নং '+safeText(h.number)+'</div>'+(h.ar?'<div class="hadith-ar" lang="ar" dir="rtl">'+safeText(h.ar)+'</div>':'')+'<div class="hadith-bn">'+safeText(h.bn||"বাংলা অনুবাদ পাওয়া যায়নি।")+'</div></article>').join("");
+    $("hadithList").insertAdjacentHTML("beforeend",html);
+    shown+=batch.length;
+    $("hadithMore").hidden=shown>=filtered.length;
+    $("hadithStatus").textContent=loading?"হাদিস লোড হচ্ছে...":(filtered.length+"টি ফলাফল");
+  }
+  async function loadHadith(){
+    loading=true;$("hadithStatus").textContent="হাদিস লোড হচ্ছে...";$("hadithList").innerHTML="";$("hadithMore").hidden=true;
+    const book=books[$("hadithBook").value];
+    try{
+      const [bnRes,arRes]=await Promise.all([fetch(api+book.bnEdition+".json"),fetch(api+book.arEdition+".json")]);
+      if(!bnRes.ok||!arRes.ok)throw new Error("data unavailable");
+      const [bnData,arData]=await Promise.all([bnRes.json(),arRes.json()]);
+      const arabic=new Map((arData.hadiths||[]).map(h=>[Number(h.hadithnumber),h.text||""]));
+      current=(bnData.hadiths||[]).map(h=>({number:Number(h.hadithnumber),bn:h.text||"",ar:arabic.get(Number(h.hadithnumber))||""}));
+      current.sort((a,b)=>a.number-b.number);loading=false;applySearch();
+    }catch(e){
+      loading=false;$("hadithStatus").textContent="দুঃখিত, এখন হাদিস ডেটা লোড হচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";
+      $("hadithList").innerHTML='<div class="hadith-empty">হাদিসের তথ্য পাওয়া যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।</div>';
+    }
+  }
+  function applySearch(){
+    const q=$("hadithSearch").value.trim().toLocaleLowerCase();
+    filtered=!q?current:current.filter(h=>String(h.number)===q||h.bn.toLocaleLowerCase().includes(q)||h.ar.includes(q));
+    renderHadith(true);
+  }
+  $("hadithBook").addEventListener("change",loadHadith);
+  $("hadithSearch").addEventListener("input",applySearch);
+  $("hadithMore").addEventListener("click",()=>renderHadith(false));
+  loadHadith();
+}
+\nif(key==="tasbih"){
 $("tasbihArea").innerHTML='<div class="tasbih"><div class="dhikr-arabic" id="dhikrArabic" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ</div><div class="tasbih-name" id="dhikrName">সুবহানাল্লাহ</div><div class="count" id="dhikrCount">০ / ৩৩</div><button class="primary" id="tap">যিকির গণনা</button><button class="secondary" id="reset">রিসেট</button><p class="hint" id="progress">১ম যিকির</p><div class="final" id="final" hidden>لَا إِلَٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ<br><span>লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু, ওয়া হুয়া আলা কুল্লি শাইয়িন কাদীর</span><p class="hint" style="margin-top:12px;color:#31445f">অর্থ: আল্লাহ ছাড়া কোনো উপাস্য নেই, তিনি এক, তাঁর কোনো শরিক নেই। রাজত্ব তাঁরই এবং সমস্ত প্রশংসা তাঁরই। তিনি সব কিছুর ওপর ক্ষমতাবান।</p></div></div>';
 const names=["সুবহানাল্লাহ","আলহামদুলিল্লাহ","আল্লাহু আকবার"];const arabicNames=["سُبْحَانَ اللّٰهِ","الْحَمْدُ لِلّٰهِ","اللّٰهُ أَكْبَرُ"];let stage=0,count=0;
 const digits=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
