@@ -701,6 +701,19 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
 .hadith-notice {padding:14px;border:1px solid #e5e7eb;border-radius:12px;background:#f8fafc;color:#344054;font-size:13px;line-height:1.8}
 .hadith-source a {color:#17243b}
 @media(max-width:600px){.hadith-controls{grid-template-columns:1fr}.hadith-box{padding:15px}}
+.hadith-results{display:grid;gap:9px;margin:14px 0}
+.hadith-result{width:100%;padding:13px 14px;text-align:right;border:1px solid #e1e5ec;border-radius:12px;background:#fff;color:#17243b;font:inherit;cursor:pointer}
+.hadith-result strong{display:block;text-align:left;font-size:12px;color:#667085;margin-bottom:5px}
+.hadith-result:hover{border-color:#9aa8bd;background:#f8fafc}
+.hadith-more{width:100%;padding:11px;border:1px solid #17243b;border-radius:11px;background:#17243b;color:#fff;font:inherit;cursor:pointer}
+.hadith-detail{margin-top:18px;padding:17px;border:1px solid #dce2eb;border-radius:14px;background:#fbfcfe}
+.hadith-detail h3{font-size:17px;color:#17243b;margin-bottom:12px}
+.hadith-arabic{direction:rtl;text-align:right;font-size:25px;line-height:2.1;color:#17243b;margin:14px 0}
+.hadith-bengali{font-size:16px;line-height:2;color:#252b36;white-space:pre-wrap}
+.hadith-meta{font-size:12px;line-height:1.8;color:#667085;margin-top:13px;border-top:1px solid #e3e7ee;padding-top:10px}
+.hadith-note{font-size:12px;color:#667085;line-height:1.8;margin-top:12px}
+.hadith-detail[hidden],.hadith-results[hidden]{display:none!important}
+
 
 </style>
 </head>
@@ -801,28 +814,23 @@ footer {background:#17243b;color:#eef1f6;border-top:1px solid #17243b}
   <div class="hadith-box">
     <button class="hadith-back" id="hadithBack" type="button">← সেবাসমূহে ফিরে যান</button>
     <h2>হাদিস লাইব্রেরি</h2>
-    <p class="hadith-subtitle">আরবি মূল ও বাংলা অনুবাদ · নির্ভরযোগ্য সূত্র ও রেফারেন্সসহ</p>
+    <p class="hadith-subtitle">আরবি মূল ও বাংলা অনুবাদ · বিষয়ভিত্তিক নির্ভরযোগ্য হাদিস</p>
     <div class="hadith-controls">
-      <select id="hadithBook" aria-label="হাদিসের বই নির্বাচন">
-        <option value="bukhari">সহিহ আল-বুখারি</option>
-        <option value="muslim">সহিহ মুসলিম</option>
-        <option value="abudawud">সুনান আবু দাউদ</option>
-        <option value="tirmidhi">জামে আত-তিরমিজি</option>
-        <option value="nasai">সুনান আন-নাসাঈ</option>
-        <option value="ibnmajah">সুনান ইবন মাজাহ</option>
-        <option value="nawawi">ইমাম নববীর ৪০ হাদিস</option>
+      <select id="hadithCategory" aria-label="হাদিসের বিষয় নির্বাচন">
+        <option value="">বিষয়ের তালিকা লোড হচ্ছে...</option>
       </select>
-      <input id="hadithSearch" type="search" placeholder="হাদিস নম্বর / বাংলা বা আরবি শব্দ দিয়ে খুঁজুন" disabled>
+      <input id="hadithSearch" type="search" placeholder="এই তালিকায় নম্বর বা বাংলা/আরবি শব্দ খুঁজুন">
     </div>
-    <p class="hadith-status" id="hadithStatus" role="status">হাদিসের বাংলা অনুবাদের উৎস ও পুনঃপ্রকাশের অনুমতি যাচাই করা হচ্ছে।</p>
-    <div class="hadith-notice">
-      <strong>ডেটা ব্যবহারের স্বচ্ছতা:</strong> সম্ভাব্য উন্মুক্ত হাদিস ডেটাসেটে একাধিক বইয়ের বাংলা সংস্করণ পাওয়া যায়। তবে তালিকায় অনুবাদকের নাম ও মূল উৎস অনুল্লিখিত। তাই অনুমতি ও অনুবাদ-স্বত্ব নিশ্চিত না হওয়া পর্যন্ত কোনো অনুবাদ প্রকাশ করা হচ্ছে না।
-    </div>
-    <p class="hadith-source" style="margin-top:14px">
-      সম্ভাব্য ডেটা প্রকল্প: <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener noreferrer">Hadith API (GitHub)</a> ·
-      প্রকল্পের লাইসেন্স: <a href="https://github.com/fawazahmed0/hadith-api/blob/1/LICENSE" target="_blank" rel="noopener noreferrer">Unlicense</a>।
-      প্রতিটি অনুবাদের স্বতন্ত্র উৎস ও অনুমতি আলাদাভাবে যাচাই প্রয়োজন।
+    <p class="hadith-status" id="hadithStatus" role="status">বাংলা হাদিসের তালিকা লোড হচ্ছে...</p>
+    <div id="hadithResults" class="hadith-results"></div>
+    <button id="hadithMore" class="hadith-more" type="button" hidden>আরও হাদিস দেখুন</button>
+    <article id="hadithDetail" class="hadith-detail" hidden></article>
+    <p class="hadith-source">
+      **উৎস:** <a href="https://hadeethenc.com/bn" target="_blank" rel="noopener noreferrer">HadeethEnc.com — নববী হাদীসের অনুবাদ বিশ্বকোষ</a>।
+      বাংলা সংস্করণ: v1.56.0 (১২ জুন ২০২৬)। অনুবাদ অপরিবর্তিতভাবে দেখানো হবে; প্রকাশক/উৎস ও সংস্করণ উল্লেখ থাকবে।
+      <a href="https://hadeethenc.com/en/check/bn/v1.56.0" target="_blank" rel="noopener noreferrer">সর্বশেষ সংস্করণ যাচাই</a>।
     </p>
+    <p class="hadith-note">গুরুত্বপূর্ণ: এই উৎসটি বিষয়ভিত্তিক নির্বাচিত হাদিসের বিশ্বকোষ; এটি সহিহ বুখারি, সহিহ মুসলিমসহ ছয়টি মূল গ্রন্থের পূর্ণাঙ্গ বিকল্প নয়। এখানে হাদিসের নম্বর হলো HadeethEnc-এর নিজস্ব আইডি, মূল গ্রন্থের নম্বর নয়।</p>
   </div>
 </section>
 
@@ -1134,6 +1142,149 @@ changeLanguage(currentLanguage);
       if (card) openService(card);
     });
   });
+})();
+</script>
+
+
+<script>
+(() => {
+  const api = "https://hadeethenc.com/api/v1";
+  const category = document.getElementById("hadithCategory");
+  const search = document.getElementById("hadithSearch");
+  const status = document.getElementById("hadithStatus");
+  const results = document.getElementById("hadithResults");
+  const more = document.getElementById("hadithMore");
+  const detail = document.getElementById("hadithDetail");
+  if (!category || !search || !status || !results || !more || !detail) return;
+
+  let page = 1;
+  let lastPage = 1;
+  let loaded = [];
+  let requestToken = 0;
+
+  async function getJson(url) {
+    const response = await fetch(url, {mode:"cors"});
+    if (!response.ok) throw new Error("সার্ভার ত্রুটি: " + response.status);
+    return response.json();
+  }
+  function element(tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = value;
+    return node;
+  }
+  function renderList() {
+    const q = search.value.trim().toLocaleLowerCase();
+    const filtered = loaded.filter(item => {
+      const title = String(item.title || "").toLocaleLowerCase();
+      return !q || String(item.id) === q || title.includes(q);
+    });
+    results.replaceChildren();
+    filtered.forEach(item => {
+      const button = element("button","hadith-result");
+      button.type = "button";
+      const id = element("strong","", "হাদিস আইডি: " + item.id);
+      const title = element("span","", item.title || "হাদিসের বিবরণ");
+      button.append(id,title);
+      button.addEventListener("click", () => loadDetail(item.id));
+      results.appendChild(button);
+    });
+    if (!filtered.length) {
+      results.appendChild(element("p","hadith-status", q ? "এই লোড করা তালিকায় মেলেনি। আরও পৃষ্ঠা লোড করুন বা অন্য বিষয় বেছে নিন।" : "এই বিষয়ে এখন কোনো হাদিস পাওয়া যায়নি।"));
+    }
+  }
+  async function loadPage(reset) {
+    const catId = category.value;
+    if (!catId) return;
+    if (reset) {
+      page = 1;
+      loaded = [];
+      detail.hidden = true;
+      detail.replaceChildren();
+      results.replaceChildren();
+    }
+    const token = ++requestToken;
+    more.disabled = true;
+    status.textContent = "হাদিসের তালিকা আনা হচ্ছে...";
+    try {
+      const data = await getJson(api + "/hadeeths/list/?language=bn&category_id=" + encodeURIComponent(catId) + "&page=" + page + "&per_page=20");
+      if (token !== requestToken) return;
+      const items = Array.isArray(data.data) ? data.data : [];
+      loaded = reset ? items : loaded.concat(items);
+      lastPage = Number(data.meta && data.meta.last_page) || page;
+      status.textContent = "এই বিষয়ে " + (data.meta && data.meta.total_items ? data.meta.total_items : loaded.length) + "টি হাদিসের রেকর্ড আছে। দেখানো হচ্ছে " + loaded.length + "টি।";
+      renderList();
+      more.hidden = page >= lastPage;
+    } catch (error) {
+      status.textContent = "হাদিস লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";
+      console.error("Hadith list:", error);
+    } finally {
+      more.disabled = false;
+    }
+  }
+  async function loadDetail(id) {
+    detail.hidden = false;
+    detail.replaceChildren(element("p","hadith-status","হাদিসের আরবি ও বাংলা পাঠ আনা হচ্ছে..."));
+    detail.scrollIntoView({behavior:"smooth",block:"nearest"});
+    try {
+      const [bn, ar] = await Promise.all([
+        getJson(api + "/hadeeths/one/?language=bn&id=" + encodeURIComponent(id)),
+        getJson(api + "/hadeeths/one/?language=ar&id=" + encodeURIComponent(id))
+      ]);
+      detail.replaceChildren();
+      detail.appendChild(element("h3","",bn.title || ar.title || "হাদিস"));
+      const arabicText = ar.hadeeth || ar.hadith || ar.text || ar.matn || ar.title || "";
+      const bengaliText = bn.hadeeth || bn.hadith || bn.text || bn.matn || "";
+      if (arabicText) {
+        const arabic = element("p","hadith-arabic",arabicText);
+        arabic.lang = "ar";
+        detail.appendChild(arabic);
+      }
+      if (bengaliText) {
+        const bengali = element("p","hadith-bengali",bengaliText);
+        bengali.lang = "bn";
+        detail.appendChild(bengali);
+      } else {
+        detail.appendChild(element("p","hadith-bengali","এই হাদিসের বাংলা পাঠ পাওয়া যায়নি।"));
+      }
+      const meta = [];
+      meta.push("HadeethEnc আইডি: " + id);
+      if (ar.grade || ar.grade_text || bn.grade || bn.grade_text) meta.push("হাদিসের মান: " + (ar.grade || ar.grade_text || bn.grade || bn.grade_text));
+      if (ar.reference || bn.reference) meta.push("রেফারেন্স: " + (ar.reference || bn.reference));
+      meta.push("উৎস: HadeethEnc.com · বাংলা সংস্করণ v1.56.0");
+      detail.appendChild(element("p","hadith-meta",meta.join("\n")));
+      const sourceLink = element("a","","মূল উৎসে বিস্তারিত দেখুন");
+      sourceLink.href = "https://hadeethenc.com/bn/show/" + id;
+      sourceLink.target = "_blank";
+      sourceLink.rel = "noopener noreferrer";
+      detail.appendChild(sourceLink);
+    } catch (error) {
+      detail.replaceChildren(element("p","hadith-status","এই হাদিসটি এখন লোড করা যায়নি। পরে আবার চেষ্টা করুন।"));
+      console.error("Hadith detail:", error);
+    }
+  }
+  async function init() {
+    status.textContent = "বিষয়ের তালিকা আনা হচ্ছে...";
+    try {
+      const roots = await getJson(api + "/categories/roots/?language=bn");
+      category.replaceChildren();
+      (Array.isArray(roots) ? roots : []).forEach(item => {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = item.title + (item.hadeeths_count ? " (" + item.hadeeths_count + ")" : "");
+        category.appendChild(option);
+      });
+      if (!category.options.length) throw new Error("কোনো বিষয় পাওয়া যায়নি");
+      await loadPage(true);
+    } catch (error) {
+      status.textContent = "বিষয়ের তালিকা লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";
+      console.error("Hadith categories:", error);
+    }
+  }
+  category.addEventListener("change", () => loadPage(true));
+  search.addEventListener("input", renderList);
+  more.addEventListener("click", () => { page++; loadPage(false); });
+  init();
 })();
 </script>
 
