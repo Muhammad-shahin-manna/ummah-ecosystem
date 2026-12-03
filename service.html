@@ -162,13 +162,77 @@ if(key==="calendar"){
 }
 
 if(key==="hadith"){
-  $("status").textContent="হাদিসের বই ও সার্চ কাঠামো প্রস্তুত";
-  $("hadithArea").innerHTML='<div class="hadith-app"><div class="hadith-card"><h2 style="margin-top:0;color:#07543d">হাদিসের বই নির্বাচন</h2><p class="hadith-bn">আপনার পছন্দের কিতাব নির্বাচন করুন। প্রতিটি কিতাবের আরবি মূল পাঠ ও বাংলা অনুবাদ যুক্ত হবে কেবল নির্ভরযোগ্য উৎস এবং পুনঃপ্রকাশের অনুমতি নিশ্চিত হওয়ার পর।</p><label for="hadithBook" style="display:block;font-weight:700;color:#245c45;margin:16px 0 7px">হাদিসের কিতাব</label><select class="hadith-select" id="hadithBook"><option value="bukhari">সহিহ বুখারি</option><option value="muslim">সহিহ মুসলিম</option><option value="abudawud">সুনান আবু দাউদ</option><option value="tirmidhi">জামে আত-তিরমিজি</option><option value="nasai">সুনান আন-নাসায়ি</option><option value="ibnmajah">সুনান ইবনে মাজাহ</option></select><label for="hadithSearch" style="display:block;font-weight:700;color:#245c45;margin:16px 0 7px">হাদিস খুঁজুন</label><input class="hadith-search" id="hadithSearch" type="search" placeholder="হাদিস নম্বর, বাংলা বা আরবি শব্দ লিখুন" autocomplete="off"><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px"><button class="hadith-more" id="hadithSearchBtn" type="button" style="margin:0">খুঁজুন</button><button class="hadith-more" id="hadithClearBtn" type="button" style="margin:0;background:#eaf2ec;color:#245c45">মুছুন</button></div><div class="hadith-empty" id="hadithSearchStatus" role="status" aria-live="polite" style="margin-top:15px">সার্চ ও বই নির্বাচনের কাঠামো তৈরি। লাইসেন্স যাচাই শেষ হলে হাদিসের ডেটা যুক্ত করা হবে।</div><h3 style="color:#07543d;margin:24px 0 10px">যে ছয়টি কিতাব যুক্ত হবে</h3><div class="hadith-list"><div class="hadith-card"><div class="hadith-ref">01 · উৎস যাচাই বাকি</div><strong>সহিহ বুখারি</strong></div><div class="hadith-card"><div class="hadith-ref">02 · উৎস যাচাই বাকি</div><strong>সহিহ মুসলিম</strong></div><div class="hadith-card"><div class="hadith-ref">03 · উৎস যাচাই বাকি</div><strong>সুনান আবু দাউদ</strong></div><div class="hadith-card"><div class="hadith-ref">04 · উৎস যাচাই বাকি</div><strong>জামে আত-তিরমিজি</strong></div><div class="hadith-card"><div class="hadith-ref">05 · উৎস যাচাই বাকি</div><strong>সুনান আন-নাসায়ি</strong></div><div class="hadith-card"><div class="hadith-ref">06 · উৎস যাচাই বাকি</div><strong>সুনান ইবনে মাজাহ</strong></div></div><div style="margin:20px 0;padding:16px;border:1px solid #dce9df;border-radius:14px;background:#f5faf6"><strong style="color:#07543d">নির্বাচিত হাদিস পড়ুন</strong><p class="hadith-bn">HadeethEnc-এ বাংলা অনুবাদ ও ব্যাখ্যাসহ নির্বাচিত হাদিস পাওয়া যায়। এটি ছয়টি কিতাবের পূর্ণ অনুবাদ নয়।</p><a href="https://hadeethenc.com/bn/" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:10px 15px;border-radius:10px;background:#08734f;color:#fff;text-decoration:none">HadeethEnc বাংলা খুলুন ↗</a></div><p class="hadith-source">এই সার্চ বক্স এখনো কোনো হাদিস ডেটাবেসে সংযুক্ত নয়। অনুমতি ছাড়া কোনো অনুবাদ বা ডেটাসেট দেখানো হবে না।</p><p class="hadith-source">তথ্যসূত্র: <a href="https://hadeethenc.com/bn/" target="_blank" rel="noopener">HadeethEnc</a> · <a href="https://sunnah.com/developers" target="_blank" rel="noopener">Sunnah.com Developers</a></p></div></div>';
-  const bookNames={bukhari:"সহিহ বুখারি",muslim:"সহিহ মুসলিম",abudawud:"সুনান আবু দাউদ",tirmidhi:"জামে আত-তিরমিজি",nasai:"সুনান আন-নাসায়ি",ibnmajah:"সুনান ইবনে মাজাহ"};
-  const searchStatus=$("hadithSearchStatus"),searchInput=$("hadithSearch"),bookSelect=$("hadithBook");
-  $("hadithSearchBtn").addEventListener("click",()=>{const q=searchInput.value.trim();searchStatus.textContent=q?"“"+q+"” — "+bookNames[bookSelect.value]+"-এ খোঁজার জন্য ডেটা এখনো যুক্ত হয়নি। লাইসেন্স যাচাই শেষে সার্চ চালু হবে।":"অনুগ্রহ করে হাদিস নম্বর, বাংলা বা আরবি শব্দ লিখুন।";});
-  $("hadithClearBtn").addEventListener("click",()=>{searchInput.value="";searchStatus.textContent="সার্চ মুছে ফেলা হয়েছে। লাইসেন্স যাচাই শেষ হলে হাদিসের ডেটা যুক্ত করা হবে।";});
-  bookSelect.addEventListener("change",()=>{searchStatus.textContent=bookNames[bookSelect.value]+" নির্বাচন করা হয়েছে। এই কিতাবের ডেটা যুক্ত হলে এখানে হাদিস দেখা যাবে।";});
+  $("status").textContent="বিষয়ভিত্তিক হাদিস";
+  $("hadithArea").innerHTML='<div class="hadith-app"><div class="hadith-card"><h2 style="margin-top:0;color:#07543d">বিষয়ভিত্তিক হাদিস</h2><p class="hadith-bn">HadeethEnc-এর বাংলা অনুবাদ থেকে বিষয় নির্বাচন করে হাদিস পড়ুন। এটি ছয়টি মূল হাদিসের কিতাবের পূর্ণাঙ্গ সংগ্রহ নয়।</p><label for="hadithCategory" style="display:block;font-weight:700;color:#245c45;margin:16px 0 7px">বিষয় নির্বাচন</label><select class="hadith-select" id="hadithCategory"><option value="">বিষয়গুলো লোড হচ্ছে...</option></select><label for="hadithSearch" style="display:block;font-weight:700;color:#245c45;margin:16px 0 7px">এই পাতার হাদিস খুঁজুন</label><input class="hadith-search" id="hadithSearch" type="search" placeholder="বাংলা শব্দ বা হাদিস নম্বর লিখুন" autocomplete="off"><div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:12px"><button class="hadith-more" id="hadithSearchBtn" type="button" style="margin:0">খুঁজুন</button><button class="hadith-more" id="hadithClearBtn" type="button" style="margin:0;background:#eaf2ec;color:#245c45">মুছুন</button></div><div class="hadith-empty" id="hadithSearchStatus" role="status" aria-live="polite" style="margin-top:15px">HadeethEnc থেকে বিষয়গুলো আনা হচ্ছে...</div><div class="hadith-list" id="hadithResults"></div><button class="hadith-more" id="hadithLoadMore" type="button" hidden>আরও হাদিস দেখুন</button><div class="hadith-source" id="hadithVersion">বাংলা অনুবাদ সংস্করণ: v1.59.0 · <a href="https://hadeethenc.com/en/check/bn/v1.59.0" target="_blank" rel="noopener">সংস্করণ হালনাগাদ যাচাই</a><br>প্রকাশক ও উৎস: HadeethEnc.com — Encyclopedia of Translated Prophetic Hadiths। অনুবাদ অপরিবর্তিতভাবে দেখানো হবে।</div><p class="hadith-source">HadeethEnc-এর শর্ত: মূল অনুবাদে কোনো পরিবর্তন নয়, উৎস ও সংস্করণ উল্লেখ, সংস্করণ-তথ্য সংরক্ষণ এবং নতুন সংস্করণ এলে হালনাগাদ করা।</p><p class="hadith-source"><a href="https://hadeethenc.com/bn/" target="_blank" rel="noopener">HadeethEnc-এর মূল বাংলা ওয়েবসাইট খুলুন ↗</a></p></div></div>';
+  const api="https://hadeethenc.com/api/v1";
+  const categorySelect=$("hadithCategory"), results=$("hadithResults"), status=$("hadithSearchStatus"), search=$("hadithSearch"), more=$("hadithLoadMore");
+  let categories=[], currentItems=[], currentPage=1, lastPage=1, activeCategory="";
+  const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  function setStatus(message){status.textContent=message;}
+  function renderHadithList(items){
+    if(!items.length){results.innerHTML='<div class="hadith-empty">এই পাতায় কোনো মিল পাওয়া যায়নি। অন্য শব্দ লিখে চেষ্টা করুন।</div>';return;}
+    results.innerHTML=items.map(h=>'<article class="hadith-card"><div class="hadith-ref">HadeethEnc · ID '+esc(h.id)+'</div><strong>'+esc(h.title)+'</strong><button class="hadith-more" type="button" data-hadith-id="'+esc(h.id)+'" style="margin:13px 0 0">হাদিসটি পড়ুন</button></article>').join("");
+    results.querySelectorAll("[data-hadith-id]").forEach(btn=>btn.addEventListener("click",()=>loadHadith(btn.getAttribute("data-hadith-id"),btn)));
+  }
+  async function loadCategory(categoryId,page=1,append=false){
+    activeCategory=categoryId;currentPage=page;
+    if(!append){currentItems=[];results.innerHTML="";setStatus("হাদিস লোড হচ্ছে...");}
+    more.disabled=true;more.hidden=true;
+    try{
+      const response=await fetch(api+"/hadeeths/list/?language=bn&category_id="+encodeURIComponent(categoryId)+"&page="+page+"&per_page=20");
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      const data=await response.json();
+      const items=Array.isArray(data.data)?data.data:[];
+      currentItems=append?currentItems.concat(items):items;
+      lastPage=Number(data.meta?.last_page||1);
+      renderHadithList(currentItems);
+      setStatus("এই বিষয়ে মোট "+(data.meta?.total_items||currentItems.length)+"টি হাদিস · "+currentItems.length+"টি লোড হয়েছে");
+      more.hidden=currentPage>=lastPage;more.disabled=false;
+    }catch(error){setStatus("হাদিস আনা যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।");more.disabled=false;}
+  }
+  async function loadHadith(id,button){
+    button.disabled=true;button.textContent="লোড হচ্ছে...";
+    try{
+      const [bnResponse,arResponse]=await Promise.all([
+        fetch(api+"/hadeeths/one/?language=bn&id="+encodeURIComponent(id)),
+        fetch(api+"/hadeeths/one/?language=ar&id="+encodeURIComponent(id))
+      ]);
+      if(!bnResponse.ok||!arResponse.ok)throw new Error("Hadith details unavailable");
+      const [bn,ar]=await Promise.all([bnResponse.json(),arResponse.json()]);
+      const article=document.createElement("article");article.className="hadith-card";
+      const ref=document.createElement("div");ref.className="hadith-ref";ref.textContent="HadeethEnc · ID "+id;article.appendChild(ref);
+      const arabic=document.createElement("div");arabic.className="hadith-ar";arabic.dir="rtl";arabic.lang="ar";arabic.textContent=ar.hadeeth||"";article.appendChild(arabic);
+      const translation=document.createElement("div");translation.className="hadith-bn";translation.textContent=bn.hadeeth||bn.title||"";article.appendChild(translation);
+      if(bn.grade){const grade=document.createElement("div");grade.className="hadith-grade";grade.textContent="মান: "+bn.grade;article.appendChild(grade);}
+      if(bn.explanation){const heading=document.createElement("h3");heading.textContent="ব্যাখ্যা";heading.style.color="#07543d";article.appendChild(heading);const explanation=document.createElement("p");explanation.className="hadith-bn";explanation.textContent=bn.explanation;article.appendChild(explanation);}
+      if(Array.isArray(bn.hints)&&bn.hints.length){const heading=document.createElement("h3");heading.textContent="শিক্ষণীয় বিষয়";heading.style.color="#07543d";article.appendChild(heading);const list=document.createElement("ul");bn.hints.forEach(item=>{const li=document.createElement("li");li.className="hadith-bn";li.textContent=item;list.appendChild(li);});article.appendChild(list);}
+      const attribution=document.createElement("p");attribution.className="hadith-source";attribution.textContent="অনুবাদ: HadeethEnc.com · বাংলা সংস্করণ v1.59.0 · মূল পাঠ অপরিবর্তিত";article.appendChild(attribution);
+      const original=document.createElement("a");original.href="https://hadeethenc.com/bn/hadeeth/"+id;original.target="_blank";original.rel="noopener";original.textContent="HadeethEnc-এ মূল হাদিস দেখুন ↗";original.style.color="#08734f";article.appendChild(original);
+      button.closest(".hadith-card").replaceWith(article);
+    }catch(error){button.disabled=false;button.textContent="আবার চেষ্টা করুন";setStatus("হাদিসের বিস্তারিত লোড হয়নি। পরে আবার চেষ্টা করুন।");}
+  }
+  function searchLoaded(){
+    const q=search.value.trim().toLocaleLowerCase("bn");
+    if(!q){renderHadithList(currentItems);setStatus("এই বিষয়ে "+currentItems.length+"টি হাদিস লোড হয়েছে।");return;}
+    const found=currentItems.filter(h=>(String(h.id).includes(q)||(h.title||"").toLocaleLowerCase("bn").includes(q)));
+    renderHadithList(found);setStatus("লোড করা "+currentItems.length+"টি হাদিসের মধ্যে "+found.length+"টি মিল পাওয়া গেছে। আরও ফল পেতে পরের পাতা লোড করুন।");
+  }
+  $("hadithSearchBtn").addEventListener("click",searchLoaded);
+  search.addEventListener("keydown",event=>{if(event.key==="Enter")searchLoaded();});
+  $("hadithClearBtn").addEventListener("click",()=>{search.value="";renderHadithList(currentItems);setStatus("সার্চ মুছে ফেলা হয়েছে।");});
+  more.addEventListener("click",()=>loadCategory(activeCategory,currentPage+1,true));
+  async function initHadith(){
+    try{
+      const response=await fetch(api+"/categories/roots/?language=bn");
+      if(!response.ok)throw new Error("Category request failed");
+      categories=await response.json();
+      categorySelect.innerHTML='<option value="">বিষয় নির্বাচন করুন</option>'+categories.map(cat=>'<option value="'+esc(cat.id)+'">'+esc(cat.title)+' ('+esc(cat.hadeeths_count)+')</option>').join("");
+      setStatus("বিষয় নির্বাচন করুন, অথবা প্রথম বিষয় থেকে হাদিস পড়া শুরু করুন।");
+      categorySelect.addEventListener("change",()=>{if(categorySelect.value)loadCategory(categorySelect.value,1,false);});
+      if(categories.length){categorySelect.value=categories[0].id;loadCategory(categories[0].id,1,false);}
+    }catch(error){categorySelect.innerHTML='<option value="">বিষয় লোড হয়নি</option>';setStatus("HadeethEnc API-তে সংযোগ করা যাচ্ছে না। মূল ওয়েবসাইটে হাদিস পড়তে নিচের লিংক ব্যবহার করুন।");}
+  }
+  initHadith();
 }
 if(key==="tasbih"){
 $("tasbihArea").innerHTML='<div class="tasbih"><div class="dhikr-arabic" id="dhikrArabic" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ</div><div class="tasbih-name" id="dhikrName">সুবহানাল্লাহ</div><div class="count" id="dhikrCount">০ / ৩৩</div><button class="primary" id="tap">যিকির গণনা</button><button class="secondary" id="reset">রিসেট</button><p class="hint" id="progress">১ম যিকির</p><div class="final" id="final" hidden>لَا إِلَٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ<br><span>লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু, ওয়া হুয়া আলা কুল্লি শাইয়িন কাদীর</span><p class="hint" style="margin-top:12px;color:#31445f">অর্থ: আল্লাহ ছাড়া কোনো উপাস্য নেই, তিনি এক, তাঁর কোনো শরিক নেই। রাজত্ব তাঁরই এবং সমস্ত প্রশংসা তাঁরই। তিনি সব কিছুর ওপর ক্ষমতাবান।</p></div></div>';
