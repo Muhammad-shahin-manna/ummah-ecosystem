@@ -207,7 +207,7 @@ if(key==="hadith"){
       if(bn.explanation){const heading=document.createElement("h3");heading.textContent="ব্যাখ্যা";heading.style.color="#07543d";article.appendChild(heading);const explanation=document.createElement("p");explanation.className="hadith-bn";explanation.textContent=bn.explanation;article.appendChild(explanation);}
       if(Array.isArray(bn.hints)&&bn.hints.length){const heading=document.createElement("h3");heading.textContent="শিক্ষণীয় বিষয়";heading.style.color="#07543d";article.appendChild(heading);const list=document.createElement("ul");bn.hints.forEach(item=>{const li=document.createElement("li");li.className="hadith-bn";li.textContent=item;list.appendChild(li);});article.appendChild(list);}
       const attribution=document.createElement("p");attribution.className="hadith-source";attribution.textContent="অনুবাদ: HadeethEnc.com · বাংলা সংস্করণ v1.59.0 · মূল পাঠ অপরিবর্তিত";article.appendChild(attribution);
-      const original=document.createElement("a");original.href="https://hadeethenc.com/bn/hadeeth/"+id;original.target="_blank";original.rel="noopener";original.textContent="HadeethEnc-এ মূল হাদিস দেখুন ↗";original.style.color="#08734f";article.appendChild(original);
+      const original=document.createElement("a");original.href="https://hadeethenc.com/bn";original.target="_blank";original.rel="noopener";original.textContent="HadeethEnc-এ মূল হাদিস দেখুন ↗";original.style.color="#08734f";article.appendChild(original);
       button.closest(".hadith-card").replaceWith(article);
     }catch(error){button.disabled=false;button.textContent="আবার চেষ্টা করুন";setStatus("হাদিসের বিস্তারিত লোড হয়নি। পরে আবার চেষ্টা করুন।");}
   }
