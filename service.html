@@ -161,56 +161,9 @@ if(key==="calendar"){
 }
 
 if(key==="hadith"){
-  $("status").textContent="হাদিস পড়ুন ও খুঁজুন";
-  $("hadithArea").innerHTML='<div class="hadith-app"><div class="hadith-tools"><select class="hadith-select" id="hadithBook" aria-label="হাদিসের বই"><option value="bukhari">সহিহ বুখারি</option><option value="muslim">সহিহ মুসলিম</option><option value="abudawud">সুনান আবু দাউদ</option><option value="tirmidhi">জামে আত-তিরমিজি</option><option value="nasai">সুনান আন-নাসায়ি</option><option value="ibnmajah">সুনান ইবনে মাজাহ</option></select><input class="hadith-search" id="hadithSearch" type="search" placeholder="হাদিস নম্বর বা বাংলা/আরবি শব্দ লিখে খুঁজুন..."><div class="hadith-status" id="hadithStatus">হাদিস লোড হচ্ছে...</div></div><div class="hadith-list" id="hadithList"></div><button class="hadith-more" id="hadithMore" type="button" hidden>আরও হাদিস দেখুন</button><p class="hadith-source">তথ্যসূত্র: <a href="https://github.com/fawazahmed0/hadith-api" target="_blank" rel="noopener">fawazahmed0 Hadith API</a> (Unlicense dataset)। আরবি ও বাংলা পাঠ মূল ডেটাসেট থেকে নেওয়া। হাদিসের নম্বর সংস্করণভেদে ভিন্ন হতে পারে।</p></div>';
-  const books={
-    bukhari:{bn:"সহিহ বুখারি",bnEdition:"ben-bukhari",arEdition:"ara-bukhari"},
-    muslim:{bn:"সহিহ মুসলিম",bnEdition:"ben-muslim",arEdition:"ara-muslim"},
-    abudawud:{bn:"সুনান আবু দাউদ",bnEdition:"ben-abudawud",arEdition:"ara-abudawud"},
-    tirmidhi:{bn:"জামে আত-তিরমিজি",bnEdition:"ben-tirmidhi",arEdition:"ara-tirmidhi"},
-    nasai:{bn:"সুনান আন-নাসায়ি",bnEdition:"ben-nasai",arEdition:"ara-nasai"},
-    ibnmajah:{bn:"সুনান ইবনে মাজাহ",bnEdition:"ben-ibnmajah",arEdition:"ara-ibnmajah"}
-  };
-  let current=[],filtered=[],shown=0,loading=false;
-  const pageSize=15;
-  const api="https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/";
-  function safeText(s){return String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-  function renderHadith(reset=true){
-    if(reset){shown=0;$("hadithList").innerHTML="";}
-    const batch=filtered.slice(shown,shown+pageSize);
-    if(reset&&!batch.length){$("hadithList").innerHTML='<div class="hadith-empty">কোনো হাদিস পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>';}
-    const html=batch.map(h=>'<article class="hadith-card"><div class="hadith-ref">'+safeText(books[$("hadithBook").value].bn)+' · হাদিস নং '+safeText(h.number)+'</div>'+(h.ar?'<div class="hadith-ar" lang="ar" dir="rtl">'+safeText(h.ar)+'</div>':'')+'<div class="hadith-bn">'+safeText(h.bn||"বাংলা অনুবাদ পাওয়া যায়নি।")+'</div></article>').join("");
-    $("hadithList").insertAdjacentHTML("beforeend",html);
-    shown+=batch.length;
-    $("hadithMore").hidden=shown>=filtered.length;
-    $("hadithStatus").textContent=loading?"হাদিস লোড হচ্ছে...":(filtered.length+"টি ফলাফল");
-  }
-  async function loadHadith(){
-    loading=true;$("hadithStatus").textContent="হাদিস লোড হচ্ছে...";$("hadithList").innerHTML="";$("hadithMore").hidden=true;
-    const book=books[$("hadithBook").value];
-    try{
-      const [bnRes,arRes]=await Promise.all([fetch(api+book.bnEdition+".json"),fetch(api+book.arEdition+".json")]);
-      if(!bnRes.ok||!arRes.ok)throw new Error("data unavailable");
-      const [bnData,arData]=await Promise.all([bnRes.json(),arRes.json()]);
-      const arabic=new Map((arData.hadiths||[]).map(h=>[Number(h.hadithnumber),h.text||""]));
-      current=(bnData.hadiths||[]).map(h=>({number:Number(h.hadithnumber),bn:h.text||"",ar:arabic.get(Number(h.hadithnumber))||""}));
-      current.sort((a,b)=>a.number-b.number);loading=false;applySearch();
-    }catch(e){
-      loading=false;$("hadithStatus").textContent="দুঃখিত, এখন হাদিস ডেটা লোড হচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";
-      $("hadithList").innerHTML='<div class="hadith-empty">হাদিসের তথ্য পাওয়া যায়নি। কিছুক্ষণ পর আবার চেষ্টা করুন।</div>';
-    }
-  }
-  function applySearch(){
-    const q=$("hadithSearch").value.trim().toLocaleLowerCase();
-    filtered=!q?current:current.filter(h=>String(h.number)===q||h.bn.toLocaleLowerCase().includes(q)||h.ar.includes(q));
-    renderHadith(true);
-  }
-  $("hadithBook").addEventListener("change",loadHadith);
-  $("hadithSearch").addEventListener("input",applySearch);
-  $("hadithMore").addEventListener("click",()=>renderHadith(false));
-  loadHadith();
-}
-\nif(key==="tasbih"){
+  $("status").textContent="তথ্যসূত্র ও লাইসেন্স যাচাই চলছে";
+  $("hadithArea").innerHTML='<div class="hadith-app"><div class="hadith-card"><h2 style="margin-top:0;color:#07543d">হাদিস বিভাগ প্রস্তুত হচ্ছে</h2><p class="hadith-bn">সহিহ বুখারি, সহিহ মুসলিম, সুনান আবু দাউদ, জামে আত-তিরমিজি, সুনান আন-নাসায়ি ও সুনান ইবনে মাজাহ যুক্ত করার পরিকল্পনা রয়েছে।</p><p class="hadith-bn">আরবি মূল পাঠ ও বাংলা অনুবাদের পুনঃপ্রকাশের অনুমতি এবং প্রতিটি সংস্করণের উৎস যাচাই না হওয়া পর্যন্ত ডেটা সাময়িকভাবে দেখানো হচ্ছে না। অনুমতি ছাড়া কোনো অনুবাদ বা ডেটাসেট ব্যবহার করা হবে না।</p><p class="hadith-source">বাংলা অনুবাদের অনুমতিসহ একটি সম্ভাব্য উৎস: <a href="https://hadeethenc.com/bn/" target="_blank" rel="noopener">HadeethEnc বাংলা</a>। তাদের পুনঃপ্রকাশের শর্ত মানতে হবে; এটি ছয়টি কিতাবের পূর্ণ অনুবাদ-ডেটাবেস নয়।</p><p class="hadith-source">তথ্যসূত্র ও শর্ত: <a href="https://www.hadithbd.com/" target="_blank" rel="noopener">HadithBD</a> · <a href="https://sunnah.com/developers" target="_blank" rel="noopener">Sunnah.com Developers</a></p></div></div>';
+}\nif(key==="tasbih"){
 $("tasbihArea").innerHTML='<div class="tasbih"><div class="dhikr-arabic" id="dhikrArabic" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ</div><div class="tasbih-name" id="dhikrName">সুবহানাল্লাহ</div><div class="count" id="dhikrCount">০ / ৩৩</div><button class="primary" id="tap">যিকির গণনা</button><button class="secondary" id="reset">রিসেট</button><p class="hint" id="progress">১ম যিকির</p><div class="final" id="final" hidden>لَا إِلَٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ<br><span>লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু, ওয়া হুয়া আলা কুল্লি শাইয়িন কাদীর</span><p class="hint" style="margin-top:12px;color:#31445f">অর্থ: আল্লাহ ছাড়া কোনো উপাস্য নেই, তিনি এক, তাঁর কোনো শরিক নেই। রাজত্ব তাঁরই এবং সমস্ত প্রশংসা তাঁরই। তিনি সব কিছুর ওপর ক্ষমতাবান।</p></div></div>';
 const names=["সুবহানাল্লাহ","আলহামদুলিল্লাহ","আল্লাহু আকবার"];const arabicNames=["سُبْحَانَ اللّٰهِ","الْحَمْدُ لِلّٰهِ","اللّٰهُ أَكْبَرُ"];let stage=0,count=0;
 const digits=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
