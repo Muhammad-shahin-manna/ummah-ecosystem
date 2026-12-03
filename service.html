@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Ummah Ecosystem | Islamic Services</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#17243b;font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{padding:18px 5%;background:#fff;border-bottom:1px solid #e8ebf0;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700;color:#17243b;text-decoration:none}.lang{border:1px solid #d8dee8;background:#fff;border-radius:20px;padding:8px 13px}
+main{max-width:760px;margin:34px auto;padding:16px}.back{display:inline-block;color:#26364e;text-decoration:none;border:1px solid #d9dee7;border-radius:22px;padding:9px 15px;background:#fff}
+.panel{margin-top:20px;background:#fff;border:1px solid #e6eaf0;border-radius:22px;padding:30px;text-align:center;box-shadow:0 8px 28px rgba(20,35,60,.04)}
+.icon{font-size:42px}.panel h1{font-size:27px;margin:14px 0 8px}.desc{color:#657187;line-height:1.8}
+.status{display:inline-block;margin-top:18px;padding:9px 17px;border-radius:20px;background:#f0f1f4;color:#4b5565;font-size:14px}
+.tasbih{margin-top:22px;padding:22px;border:1px solid #e8ebf0;border-radius:18px}.tasbih-name{font-size:23px;font-weight:700;margin:6px}.count{font-size:48px;font-weight:700;margin:16px}.primary,.secondary{border:0;border-radius:14px;padding:14px 22px;font-size:16px;cursor:pointer}.primary{background:#17243b;color:#fff;min-width:190px}.secondary{background:#eef0f4;color:#25334a;margin-left:8px}.hint{color:#687386;font-size:14px;line-height:1.8}.final{font-size:20px;line-height:2.1;margin-top:20px}
+@media(max-width:520px){.panel{padding:22px 16px}.panel h1{font-size:23px}.secondary{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="index.html">Ummah Ecosystem</a><button class="lang" id="lang">English</button></header>
+<main><a class="back" href="index.html" id="back">← হোমে ফিরে যান</a>
+<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">শীঘ্রই আসছে</span><div id="tasbihArea"></div></section>
+</main>
+<script>
+const services={
+hadith:{icon:"📚",bn:"হাদিস",en:"Hadith",db:"হাদিস বিভাগ প্রস্তুত করা হচ্ছে",de:"The Hadith section is being prepared"},
+prayer:{icon:"🕌",bn:"নামাজের সময়",en:"Prayer Times",db:"দৈনিক পাঁচ ওয়াক্ত নামাজের সময়সূচি",de:"Daily five prayer schedules"},
+qibla:{icon:"🧭",bn:"কিবলা নির্ণয়",en:"Qibla Direction",db:"কিবলার সঠিক দিক নির্ণয়",de:"Find the correct Qibla direction"},
+dua:{icon:"🤲",bn:"দোয়া ও যিকির",en:"Dua & Dhikr",db:"দৈনন্দিন দোয়া ও সকাল-সন্ধ্যার যিকির",de:"Daily duas and morning-evening dhikr"},
+tasbih:{icon:"📿",bn:"ডিজিটাল তাসবিহ",en:"Digital Tasbih",db:"প্রতিটি যিকির ৩৩ বার গণনা করুন",de:"Count each dhikr 33 times"},
+calendar:{icon:"🌙",bn:"ইসলামিক ক্যালেন্ডার",en:"Islamic Calendar",db:"হিজরি তারিখ, রমজান ও গুরুত্বপূর্ণ দিন",de:"Hijri dates, Ramadan and important days"},
+masail:{icon:"⚖",bn:"ইসলামিক মাসআলা",en:"Islamic Masail",db:"পবিত্রতা, নামাজ, রোজা, যাকাত ও পারিবারিক মাসআলা",de:"Guidance on purity, prayer, fasting, zakat and family matters"},
+qa:{icon:"❓",bn:"ইসলামিক প্রশ্নোত্তর",en:"Islamic Q&A",db:"আলেমদের যাচাইকৃত প্রশ্নোত্তর",de:"Answers reviewed by qualified scholars"},
+library:{icon:"📕",bn:"ইসলামিক লাইব্রেরি",en:"Islamic Library",db:"ইসলামিক বই, প্রবন্ধ ও শিক্ষামূলক লেখা",de:"Islamic books, articles and educational content"},
+hajj:{icon:"🕋",bn:"হজ ও উমরাহ গাইড",en:"Hajj & Umrah Guide",db:"হজ ও উমরাহর নিয়মকানুন ও প্রস্তুতি",de:"Guidance and preparation for Hajj and Umrah"},
+prophets:{icon:"🌿",bn:"নবী ও সাহাবিদের জীবনী",en:"Prophets & Companions",db:"নবী-রাসুল ও সাহাবিদের জীবনকাহিনি",de:"Stories of Prophets and Companions"},
+education:{icon:"🎓",bn:"ইসলামিক শিক্ষা",en:"Islamic Education",db:"আকিদা, ফিকহ, আরবি ও কুরআন শিক্ষা",de:"Aqidah, Fiqh, Arabic and Quran learning"},
+history:{icon:"🏛",bn:"ইসলামের ইতিহাস",en:"Islamic History",db:"ইসলামের ইতিহাস ও গুরুত্বপূর্ণ ঘটনা",de:"Islamic history and important events"}
+};
+const key=new URLSearchParams(location.search).get("service")||"hadith";
+const item=services[key]||services.hadith;let language="bn";
+const $=id=>document.getElementById(id);
+function render(){ $("icon").textContent=item.icon;$("title").textContent=language==="bn"?item.bn:item.en;$("desc").textContent=language==="bn"?item.db:item.de;$("status").textContent=key==="tasbih"?(language==="bn"?"যিকির গণনা করুন":"Count Dhikr"):(language==="bn"?"শীঘ্রই আসছে":"Coming Soon");$("back").textContent=language==="bn"?"← হোমে ফিরে যান":"← Back to Home";$("lang").textContent=language==="bn"?"English":"বাংলা";}
+$("lang").addEventListener("click",()=>{language=language==="bn"?"en":"bn";render();});
+render();
+if(key==="tasbih"){
+$("tasbihArea").innerHTML='<div class="tasbih"><div class="tasbih-name" id="dhikrName">সুবহানাল্লাহ</div><div class="count" id="dhikrCount">০ / ৩৩</div><button class="primary" id="tap">যিকির গণনা</button><button class="secondary" id="reset">রিসেট</button><p class="hint" id="progress">১ম যিকির</p><div class="final" id="final" hidden>لَا إِلَٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ<br><span>লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু, ওয়া হুয়া আলা কুল্লি শাইয়িন কাদীর</span></div></div>';
+const names=["সুবহানাল্লাহ","আলহামদুলিল্লাহ","আল্লাহু আকবার"];let stage=0,count=0;
+const digits=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
+function draw(){$("dhikrName").textContent=stage>=3?"৩৩ বার করে যিকির সম্পন্ন":names[stage];$("dhikrCount").textContent=stage>=3?"৩৩ / ৩৩":digits(count)+" / ৩৩";$("progress").textContent=stage>=3?"আলহামদুলিল্লাহ":digits(stage+1)+" নম্বর যিকির";$("tap").disabled=stage>=3;$("tap").textContent=stage>=3?"সম্পন্ন হয়েছে":"যিকির গণনা";$("final").hidden=stage<3;}
+$("tap").addEventListener("click",()=>{if(stage>=3)return;count++;if(count===33){stage++;count=0;}draw();});
+$("reset").addEventListener("click",()=>{stage=0;count=0;draw();});draw();
+}
+</script></body></html>
