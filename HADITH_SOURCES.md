@@ -115,3 +115,22 @@ A search for alternative reusable Arabic data did not identify an independent si
 - Other discovered datasets either reuse the same upstream sources, have unclear or non-commercial-only terms, or do not provide adequate per-edition source details. Do not assume that a dataset described as “open” or “public domain” has cleared the rights of all included source texts.
 
 Decision: no alternative source is approved for bulk import at this time. Continue to keep the six-book reader as a placeholder. A future candidate must provide (1) the exact source edition for each collection, (2) a clear redistribution grant or public-domain basis covering the actual digitized text, (3) numbering and chapter metadata that can be checked against recognized editions, and (4) a way to exclude any separately copyrighted translations and annotations.
+
+
+### New candidate: samt-qa/open-hadith-data — strong verification methodology, not approved for publication
+
+Repository: https://github.com/samt-qa/open-hadith-data
+
+Reviewed on 3 December 2026:
+- The README describes 27 collections and says each book is extracted from a base edition, collated character-by-character against a second independent edition, with a third witness from fawazahmed0/hadith-api for the six canonical books. Differences are queued for review rather than automatically corrected.
+- The README reports 7,481 Bukhari, 7,733 Muslim, 5,274 Abu Dawud, 4,344 Tirmidhi, 5,765 Nasa'i, and 4,341 Ibn Majah records. These are the project's own counts, not independently audited totals.
+- The repository separates hadith text from modern editor notes and grades. Its generated data/documentation/decisions are declared CC BY 4.0; code is MIT. The licence file explicitly says classical hadith matn/isnad are public domain, while modern editors' footnotes, grades, vocalisation and numbering remain with their rights holders.
+- The provenance file identifies the base sources for the six collections as fawazahmed0 Arabic JSON editions under The Unlicense, and identifies comparison witnesses from al-Maktaba al-Shamela via Turath. However, the underlying Shamela/Turath editions are marked with unresolved publication rights and are not redistributed. The repository's source notes also record text gaps, numbering issues, and known defects in some witnesses.
+- The project is valuable because it documents edition provenance, comparison, corrections, and data-quality caveats much more carefully than a typical JSON dump. But its six-book comparison still relies in part on the same fawazahmed0 source whose original edition/rightsholder questions remain unresolved in this review. Its own CC BY 4.0 data licence does not grant rights to third-party source texts or modern editorial material.
+
+Decision: keep this as a research and verification lead only. Do not import or publish its six-book records until the rights status of each underlying base edition is independently established, and confirm that the exact exported files contain only the public-domain text fields (not protected notes, grades, vocalisation, or numbering). Do not display its modern grades or editorial notes. Do not assume its cross-checking method alone proves every hadith text is correct.
+
+References:
+- Repository README: https://github.com/samt-qa/open-hadith-data
+- Provenance ledger: https://github.com/samt-qa/open-hadith-data/blob/main/PROVENANCE.md
+- Data licence: https://github.com/samt-qa/open-hadith-data/blob/main/LICENSE-DATA.md
