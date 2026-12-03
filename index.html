@@ -344,6 +344,123 @@ footer {background:#111;border-top:1px solid #111;color:#ddd}
 }
 .tasbih-final span {color:#e6f4ff}
 
+
+
+/* Modern digital night theme */
+:root {
+  --bg:#080d1b;
+  --panel:#111a2d;
+  --gold:#8ee7df;
+  --text:#f4f7ff;
+  --muted:#b7c2d8;
+  --border:rgba(180,205,255,.18);
+}
+body {
+  color:#f4f7ff;
+  background:
+    radial-gradient(ellipse at 12% 5%,rgba(28,104,150,.28),transparent 34%),
+    radial-gradient(ellipse at 88% 22%,rgba(91,54,153,.22),transparent 32%),
+    linear-gradient(145deg,#070b16 0%,#0b1427 48%,#101126 100%);
+  background-attachment:fixed;
+}
+header {
+  background:rgba(7,12,25,.88);
+  border-bottom:1px solid rgba(170,205,255,.18);
+  backdrop-filter:blur(16px);
+}
+.brand,.hero-tag,.hero h1,.section-heading h2,.service-card h3,
+.service-detail h3,.founder h3 {color:#fff}
+.language-btn,.hero-btn {
+  color:#07111e;
+  background:linear-gradient(110deg,#a5f3e9,#9dbbff);
+  border:0;
+  box-shadow:0 5px 20px rgba(92,194,220,.18);
+}
+nav {
+  background:rgba(12,20,38,.92);
+  border-bottom:1px solid rgba(170,205,255,.14);
+}
+nav a {color:#dce7fb}
+nav a:hover {color:#9ff4e8}
+.hero {
+  color:#fff;
+  background:
+    radial-gradient(circle at 78% 24%,rgba(68,139,208,.25),transparent 30%),
+    radial-gradient(circle at 18% 85%,rgba(71,194,177,.14),transparent 32%),
+    repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 22px),
+    linear-gradient(135deg,#0b1528,#15152f 60%,#0c2630);
+  border-bottom:1px solid rgba(170,205,255,.16);
+}
+.hero p,.section-heading p,.service-card p,.service-detail p,
+.founder p {color:#c1cce0}
+.quick-item,.service-card {
+  color:#f4f7ff;
+  background:linear-gradient(145deg,rgba(24,37,61,.92),rgba(14,24,43,.94));
+  border:1px solid rgba(170,205,255,.17);
+  box-shadow:0 10px 30px rgba(0,0,0,.2);
+  backdrop-filter:blur(10px);
+}
+.quick-item:hover,.service-card:hover {
+  background:linear-gradient(145deg,rgba(34,58,83,.96),rgba(24,34,62,.96));
+  border-color:rgba(135,230,221,.55);
+  transform:translateY(-2px);
+}
+.quick-icon,.service-icon {filter:grayscale(1) brightness(1.6)}
+.status {
+  color:#dffdfa;
+  background:rgba(77,190,177,.12);
+  border:1px solid rgba(119,226,216,.28);
+}
+.service-detail,.quran-reader-box {
+  color:#f4f7ff;
+  background:linear-gradient(145deg,#121e34,#10172b);
+  border:1px solid rgba(170,205,255,.2);
+  box-shadow:0 12px 34px rgba(0,0,0,.2);
+}
+.detail-option {
+  color:#f4f7ff;
+  background:#192741;
+  border:1px solid rgba(170,205,255,.2);
+}
+.detail-option:hover {background:#243957;border-color:#8ee7df}
+.social-section {
+  color:#fff;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(78,123,204,.3),transparent 30%),
+    linear-gradient(130deg,#101a31,#202044 60%,#10343a);
+  border:1px solid rgba(170,205,255,.2);
+}
+.social-section h2,.social-section p {color:#fff}
+.founder-photo {border:3px solid #a5f3e9;background:#17243a}
+.social-links a {
+  color:#f4f7ff;
+  border:1px solid rgba(190,215,255,.35);
+}
+.social-links a:hover {background:rgba(255,255,255,.1)}
+footer {background:#060a14;color:#dce7fb;border-top:1px solid rgba(170,205,255,.15)}
+.quran-reader-box label,.quran-status,.quran-credit,
+.detail-note {color:#c1cce0}
+.quran-reader-box select {
+  color:#fff;background:#17243a;border:1px solid rgba(170,205,255,.25);
+}
+.ayah-card {border-bottom:1px solid rgba(170,205,255,.16)}
+.ayah-number {color:#9ee9e0}
+.ayah-arabic {color:#fff}
+.ayah-translation {color:#dce7fb}
+.quran-back {
+  color:#fff;background:#17243a;border:1px solid rgba(170,205,255,.3);
+}
+.tasbih-widget {
+  background:
+    radial-gradient(circle at 12% 8%,rgba(255,255,255,.15),transparent 28%),
+    radial-gradient(circle at 90% 95%,rgba(0,230,210,.2),transparent 32%),
+    linear-gradient(135deg,#21134a,#174b78 55%,#087879);
+  border:1px solid rgba(255,255,255,.28);
+}
+@media(max-width:600px) {
+  .service-card,.quick-item {box-shadow:0 7px 20px rgba(0,0,0,.18)}
+}
+
 </style>
 </head>
 
