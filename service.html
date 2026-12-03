@@ -29,6 +29,21 @@ main{max-width:760px;margin:34px auto;padding:16px}.back{display:inline-block;co
 .calendar-wrap .event .left{color:#9a7132}
 .calendar-wrap .calendar-note{color:#788b88}
 
+
+.calendar-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.calendar-controls button{border:1px solid #c8dcd9;background:#e8f2ef;color:#245c68;border-radius:12px;padding:10px 14px;font-size:18px;cursor:pointer}
+.calendar-month{font-weight:700;color:#245c68;text-align:center;flex:1}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-weekday{font-size:12px;text-align:center;color:#627b78;padding:7px 0;font-weight:700}
+.calendar-day{min-height:66px;padding:6px 2px;border:1px solid #e0e9e6;border-radius:10px;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.calendar-day.empty{background:transparent;border-color:transparent}
+.calendar-day.today{background:#d9eee6;border:2px solid #347c70}
+.calendar-day .gday{font-size:15px;font-weight:700;color:#294f50}
+.calendar-day .hday{font-size:11px;color:#71827d}
+.calendar-day.marked:after{content:"";width:5px;height:5px;border-radius:50%;background:#b68b45}
+.calendar-legend{font-size:12px;color:#71827d;margin:9px 0 18px}
+@media(max-width:420px){.calendar-day{min-height:57px}.calendar-day .gday{font-size:13px}.calendar-day .hday{font-size:10px}.calendar-controls button{padding:8px 11px}}
+
 </style>
 </head>
 <body>
@@ -56,11 +71,11 @@ const key=new URLSearchParams(location.search).get("service")||"hadith";
 const item=services[key]||services.hadith;let language="bn";
 const $=id=>document.getElementById(id);
 function render(){ $("icon").textContent=item.icon;$("title").textContent=language==="bn"?item.bn:item.en;$("desc").textContent=language==="bn"?item.db:item.de;$("status").textContent=key==="tasbih"?(language==="bn"?"যিকির গণনা করুন":"Count Dhikr"):(language==="bn"?"শীঘ্রই আসছে":"Coming Soon");$("back").textContent=language==="bn"?"← হোমে ফিরে যান":"← Back to Home";$("lang").textContent=language==="bn"?"English":"বাংলা";}
-$("lang").addEventListener("click",()=>{language=language==="bn"?"en":"bn";render();});
+$("lang").addEventListener("click",()=>{language=language==="bn"?"en":"bn";render();if(key==="calendar"){drawCalendar();$("todayLabel").textContent=language==="bn"?"আজকের হিজরি তারিখ":"Today’s Hijri date";$("eventTitle").textContent=language==="bn"?"আসন্ন গুরুত্বপূর্ণ ইসলামি দিবস":"Upcoming Islamic occasions";}});
 render();
 if(key==="calendar"){
   $("status").textContent=language==="bn"?"আজকের ইসলামিক তারিখ":"Today’s Islamic Date";
-  $("calendarArea").innerHTML='<div class="calendar-wrap"><div class="today-card"><div id="todayLabel">আজকের হিজরি তারিখ</div><div class="hijri" id="hijriToday">লোড হচ্ছে...</div><div class="greg" id="gregToday"></div></div><h2 class="event-title" id="eventTitle">আসন্ন গুরুত্বপূর্ণ ইসলামি দিবস</h2><div class="event-list" id="eventList"></div><p class="calendar-note" id="calendarNote">তারিখগুলো বাংলাদেশে চাঁদ দেখার ওপর নির্ভরশীল। এখানে দেখানো ইংরেজি তারিখগুলো সম্ভাব্য; ইসলামিক ফাউন্ডেশন/জাতীয় চাঁদ দেখা কমিটির ঘোষণাই চূড়ান্ত।</p></div>';
+  $("calendarArea").innerHTML='<div class="calendar-wrap"><div class="today-card"><div id="todayLabel">আজকের হিজরি তারিখ</div><div class="hijri" id="hijriToday">লোড হচ্ছে...</div><div class="greg" id="gregToday"></div></div><div class="calendar-controls"><button type="button" id="prevMonth" aria-label="Previous month">‹</button><div class="calendar-month" id="calendarMonth"></div><button type="button" id="nextMonth" aria-label="Next month">›</button></div><div class="calendar-grid" id="calendarWeekdays"></div><div class="calendar-grid" id="calendarDays"></div><div class="calendar-legend" id="calendarLegend">বড় সংখ্যা: ইংরেজি তারিখ · ছোট সংখ্যা: হিজরি তারিখ · বিন্দু: বিশেষ ইসলামি দিবস</div><h2 class="event-title" id="eventTitle">আসন্ন গুরুত্বপূর্ণ ইসলামি দিবস</h2><div class="event-list" id="eventList"></div><p class="calendar-note" id="calendarNote">তারিখগুলো বাংলাদেশে চাঁদ দেখার ওপর নির্ভরশীল। এখানে দেখানো ইংরেজি তারিখগুলো সম্ভাব্য; ইসলামিক ফাউন্ডেশন/জাতীয় চাঁদ দেখা কমিটির ঘোষণাই চূড়ান্ত।</p></div>';
   try{
     const now=new Date();
     const hijri=new Intl.DateTimeFormat("bn-BD-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(now);
@@ -78,6 +93,36 @@ if(key==="calendar"){
     {name:"হিজরি নববর্ষ",hijri:"১ মহররম ১৪৪৯",date:"2027-06-06"}
   ];
   const fmt=d=>new Intl.DateTimeFormat("bn-BD",{day:"numeric",month:"long",year:"numeric"}).format(d);
+  let shownMonth=new Date();shownMonth.setDate(1);
+  const hijriFormatter=new Intl.DateTimeFormat("bn-BD-u-ca-islamic-umalqura",{day:"numeric"});
+  const weekdayBn=["রবি","সোম","মঙ্গল","বুধ","বৃহস্পতি","শুক্র","শনি"];
+  const weekdayEn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const bnNum=n=>String(n).replace(/\\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
+  function drawCalendar(){
+    const yr=shownMonth.getFullYear(),mo=shownMonth.getMonth();
+    $("calendarMonth").textContent=new Intl.DateTimeFormat(language==="bn"?"bn-BD":"en",{month:"long",year:"numeric"}).format(shownMonth);
+    $("calendarWeekdays").innerHTML=(language==="bn"?weekdayBn:weekdayEn).map(w=>'<div class="calendar-weekday">'+w+'</div>').join("");
+    const first=new Date(yr,mo,1).getDay(),total=new Date(yr,mo+1,0).getDate();
+    const todayDate=new Date();todayDate.setHours(0,0,0,0);
+    const eventDates=new Set(events.map(e=>e.date));
+    let cells="";
+    for(let i=0;i<first;i++)cells+='<div class="calendar-day empty"></div>';
+    for(let day=1;day<=total;day++){
+      const date=new Date(yr,mo,day);date.setHours(0,0,0,0);
+      const iso=yr+"-"+String(mo+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+      const hday=hijriFormatter.format(date);
+      const isToday=date.getTime()===todayDate.getTime();
+      const marked=eventDates.has(iso);
+      cells+='<div class="calendar-day'+(isToday?' today':'')+(marked?' marked':'')+'"><span class="gday">'+(language==="bn"?bnNum(day):day)+'</span><span class="hday">'+hday+'</span></div>';
+    }
+    $("calendarDays").innerHTML=cells;
+    $("calendarLegend").textContent=language==="bn"?"বড় সংখ্যা: ইংরেজি তারিখ · ছোট সংখ্যা: হিজরি তারিখ · বিন্দু: বিশেষ ইসলামি দিবস":"Large: Gregorian date · Small: Hijri date · Dot: Islamic occasion";
+    $("prevMonth").setAttribute("aria-label",language==="bn"?"আগের মাস":"Previous month");
+    $("nextMonth").setAttribute("aria-label",language==="bn"?"পরের মাস":"Next month");
+  }
+  $("prevMonth").addEventListener("click",()=>{shownMonth.setMonth(shownMonth.getMonth()-1);drawCalendar();});
+  $("nextMonth").addEventListener("click",()=>{shownMonth.setMonth(shownMonth.getMonth()+1);drawCalendar();});
+  drawCalendar();
   const today=new Date();today.setHours(0,0,0,0);
   const upcoming=events.filter(ev=>new Date(ev.date+"T00:00:00")>=today);
   $("eventList").innerHTML=upcoming.map(ev=>{
