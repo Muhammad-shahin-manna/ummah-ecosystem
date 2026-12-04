@@ -1093,19 +1093,30 @@ changeLanguage(currentLanguage);
       if (at > now) { next = {key,at}; break; }
     }
     if (!next) next = {key:"Fajr",at:makeDate(cleanTime(todayTimes.Fajr),1)};
+    const reminderAt = new Date(next.at.getTime() - 10 * 60 * 1000);
+    const isReminder = reminderAt > now;
+    const notifyAt = isReminder ? reminderAt : next.at;
     notifyTimer = setTimeout(async () => {
       try {
         const reg = notifyRegistration || await registerPrayerWorker();
         const prayerName = notifyText(names[next.key],englishNames[next.key]);
-        await reg.showNotification(notifyText("নামাজের সময় হয়েছে","Prayer time"), {
-          body: notifyText(prayerName + " নামাজের সময় হয়েছে।","It is time for " + prayerName + "."),
-          tag: "ummah-prayer-" + next.key
-        });
+        if (isReminder) {
+          await reg.showNotification(notifyText("নামাজের প্রস্তুতির সময়","Prepare for prayer"), {
+            body: notifyText(prayerName + " নামাজের আর ১০ মিনিট বাকি। প্রস্তুতি নিন।",
+              "10 minutes until " + prayerName + ". Please get ready for prayer."),
+            tag: "ummah-prayer-reminder-" + next.key
+          });
+        } else {
+          await reg.showNotification(notifyText("নামাজের সময় হয়েছে","Prayer time"), {
+            body: notifyText(prayerName + " নামাজের সময় হয়েছে।","It is time for " + prayerName + "."),
+            tag: "ummah-prayer-" + next.key
+          });
+        }
       } catch (e) {
         notifyStatus.textContent = notifyText("নোটিফিকেশন দেখানো যায়নি। Home Screen থেকে সাইটটি খুলে চেষ্টা করুন।","Could not show notification. Try opening the site from your Home Screen.");
       }
       schedulePrayerNotification();
-    },Math.max(1000,next.at.getTime()-now.getTime()));
+    },Math.max(1000,notifyAt.getTime()-now.getTime()));
   }
   async function enablePrayerNotifications() {
     const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
