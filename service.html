@@ -202,7 +202,8 @@ if(key==="calendar"){
         const g=day.date.gregorian;
         const iso=g.year+"-"+String(g.month.number).padStart(2,"0")+"-"+String(g.day).padStart(2,"0");
         const times=prayerKeys.map(k=>(day.timings[k]||"—").split(" ")[0]);
-        const shortDate=new Intl.DateTimeFormat(language==="bn"?"bn-BD":"en-GB",{day:"2-digit",month:"short",year:"numeric"}).format(new Date(Number(g.year),Number(g.month.number)-1,Number(g.day)));\n        return '<tr class="'+(iso===todayIso?'today-row':'')+'"><td class="monthly-full-date">'+shortDate+'</td>'+times.map(t=>"<td>"+t+"</td>").join("")+'</tr>';
+        const shortDate=new Intl.DateTimeFormat(language==="bn"?"bn-BD":"en-GB",{day:"2-digit",month:"short",year:"numeric"}).format(new Date(Number(g.year),Number(g.month.number)-1,Number(g.day)));
+        return '<tr class="'+(iso===todayIso?'today-row':'')+'"><td class="monthly-full-date">'+shortDate+'</td>'+times.map(t=>"<td>"+t+"</td>").join("")+'</tr>';
       }).join("");
       $("prayerMethodNote").textContent=language==="bn"?"ফজর, সূর্যোদয়, যোহর, আসর (হানাফি), মাগরিব ও ইশা · করাচি গণনা পদ্ধতি":"Fajr, Sunrise, Dhuhr, Asr (Hanafi), Maghrib and Isha · Karachi calculation method";
       $("monthlyPrayerDisclaimer").textContent=language==="bn"?"নির্বাচিত জেলার কেন্দ্রীয় স্থান অনুযায়ী আনুমানিক সময়। স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচির সঙ্গে সামান্য পার্থক্য হতে পারে।":"Estimated times for the selected district-centre coordinates. Local mosque or Islamic Foundation timetables may differ slightly.";
