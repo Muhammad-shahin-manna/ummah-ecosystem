@@ -733,6 +733,25 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
 .quran-credit a{color:#08734f!important}
 @media(max-width:600px){#quran-reader{margin:20px auto!important;padding:14px!important}.quran-reader-box{border-radius:18px!important}}
 
+
+.tafsir-toggle {
+  display:inline-block;margin-top:12px;padding:8px 14px;
+  border:1px solid #b8d2c0;border-radius:20px;
+  background:#f5faf6;color:#07543d;font:inherit;font-size:13px;
+  cursor:pointer;
+}
+.tafsir-toggle:focus-visible {outline:3px solid #bd9850;outline-offset:3px}
+.tafsir-inline {
+  display:none;margin-top:12px;padding:15px;
+  border:1px solid #dce9df;border-radius:13px;
+  background:#f7fbf7;color:#18372b;line-height:1.9;
+}
+.tafsir-inline.active {display:block}
+.tafsir-inline p {white-space:pre-wrap;margin:6px 0;color:#294b39}
+.tafsir-inline small {display:block;margin-top:10px;color:#64766a;font-size:11px}
+.tafsir-inline .tafsir-loading {color:#64766a}
+@media(max-width:600px){.tafsir-inline{padding:12px}}
+
 </style>
 </head>
 <body>
@@ -754,7 +773,8 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
     <div id="quranVerses"></div>
     <p class="quran-credit">
       আরবি পাঠ: <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" style="color:#d6b66d">Tanzil.net</a> (CC BY 3.0, অপরিবর্তিত)। বাংলা অনুবাদ: ড. আবু বকর মুহাম্মদ যাকারিয়া, <a href="https://quranenc.com" target="_blank" rel="noopener noreferrer" style="color:#d6b66d">QuranEnc.com</a>, সংস্করণ 1.1.1। ডেটাসেট: <a href="https://quran-json.risanb.com" target="_blank" rel="noopener noreferrer" style="color:#d6b66d">Quran JSON</a>।
-      <br><span>Source: quran-json.risanb.com · Translation is shown unchanged with attribution.</span>
+      <br><span>Source: quran-json.risanb.com · Arabic text and translation are shown with source attribution.</span>
+      <br><span>তাফসির: আল-মুখতাসার ফি তাফসিরিল কুরআনিল কারীম, বাংলা সংস্করণ V1.0.0 — তাফসির সেন্টার ফর কুরআনিক স্টাডিজ; উৎস: QuranEnc.com। তাফসিরের লেখা অপরিবর্তিতভাবে দেখানো হয়।
     </p>
   </div>
 </section>
@@ -845,7 +865,54 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
         translation.className = "ayah-translation";
         translation.lang = "bn";
         translation.textContent = translations.get(verseId) || "এই আয়াতের অনুবাদ পাওয়া যায়নি।";
-        card.append(number, arabic, translation);
+        const tafsirButton = document.createElement("button");
+        tafsirButton.type = "button";
+        tafsirButton.className = "tafsir-toggle";
+        tafsirButton.textContent = "এই আয়াতের সংক্ষিপ্ত তাফসির দেখুন";
+        tafsirButton.setAttribute("aria-expanded", "false");
+        const tafsirBox = document.createElement("div");
+        tafsirBox.className = "tafsir-inline";
+        tafsirBox.setAttribute("aria-live", "polite");
+        tafsirButton.addEventListener("click", async () => {
+          const isOpen = tafsirBox.classList.contains("active");
+          if (isOpen) {
+            tafsirBox.classList.remove("active");
+            tafsirButton.setAttribute("aria-expanded", "false");
+            return;
+          }
+          tafsirBox.classList.add("active");
+          tafsirButton.setAttribute("aria-expanded", "true");
+          if (tafsirBox.dataset.loaded === "yes") return;
+          tafsirBox.textContent = "তাফসির লোড হচ্ছে...";
+          try {
+            const tafsirResponse = await fetch(
+              "https://quranenc.com/api/v1/translation/aya/bengali_mokhtasar/" +
+              encodeURIComponent(id) + "/" + encodeURIComponent(verseId),
+              { mode: "cors" }
+            );
+            if (!tafsirResponse.ok) throw new Error("HTTP " + tafsirResponse.status);
+            const tafsirData = await tafsirResponse.json();
+            const item = tafsirData.result || {};
+            if (!item.translation) throw new Error("এই আয়াতের তাফসির পাওয়া যায়নি।");
+            tafsirBox.textContent = "";
+            const tafsirText = document.createElement("p");
+            tafsirText.textContent = item.translation;
+            tafsirBox.appendChild(tafsirText);
+            if (item.footnotes) {
+              const notes = document.createElement("p");
+              notes.textContent = item.footnotes;
+              tafsirBox.appendChild(notes);
+            }
+            const credit = document.createElement("small");
+            credit.textContent = "প্রকাশক: তাফসির সেন্টার ফর কুরআনিক স্টাডিজ · উৎস: QuranEnc.com · বাংলা সংস্করণ V1.0.0। মূল লেখা অপরিবর্তিতভাবে দেখানো হয়েছে।";
+            tafsirBox.appendChild(credit);
+            tafsirBox.dataset.loaded = "yes";
+          } catch (error) {
+            tafsirBox.textContent = "তাফসির লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";
+            console.error("Quran tafsir:", error);
+          }
+        });
+        card.append(number, arabic, translation, tafsirButton, tafsirBox);
         fragment.appendChild(card);
       });
       if (!arabicVerses.length) throw new Error("এই সূরার আরবি আয়াতের তালিকা খালি।");
