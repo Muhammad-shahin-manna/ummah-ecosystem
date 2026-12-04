@@ -808,6 +808,7 @@ footer {background:#0b472d !important;color:#e9f4ec !important;border-top:1px so
 .prayer-next span {font-size:13px;opacity:.9}
 .prayer-next strong {font-size:21px}
 .prayer-next b {font-size:27px;letter-spacing:2px}
+.next-prayer-time {display:block;font-size:13px;line-height:1.5;opacity:.95;margin-top:4px}
 .prayer-times-grid {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .prayer-times-grid div {
   display:flex;flex-direction:column;align-items:center;gap:5px;
@@ -917,6 +918,7 @@ footer{background:#073f2e!important}
       <span data-bn="পরবর্তী নামাজ" data-en="Next prayer">পরবর্তী নামাজ</span>
       <strong id="nextPrayerName">—</strong>
       <b id="prayerCountdown">--:--:--</b>
+      <small id="nextPrayerTime" class="next-prayer-time" data-bn="ওয়াক্ত শুরু: —" data-en="Prayer starts: —">ওয়াক্ত শুরু: —</small>
     </div>
     <div class="prayer-times-grid" id="prayerTimesGrid">
       <div class="prayer-time-card"><b>ফজর</b><strong>শুরু —</strong><span>শেষ —</span></div>
@@ -1182,6 +1184,11 @@ changeLanguage(currentLanguage);
     const secs = String(Math.floor(ms%60000/1000)).padStart(2,"0");
     document.getElementById("nextPrayerName").textContent = document.documentElement.lang === "en" ? englishNames[upcoming.key] : names[upcoming.key];
     document.getElementById("prayerCountdown").textContent = hours+":"+mins+":"+secs;
+    const nextTimeLabel = document.getElementById("nextPrayerTime");
+    if (nextTimeLabel) {
+      const prayerTime = cleanTime(todayTimes[upcoming.key]);
+      nextTimeLabel.textContent = document.documentElement.lang === "en" ? "Prayer starts: " + prayerTime : "ওয়াক্ত শুরু: " + prayerTime;
+    }
   }
   async function loadTimes() {
     if (loading) return;
