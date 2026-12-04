@@ -165,12 +165,12 @@ if(key==="hadith"){
   $("status").textContent=language==="bn"?"হাদিসের কিতাবসমূহ":"Hadith collections";
   $("hadithArea").innerHTML='<div class="hadith-app"><div class="hadith-card"><h2 style="margin-top:0;color:#07543d" id="hadithHeading">হাদিসের কিতাবসমূহ</h2><p class="hadith-bn" id="hadithIntro">এখানে আপাতত কেবল মূল উৎসের লিংক দেওয়া হচ্ছে। কোনো হাদিসের পূর্ণ পাঠ আমাদের সার্ভারে কপি বা পুনঃপ্রকাশ করা হচ্ছে না। প্রতিটি উৎসের নির্দিষ্ট সংস্করণ, পাঠের নির্ভুলতা ও পুনঃপ্রকাশের অনুমতি যাচাই না হওয়া পর্যন্ত পূর্ণাঙ্গ অনলাইন পাঠক চালু হবে না।</p><div class="hadith-list" id="hadithBooks"></div><p class="hadith-source" id="hadithCredit">বাহ্যিক উৎসের পৃষ্ঠায় থাকা লাইসেন্স ও অবদানকারীর তথ্য সেই নির্দিষ্ট পৃষ্ঠা অনুযায়ী প্রযোজ্য; এই ওয়েবসাইট কোনো সামগ্রিক পুনঃপ্রকাশ-অনুমতি দাবি করছে না। <a href="https://www.halalcalculator.com/hadith/" target="_blank" rel="noopener">উৎস ও সংস্করণ-সংক্রান্ত নোট</a>।</p><p class="hadith-source" id="hadithCaution">সতর্কতা: Wikisource-এর এই সংস্করণ স্বাধীনভাবে সম্পূর্ণ যাচাই করা হয়নি; অধ্যায়সূচি অসম্পূর্ণ হতে পারে এবং সংস্করণভেদে নম্বর আলাদা হতে পারে। তাই এটিকে এখনো পূর্ণাঙ্গ বা আলেম-যাচাইকৃত ডেটাসেট বলা হচ্ছে না।</p></div></div>';
   const books=[
-    {name:"সহিহ বুখারি",en:"Sahih al-Bukhari",links:[{bn:"ওহির সূচনা — হাদিস ১–৭",en:"Beginning of Revelation — Hadith 1–7",url:"https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_بدء_الوحي"},{bn:"ঈমান অধ্যায়",en:"Book of Belief",url:"https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_الإيمان"}]},
-    {name:"সহিহ মুসলিম",en:"Sahih Muslim"},
-    {name:"সুনান আবু দাউদ",en:"Sunan Abi Dawud"},
-    {name:"জামে আত-তিরমিজি",en:"Jami' at-Tirmidhi"},
+    {name:"সহিহ বুখারি",en:"Sahih al-Bukhari",links:[{bn:"ওহির সূচনা অধ্যায় — Wikisource",en:"Beginning of Revelation — Wikisource",url:"https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_بدء_الوحي"},{bn:"ঈমান অধ্যায় — Wikisource",en:"Book of Belief — Wikisource",url:"https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_الإيمان"}]},
+    {name:"সহিহ মুসলিম",en:"Sahih Muslim",links:[{bn:"আরবি মূল পাঠ — Rosetta (Wikisource উৎস)",en:"Arabic original — Rosetta (Wikisource source)",url:"https://rosettalibrary.com/works/sahih-muslim"}]},
+    {name:"সুনান আবু দাউদ",en:"Sunan Abi Dawud",links:[{bn:"আরবি স্ক্যান — প্রথম খণ্ড (১৮৪৭)",en:"Arabic scan — Volume I (1847)",url:"https://archive.org/download/in.ernet.dli.2015.296964/2015.296964.Sunan-Abu.pdf"},{bn:"আরবি স্ক্যান — দ্বিতীয় খণ্ড (১৮৪৭)",en:"Arabic scan — Volume II (1847)",url:"https://archive.org/download/in.ernet.dli.2015.296966/2015.296966.Sunan-Abu.pdf"}]},
+    {name:"জামে আত-তিরমিজি",en:"Jami' at-Tirmidhi",links:[{bn:"আরবি স্ক্যান — ১২৭০ হিজরি (Wikisource)",en:"Arabic scan — 1270 AH (Wikisource)",url:"https://ar.wikisource.org/wiki/ملف:جامع_الترمذي.pdf"}]},
     {name:"সুনান আন-নাসায়ি",en:"Sunan an-Nasa'i"},
-    {name:"সুনান ইবনে মাজাহ",en:"Sunan Ibn Majah"}
+    {name:"সুনান ইবনে মাজাহ",en:"Sunan Ibn Majah",links:[{bn:"আরবি মূল পাঠ — Rosetta (Wikisource উৎস)",en:"Arabic original — Rosetta (Wikisource source)",url:"https://rosettalibrary.com/works/sunan-ibn-majah"}]}
   ];
   function renderHadithBooks(){
     $("hadithHeading").textContent=language==="bn"?"হাদিসের কিতাবসমূহ":"Hadith collections";
