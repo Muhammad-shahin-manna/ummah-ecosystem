@@ -1216,7 +1216,9 @@ changeLanguage(currentLanguage);
     loading = true; errorEl.textContent = ""; dateEl.textContent = "নামাজের সময় লোড হচ্ছে…";
     const [lat,lon] = select.value.split(",");
     try {
-      const url = "https://api.aladhan.com/v1/timings?latitude="+lat+"&longitude="+lon+"&method=1&school=1";
+      const bdDate = dhakaParts();
+      const apiDate = String(bdDate.day).padStart(2,"0")+"-"+String(bdDate.month).padStart(2,"0")+"-"+bdDate.year;
+      const url = "https://api.aladhan.com/v1/timings/"+apiDate+"?latitude="+lat+"&longitude="+lon+"&method=1&school=1";
       const response = await fetch(url);
       if (!response.ok) throw new Error("API response");
       const json = await response.json();
