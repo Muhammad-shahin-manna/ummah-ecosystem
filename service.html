@@ -85,13 +85,29 @@ main{max-width:820px!important;margin:34px auto!important}
 .calendar-prayer-table tbody tr:nth-child(even){background:#fafcf9}
 .calendar-prayer-table .today-row{background:#e8f3eb!important;font-weight:700}
 
+
+.dua-app{margin-top:22px;text-align:left}
+.dua-intro{font-size:14px;line-height:1.8;color:#687b70;margin:0 0 16px}
+.dua-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.dua-filter{border:1px solid #d5e4d9;background:#fff;color:#28533e;border-radius:20px;padding:9px 13px;font:inherit;cursor:pointer}
+.dua-filter.active{background:#e6f1e9;border-color:#a9cbb3;color:#07543d;font-weight:700}
+.dua-list{display:grid;gap:14px}
+.dua-card{padding:18px;border:1px solid #dce9df;border-radius:17px;background:linear-gradient(145deg,#fff,#f8fbf8);box-shadow:0 7px 20px rgba(18,70,46,.04)}
+.dua-category{font-size:12px;color:#28704d;font-weight:700;margin-bottom:8px}
+.dua-ar{font-family:"Times New Roman",serif;font-size:27px;line-height:2;text-align:right;direction:rtl;color:#173d35;margin:8px 0 13px}
+.dua-label{font-size:13px;font-weight:700;color:#52715d;margin:10px 0 4px}
+.dua-translit,.dua-meaning{font-size:15px;line-height:1.9;color:#31483b}
+.dua-repeat{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:20px;background:#edf5ef;color:#286344;font-size:12px}
+.dua-source{font-size:12px;line-height:1.8;color:#718176;margin-top:12px;padding-top:10px;border-top:1px solid #e8eee9}
+.dua-source a{color:#08734f}
+
 </style>
 
 </head>
 <body>
 <header><a class="brand" href="index.html">Ummah Ecosystem</a><button class="lang" id="lang">English</button></header>
 <main><a class="back" href="index.html" id="back">← হোমে ফিরে যান</a>
-<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">শীঘ্রই আসছে</span><div id="tasbihArea"></div><div id="calendarArea"></div><div id="hadithArea"></div><div id="qiblaArea"></div></section>
+<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">শীঘ্রই আসছে</span><div id="tasbihArea"></div><div id="calendarArea"></div><div id="hadithArea"></div><div id="qiblaArea"></div><div id="duaArea"></div></section>
 </main>
 <script>
 const services={
@@ -346,4 +362,33 @@ function draw(){$("dhikrName").textContent=stage>=3?"৩৩ বার করে 
 $("tap").addEventListener("click",()=>{if(stage>=3)return;count++;if(count===33){stage++;count=0;}draw();});
 $("reset").addEventListener("click",()=>{stage=0;count=0;draw();});draw();
 }
+
+if(key==="dua"){
+  $("status").textContent=language==="bn"?"দোয়া ও যিকির পড়ুন":"Read Duas & Dhikr";
+  $("duaArea").innerHTML='<div class="dua-app"><p class="dua-intro" id="duaIntro">কুরআন ও নির্ভরযোগ্য হাদিসের সূত্রসহ নির্বাচিত দোয়া ও যিকির। বাংলা উচ্চারণ সহায়ক; শুদ্ধ আরবি পাঠ শেখার চেষ্টা করুন।</p><div class="dua-filters" id="duaFilters"><button class="dua-filter active" data-filter="all">সব</button><button class="dua-filter" data-filter="morning">সকাল-সন্ধ্যা</button><button class="dua-filter" data-filter="wake">ঘুম থেকে ওঠা</button><button class="dua-filter" data-filter="sleep">ঘুমানোর আগে</button></div><div class="dua-list" id="duaList"></div><p class="calendar-note" id="duaNote">বাংলা উচ্চারণ আরবি তিলাওয়াতের বিকল্প নয়। উচ্চারণে ভুল এড়াতে আরবি দেখে ও অভিজ্ঞ শিক্ষকের কাছ থেকে শিখুন।</p></div>';
+  const duas=[
+    {cat:"wake",title:"ঘুম থেকে ওঠার দোয়া",en:"Upon waking",ar:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",pron:"আলহামদু লিল্লাহিল্লাযী আহইয়ানা বা‘দা মা আমাতানা, ওয়া ইলাইহিন নুশূর।",meaning:"সকল প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর জীবিত করেছেন; আর তাঁর কাছেই পুনরুত্থান।",ref:"সহিহ বুখারি, হাদিস ৬৩২৫",url:"https://sunnah.com/bukhari/80/22",repeat:"১ বার"},
+    {cat:"sleep",title:"ঘুমানোর আগের দোয়া",en:"Before sleeping",ar:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",pron:"বিসমিকা আল্লাহুম্মা আমূতু ওয়া আহইয়া।",meaning:"হে আল্লাহ! আপনার নামেই আমি মরি এবং জীবিত হই।",ref:"সহিহ বুখারি, হাদিস ৬৩২৫",url:"https://sunnah.com/bukhari/80/22",repeat:"১ বার"},
+    {cat:"morning",title:"সকাল ও সন্ধ্যার যিকির",en:"Morning and evening dhikr",ar:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",pron:"বিসমিল্লাহিল্লাযী লা ইয়াদুররু মা‘আসমিহী শাইউন ফিল আরদি ওয়া লা ফিস সামা-ই, ওয়া হুয়াস সামী‘উল ‘আলীম।",meaning:"আল্লাহর নামে, যাঁর নামের বরকতে আসমান ও জমিনের কোনো কিছুই ক্ষতি করতে পারে না। তিনি সর্বশ্রোতা, সর্বজ্ঞ।",ref:"সুনান আবু দাউদ ৫০৮৮; জামে‘ আত-তিরমিজি ৩৩৮৮",url:"https://sunnah.com/abudawud:5088",repeat:"সকাল ৩ বার ও সন্ধ্যা ৩ বার"}
+  ];
+  let filter="all";
+  const bnDigits=s=>s.replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
+  function drawDuas(){
+    const list=duas.filter(d=>filter==="all"||d.cat===filter);
+    $("duaList").innerHTML=list.map(d=>'<article class="dua-card"><div class="dua-category">'+d.title+'</div><div class="dua-ar" lang="ar" dir="rtl">'+d.ar+'</div><div class="dua-label">বাংলা উচ্চারণ</div><div class="dua-translit">'+d.pron+'</div><div class="dua-label">বাংলা অর্থ</div><div class="dua-meaning">'+d.meaning+'</div><span class="dua-repeat">'+d.repeat+'</span><div class="dua-source">সূত্র: '+d.ref+' · <a href="'+d.url+'" target="_blank" rel="noopener noreferrer">মূল হাদিস দেখুন ↗</a></div></article>').join("");
+    document.querySelectorAll(".dua-filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
+  }
+  $("duaFilters").addEventListener("click",e=>{
+    const b=e.target.closest("button[data-filter]");if(!b)return;filter=b.dataset.filter;drawDuas();
+  });
+  $("lang").addEventListener("click",()=>{
+    $("status").textContent=language==="bn"?"দোয়া ও যিকির পড়ুন":"Read Duas & Dhikr";
+    $("duaIntro").textContent=language==="bn"?"কুরআন ও নির্ভরযোগ্য হাদিসের সূত্রসহ নির্বাচিত দোয়া ও যিকির। বাংলা উচ্চারণ সহায়ক; শুদ্ধ আরবি পাঠ শেখার চেষ্টা করুন।":"Selected duas and dhikr with Quran and reliable Hadith references. Transliteration is a guide; learn the correct Arabic pronunciation.";
+    $("duaNote").textContent=language==="bn"?"বাংলা উচ্চারণ আরবি তিলাওয়াতের বিকল্প নয়। উচ্চারণে ভুল এড়াতে আরবি দেখে ও অভিজ্ঞ শিক্ষকের কাছ থেকে শিখুন।":"Transliteration is not a substitute for reciting Arabic. Use the Arabic text and learn pronunciation from a qualified teacher.";
+    document.querySelectorAll(".dua-filter").forEach((b,i)=>b.textContent=language==="bn"?["সব","সকাল-সন্ধ্যা","ঘুম থেকে ওঠা","ঘুমানোর আগে"][i]:["All","Morning & evening","Upon waking","Before sleep"][i]);
+    drawDuas();
+  });
+  drawDuas();
+}
+
 </script></body></html>
