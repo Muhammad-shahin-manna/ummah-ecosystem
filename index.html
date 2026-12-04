@@ -1088,16 +1088,16 @@ changeLanguage(currentLanguage);
     clearTimeout(notifyTimer);
     if (!notificationsEnabled || !todayTimes || !("Notification" in window) || Notification.permission !== "granted") return;
     const order = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
-    const now = new Date();
+    const now = dhakaNowMs();
     let next = null;
     for (const key of order) {
       const at = makeDate(cleanTime(todayTimes[key]),0);
-      if (at > now) { next = {key,at}; break; }
+      if (at.getTime() > now) { next = {key,at}; break; }
     }
     if (!next) next = {key:"Fajr",at:makeDate(cleanTime(todayTimes.Fajr),1)};
-    const reminderAt = new Date(next.at.getTime() - 10 * 60 * 1000);
+    const reminderAt = next.at.getTime() - 10 * 60 * 1000;
     const isReminder = reminderAt > now;
-    const notifyAt = isReminder ? reminderAt : next.at;
+    const notifyAt = isReminder ? reminderAt : next.at.getTime();
     notifyTimer = setTimeout(async () => {
       try {
         const reg = notifyRegistration || await registerPrayerWorker();
@@ -1118,7 +1118,7 @@ changeLanguage(currentLanguage);
         notifyStatus.textContent = notifyText("নোটিফিকেশন দেখানো যায়নি। Home Screen থেকে সাইটটি খুলে চেষ্টা করুন।","Could not show notification. Try opening the site from your Home Screen.");
       }
       schedulePrayerNotification();
-    },Math.max(1000,notifyAt.getTime()-now.getTime()));
+    },Math.max(1000,notifyAt-now));
   }
   async function enablePrayerNotifications() {
     const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
@@ -1164,21 +1164,38 @@ changeLanguage(currentLanguage);
     }).catch(() => {});
   }
   function cleanTime(v) { return String(v || "").split(" ")[0].slice(0,5); }
+  function dhakaParts() {
+    const parts = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+    const o = {}; parts.forEach(p => { o[p.type]=p.value; });
+    return {year:+o.year,month:+o.month,day:+o.day};
+  }
+  function dhakaNowMs() {
+    const p = new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Dhaka",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+    const o = {}; p.forEach(x => { o[x.type]=x.value; });
+    return Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute,+o.second);
+  }
   function makeDate(hhmm, dayOffset) {
-    const [h,m] = hhmm.split(":").map(Number);
-    const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() + dayOffset); d.setHours(h,m,0,0); return d;
+    const [h,m] = hhmm.split(":").map(Number), p = dhakaParts();
+    return new Date(Date.UTC(p.year,p.month-1,p.day+dayOffset,h,m,0));
+  }
+  function formatBoth(hhmm) {
+    const [h,m] = hhmm.split(":").map(Number), hour12 = h%12 || 12;
+    const english = hour12+":"+String(m).padStart(2,"0")+" "+(h<12?"AM":"PM");
+    const period = h<5?"রাত":h<12?"সকাল":h<16?"দুপুর":h<18?"বিকেল":h<20?"সন্ধ্যা":"রাত";
+    const bd = n => String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[+d]);
+    return {bangla:period+" "+bd(hour12)+":"+bd(String(m).padStart(2,"0")),english};
   }
   function tick() {
     if (!todayTimes) return;
-    const now = new Date();
+    const now = dhakaNowMs();
     const order = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
     let upcoming = null;
     for (const key of order) {
       const at = makeDate(cleanTime(todayTimes[key]),0);
-      if (at > now) { upcoming = {key,at}; break; }
+      if (at.getTime() > now) { upcoming = {key,at}; break; }
     }
     if (!upcoming) upcoming = {key:"Fajr",at:makeDate(cleanTime(todayTimes.Fajr),1)};
-    const ms = Math.max(0,upcoming.at-now);
+    const ms = Math.max(0,upcoming.at.getTime()-now);
     const hours = String(Math.floor(ms/3600000)).padStart(2,"0");
     const mins = String(Math.floor(ms%3600000/60000)).padStart(2,"0");
     const secs = String(Math.floor(ms%60000/1000)).padStart(2,"0");
@@ -1187,7 +1204,8 @@ changeLanguage(currentLanguage);
     const nextTimeLabel = document.getElementById("nextPrayerTime");
     if (nextTimeLabel) {
       const prayerTime = cleanTime(todayTimes[upcoming.key]);
-      nextTimeLabel.textContent = document.documentElement.lang === "en" ? "Prayer starts: " + prayerTime : "ওয়াক্ত শুরু: " + prayerTime;
+      const both = formatBoth(prayerTime);
+      nextTimeLabel.textContent = document.documentElement.lang === "en" ? "Prayer starts: "+both.english+" · 24-hour: "+prayerTime : "ওয়াক্ত শুরু: "+both.bangla+" · ২৪ ঘণ্টা: "+prayerTime;
     }
   }
   async function loadTimes() {
@@ -1211,7 +1229,10 @@ changeLanguage(currentLanguage);
         const prayerName = document.documentElement.lang === "en" ? englishNames[key] : names[key];
         const nextLabel = document.documentElement.lang === "en" ? nextLabelsEn[endKey] : (endKey === "Sunrise" ? "সূর্যোদয়" : "পরবর্তী: " + nextLabels[endKey]);
         const startLabel = document.documentElement.lang === "en" ? "Starts " : "শুরু ";
-        return '<div class="prayer-time-card"><b>'+prayerName+'</b><strong>'+startLabel+cleanTime(todayTimes[key])+'</strong><span>'+nextLabel+' '+endTime+'</span></div>';
+        const startTime=cleanTime(todayTimes[key]), startBoth=formatBoth(startTime), endBoth=formatBoth(endTime);
+        const startHtml=document.documentElement.lang==="en"?startLabel+startBoth.english+'<small>24-hour: '+startTime+'</small>':startLabel+startBoth.bangla+'<small>২৪ ঘণ্টা: '+startTime+'</small>';
+        const endHtml=document.documentElement.lang==="en"?nextLabel+' '+endBoth.english+'<small>24-hour: '+endTime+'</small>':nextLabel+' '+endBoth.bangla+'<small>২৪ ঘণ্টা: '+endTime+'</small>';
+        return '<div class="prayer-time-card"><b>'+prayerName+'</b><strong>'+startHtml+'</strong><span>'+endHtml+'</span></div>';
       }).join("");
       const g = json.data.date?.gregorian?.date || "";
       const h = json.data.date?.hijri?.date || "";
