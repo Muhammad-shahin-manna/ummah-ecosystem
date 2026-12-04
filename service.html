@@ -101,6 +101,35 @@ main{max-width:820px!important;margin:34px auto!important}
 .dua-source{font-size:12px;line-height:1.8;color:#718176;margin-top:12px;padding-top:10px;border-top:1px solid #e8eee9}
 .dua-source a{color:#08734f}
 
+
+/* Dua & Dhikr: a distinct soft lavender and sand theme */
+.dua-app{margin-top:22px;text-align:left;color:#34344d}
+.dua-hero{padding:23px 20px;border-radius:20px;background:linear-gradient(135deg,#f0edf9 0%,#e8f1f5 55%,#f8f0e5 100%);border:1px solid #e0dced;text-align:left}
+.dua-kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#71678d;font-weight:700}
+.dua-hero h2{font-size:23px;line-height:1.4;color:#413b5c;margin:8px 0}
+.dua-hero p{font-size:14px;line-height:1.8;color:#69677b;margin:0}
+.dua-count{display:inline-block;margin-top:13px;padding:6px 11px;border-radius:30px;background:#fff9;color:#51496f;font-size:12px;border:1px solid #ded8ed}
+.dua-controls{display:grid;gap:10px;margin:16px 0}
+.dua-search,.dua-chapter{width:100%;padding:13px 14px;border:1px solid #dcd8e8;border-radius:13px;background:#fff;color:#3f3c55;font:inherit;outline:none}
+.dua-search:focus,.dua-chapter:focus{border-color:#8274aa;box-shadow:0 0 0 3px #8274aa20}
+.dua-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 2px 12px;flex-wrap:wrap}
+.dua-result-count{font-size:12px;color:#77748a}
+.dua-list{display:grid;gap:13px}
+.dua-card{padding:18px;border:1px solid #e5e0ed;border-radius:17px;background:linear-gradient(145deg,#fff,#fcfbfe);box-shadow:0 6px 18px rgba(70,57,105,.045)}
+.dua-card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:9px}
+.dua-card-title{font-size:15px;font-weight:700;color:#51496f;line-height:1.6}
+.dua-ref{font-size:11px;color:#8a829e;white-space:nowrap}
+.dua-instruction{font-size:13px;line-height:1.8;color:#777187;background:#f7f5fa;border-radius:10px;padding:9px 11px;margin:9px 0}
+.dua-ar{font-family:"Times New Roman",serif;font-size:27px;line-height:2.05;text-align:right;direction:rtl;color:#283d52;margin:12px 0}
+.dua-label{font-size:12px;font-weight:700;color:#7c719b;margin:10px 0 4px}
+.dua-translit,.dua-meaning{font-size:14px;line-height:1.9;color:#4f5062;white-space:pre-wrap}
+.dua-variation{font-size:11px;color:#7b7390;margin:9px 0 4px}
+.dua-empty{padding:24px 15px;text-align:center;color:#77748a;background:#f7f5fa;border:1px dashed #d9d2e5;border-radius:14px;line-height:1.8}
+.dua-credit{margin-top:17px;padding:15px;border:1px solid #e2ddeb;border-radius:15px;background:#f6f3fa;color:#666176;font-size:11px;line-height:1.8;overflow-wrap:anywhere}
+.dua-credit a{color:#63558d}
+.dua-credit strong{color:#4e466d}
+@media(min-width:600px){.dua-controls{grid-template-columns:1fr 1fr}.dua-hero{padding:28px}}
+
 </style>
 
 </head>
@@ -363,32 +392,92 @@ $("tap").addEventListener("click",()=>{if(stage>=3)return;count++;if(count===33)
 $("reset").addEventListener("click",()=>{stage=0;count=0;draw();});draw();
 }
 
+
 if(key==="dua"){
-  $("status").textContent=language==="bn"?"দোয়া ও যিকির পড়ুন":"Read Duas & Dhikr";
-  $("duaArea").innerHTML='<div class="dua-app"><p class="dua-intro" id="duaIntro">কুরআন ও নির্ভরযোগ্য হাদিসের সূত্রসহ নির্বাচিত দোয়া ও যিকির। বাংলা উচ্চারণ সহায়ক; শুদ্ধ আরবি পাঠ শেখার চেষ্টা করুন।</p><div class="dua-filters" id="duaFilters"><button class="dua-filter active" data-filter="all">সব</button><button class="dua-filter" data-filter="morning">সকাল-সন্ধ্যা</button><button class="dua-filter" data-filter="wake">ঘুম থেকে ওঠা</button><button class="dua-filter" data-filter="sleep">ঘুমানোর আগে</button></div><div class="dua-list" id="duaList"></div><p class="calendar-note" id="duaNote">বাংলা উচ্চারণ আরবি তিলাওয়াতের বিকল্প নয়। উচ্চারণে ভুল এড়াতে আরবি দেখে ও অভিজ্ঞ শিক্ষকের কাছ থেকে শিখুন।</p></div>';
-  const duas=[
-    {cat:"wake",title:"ঘুম থেকে ওঠার দোয়া",en:"Upon waking",ar:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",pron:"আলহামদু লিল্লাহিল্লাযী আহইয়ানা বা‘দা মা আমাতানা, ওয়া ইলাইহিন নুশূর।",meaning:"সকল প্রশংসা আল্লাহর, যিনি আমাদের মৃত্যুর (ঘুমের) পর জীবিত করেছেন; আর তাঁর কাছেই পুনরুত্থান।",ref:"সহিহ বুখারি, হাদিস ৬৩২৫",url:"https://sunnah.com/bukhari/80/22",repeat:"১ বার"},
-    {cat:"sleep",title:"ঘুমানোর আগের দোয়া",en:"Before sleeping",ar:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",pron:"বিসমিকা আল্লাহুম্মা আমূতু ওয়া আহইয়া।",meaning:"হে আল্লাহ! আপনার নামেই আমি মরি এবং জীবিত হই।",ref:"সহিহ বুখারি, হাদিস ৬৩২৫",url:"https://sunnah.com/bukhari/80/22",repeat:"১ বার"},
-    {cat:"morning",title:"সকাল ও সন্ধ্যার যিকির",en:"Morning and evening dhikr",ar:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",pron:"বিসমিল্লাহিল্লাযী লা ইয়াদুররু মা‘আসমিহী শাইউন ফিল আরদি ওয়া লা ফিস সামা-ই, ওয়া হুয়াস সামী‘উল ‘আলীম।",meaning:"আল্লাহর নামে, যাঁর নামের বরকতে আসমান ও জমিনের কোনো কিছুই ক্ষতি করতে পারে না। তিনি সর্বশ্রোতা, সর্বজ্ঞ।",ref:"সুনান আবু দাউদ ৫০৮৮; জামে‘ আত-তিরমিজি ৩৩৮৮",url:"https://sunnah.com/abudawud:5088",repeat:"সকাল ৩ বার ও সন্ধ্যা ৩ বার"}
-  ];
-  let filter="all";
-  const bnDigits=s=>s.replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
-  function drawDuas(){
-    const list=duas.filter(d=>filter==="all"||d.cat===filter);
-    $("duaList").innerHTML=list.map(d=>'<article class="dua-card"><div class="dua-category">'+d.title+'</div><div class="dua-ar" lang="ar" dir="rtl">'+d.ar+'</div><div class="dua-label">বাংলা উচ্চারণ</div><div class="dua-translit">'+d.pron+'</div><div class="dua-label">বাংলা অর্থ</div><div class="dua-meaning">'+d.meaning+'</div><span class="dua-repeat">'+d.repeat+'</span><div class="dua-source">সূত্র: '+d.ref+' · <a href="'+d.url+'" target="_blank" rel="noopener noreferrer">মূল হাদিস দেখুন ↗</a></div></article>').join("");
-    document.querySelectorAll(".dua-filter").forEach(b=>b.classList.toggle("active",b.dataset.filter===filter));
+  $("status").textContent=language==="bn"?"দোয়া ও যিকির পড়ুন":"Explore Duas & Dhikr";
+  $("duaArea").innerHTML='<div class="dua-app"><div class="dua-hero"><div class="dua-kicker">UMMAH ECOSYSTEM · DUAS & DHIKR</div><h2 id="duaHeroTitle">দোয়া ও যিকিরের সংগ্রহ</h2><p id="duaHeroText">দৈনন্দিন জীবনের প্রয়োজনীয় দোয়া ও যিকির অধ্যায়ভিত্তিকভাবে পড়ুন। আরবি পাঠ, উচ্চারণ ও অর্থ একসঙ্গে দেখুন।</p><span class="dua-count" id="duaCount">লোড হচ্ছে…</span></div><div class="dua-controls"><input class="dua-search" id="duaSearch" type="search" placeholder="দোয়া বা অধ্যায় খুঁজুন…"><select class="dua-chapter" id="duaChapter"><option value="">অধ্যায় নির্বাচন করুন</option></select></div><div class="dua-toolbar"><span class="dua-result-count" id="duaResultCount"></span><span class="dua-result-count" id="duaSourceShort">Hisn al-Muslim collection</span></div><div class="dua-list" id="duaList"><div class="dua-empty">দোয়া ও যিকিরের তথ্য লোড হচ্ছে…</div></div><div class="dua-credit"><strong>তথ্যসূত্র ও লাইসেন্স</strong><br><span id="duaCreditText">OpenDua dataset v0.0.4 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.</span><br><a href="https://opendua.org/" target="_blank" rel="noopener noreferrer">OpenDua source</a> · <a href="https://opendua.org/licence/data" target="_blank" rel="noopener noreferrer">CC BY 4.0 licence</a><br><span id="duaCaution">এই সংস্করণের ইংরেজি অর্থ ও উচ্চারণ OpenDua থেকে নেওয়া। এখানে বাংলা অনুবাদ নেই; অনুবাদকে বাংলা অর্থ হিসেবে দেখানো হয়নি।</span></div></div>';
+  const catalogueUrl="https://opendua.org/v0.0.4/catalogue.json";
+  const safeText=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  let duaCatalogue=null,selectedChapter="",searchTerm="";
+  const excludedChapters=new Set(["chapter-000081"]);
+  function entrySteps(entry){
+    if(Array.isArray(entry.variations)) return entry.variations;
+    if(Array.isArray(entry.steps)) return [{id:"standard",steps:entry.steps}];
+    return [];
   }
-  $("duaFilters").addEventListener("click",e=>{
-    const b=e.target.closest("button[data-filter]");if(!b)return;filter=b.dataset.filter;drawDuas();
-  });
+  function renderDuaEntry(entry){
+    const variations=entrySteps(entry);
+    let body="";
+    variations.forEach((variation,index)=>{
+      const label=variation.label||variation.condition||"";
+      if(label) body+='<div class="dua-variation">'+safeText(label)+'</div>';
+      (variation.steps||[]).forEach(step=>{
+        if(step.type==="instruction"&&(step.text||step.arabic)){
+          body+='<div class="dua-instruction">'+(step.text?safeText(step.text):"")+(step.arabic?'<div class="dua-ar" style="font-size:20px;margin:3px 0">'+safeText(step.arabic)+'</div>':"")+'</div>';
+        }
+        if(step.type==="recitation"){
+          (step.items||[]).forEach(item=>{
+            const d=item.dua;if(!d)return;
+            body+='<div class="dua-ar" lang="ar" dir="rtl">'+safeText(d.arabic)+'</div>';
+            if(d.transliteration)body+='<div class="dua-label">উচ্চারণ · Transliteration</div><div class="dua-translit">'+safeText(d.transliteration)+'</div>';
+            if(d.translation)body+='<div class="dua-label">অর্থ · English meaning</div><div class="dua-meaning">'+safeText(d.translation)+'</div>';
+          });
+        }
+      });
+    });
+    if(!body) return "";
+    return '<article class="dua-card"><div class="dua-card-head"><div class="dua-card-title">'+safeText(entry.title)+'</div><div class="dua-ref">Hisn al-Muslim '+safeText(entry.sourceReference||"")+'</div></div>'+body+'</article>';
+  }
+  function drawDuaList(){
+    if(!duaCatalogue)return;
+    const chapters=duaCatalogue.chapters||[];
+    let entries=(duaCatalogue.entries||[]).filter(e=>!excludedChapters.has(e.chapterId));
+    if(selectedChapter)entries=entries.filter(e=>e.chapterId===selectedChapter);
+    if(searchTerm){
+      const q=searchTerm.toLocaleLowerCase();
+      entries=entries.filter(e=>{
+        const chapter=chapters.find(ch=>ch.id===e.chapterId);
+        const values=[e.title,chapter?.title,e.sourceReference,...(e.tags||[])];
+        entrySteps(e).forEach(v=>(v.steps||[]).forEach(st=>{
+          values.push(st.text,st.arabic);
+          (st.items||[]).forEach(it=>{values.push(it.dua?.arabic,it.dua?.transliteration,it.dua?.translation);});
+        }));
+        return values.filter(Boolean).join(" ").toLocaleLowerCase().includes(q);
+      });
+    }
+    const list=entries.map(renderDuaEntry).filter(Boolean);
+    $("duaList").innerHTML=list.length?list.join(""):'<div class="dua-empty">এই অনুসন্ধানে কোনো দোয়া পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>';
+    $("duaResultCount").textContent=(language==="bn"?"দেখানো হচ্ছে: ":"Showing: ")+list.length;
+  }
+  function fillChapters(){
+    const chapters=(duaCatalogue.chapters||[]).filter(ch=>!excludedChapters.has(ch.id));
+    $("duaChapter").innerHTML='<option value="">'+(language==="bn"?"সব অধ্যায়":"All chapters")+'</option>'+chapters.map(ch=>'<option value="'+safeText(ch.id)+'">'+safeText(ch.number)+". "+safeText(ch.title)+'</option>').join("");
+    $("duaChapter").value=selectedChapter;
+  }
+  $("duaSearch").addEventListener("input",e=>{searchTerm=e.target.value.trim();drawDuaList();});
+  $("duaChapter").addEventListener("change",e=>{selectedChapter=e.target.value;drawDuaList();});
   $("lang").addEventListener("click",()=>{
-    $("status").textContent=language==="bn"?"দোয়া ও যিকির পড়ুন":"Read Duas & Dhikr";
-    $("duaIntro").textContent=language==="bn"?"কুরআন ও নির্ভরযোগ্য হাদিসের সূত্রসহ নির্বাচিত দোয়া ও যিকির। বাংলা উচ্চারণ সহায়ক; শুদ্ধ আরবি পাঠ শেখার চেষ্টা করুন।":"Selected duas and dhikr with Quran and reliable Hadith references. Transliteration is a guide; learn the correct Arabic pronunciation.";
-    $("duaNote").textContent=language==="bn"?"বাংলা উচ্চারণ আরবি তিলাওয়াতের বিকল্প নয়। উচ্চারণে ভুল এড়াতে আরবি দেখে ও অভিজ্ঞ শিক্ষকের কাছ থেকে শিখুন।":"Transliteration is not a substitute for reciting Arabic. Use the Arabic text and learn pronunciation from a qualified teacher.";
-    document.querySelectorAll(".dua-filter").forEach((b,i)=>b.textContent=language==="bn"?["সব","সকাল-সন্ধ্যা","ঘুম থেকে ওঠা","ঘুমানোর আগে"][i]:["All","Morning & evening","Upon waking","Before sleep"][i]);
-    drawDuas();
+    $("status").textContent=language==="bn"?"দোয়া ও যিকির পড়ুন":"Explore Duas & Dhikr";
+    $("duaHeroTitle").textContent=language==="bn"?"দোয়া ও যিকিরের সংগ্রহ":"Duas & Dhikr Collection";
+    $("duaHeroText").textContent=language==="bn"?"দৈনন্দিন জীবনের প্রয়োজনীয় দোয়া ও যিকির অধ্যায়ভিত্তিকভাবে পড়ুন। আরবি পাঠ, উচ্চারণ ও অর্থ একসঙ্গে দেখুন।":"Browse daily supplications and remembrances by chapter, with Arabic text, transliteration and meaning.";
+    $("duaSearch").placeholder=language==="bn"?"দোয়া বা অধ্যায় খুঁজুন…":"Search duas or chapters…";
+    $("duaSourceShort").textContent=language==="bn"?"হিসনুল মুসলিম সংকলন":"Hisn al-Muslim collection";
+    $("duaCaution").textContent=language==="bn"?"এই সংস্করণের ইংরেজি অর্থ ও উচ্চারণ OpenDua থেকে নেওয়া। এখানে বাংলা অনুবাদ নেই; অনুবাদকে বাংলা অর্থ হিসেবে দেখানো হয়নি।":"English meanings and transliteration in this edition are from OpenDua. Bengali translations are not included.";
+    if(duaCatalogue)fillChapters();
+    drawDuaList();
   });
-  drawDuas();
+  fetch(catalogueUrl).then(res=>{if(!res.ok)throw new Error("Catalogue unavailable");return res.json();}).then(data=>{
+    if(!data||!Array.isArray(data.chapters)||!Array.isArray(data.entries))throw new Error("Invalid catalogue");
+    duaCatalogue=data;
+    $("duaCount").textContent=(language==="bn"?"মোট ":"Total ")+(data.counts?.entries||data.entries.length)+"টি এন্ট্রি · "+(data.counts?.chapters||data.chapters.length)+"টি অধ্যায়";
+    fillChapters();
+    selectedChapter="chapter-000001";
+    $("duaChapter").value=selectedChapter;
+    drawDuaList();
+  }).catch(()=>{
+    $("duaList").innerHTML='<div class="dua-empty">দোয়া ও যিকিরের তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।<br><a href="https://opendua.org/" target="_blank" rel="noopener noreferrer">OpenDua-তে সংগ্রহটি দেখুন</a></div>';
+    $("duaCount").textContent=language==="bn"?"তথ্য পাওয়া যায়নি":"Catalogue unavailable";
+  });
 }
 
 </script></body></html>
