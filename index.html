@@ -790,6 +790,21 @@ nav a:hover {color:#087442 !important}
 footer {background:#0b472d !important;color:#e9f4ec !important;border-top:1px solid #0b472d !important}
 
 
+/* Monthly prayer timetable */
+.monthly-prayer-tools {max-width:900px;margin:0 auto 18px;text-align:center}
+.monthly-prayer-btn,.monthly-prayer-load {padding:11px 18px;border:1px solid #176344;border-radius:10px;background:#176344;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.monthly-prayer-schedule {margin-top:14px;padding:16px;background:#fff;border:1px solid #c7ddce;border-radius:16px;text-align:left}
+.monthly-prayer-heading {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.monthly-prayer-heading label {font-weight:600;color:#14583d}
+#prayerMonth {padding:9px;border:1px solid #a9cbb3;border-radius:9px;font:inherit;color:#174b30}
+.monthly-prayer-table-wrap {overflow-x:auto;-webkit-overflow-scrolling:touch}
+.monthly-prayer-table {width:100%;min-width:570px;border-collapse:collapse;font-size:13px;text-align:center}
+.monthly-prayer-table th,.monthly-prayer-table td {padding:10px 8px;border-bottom:1px solid #e2ece4;white-space:nowrap}
+.monthly-prayer-table th {background:#edf6ef;color:#14583d;position:sticky;top:0}
+.monthly-prayer-table td:first-child {font-weight:700;color:#285943}
+.monthly-prayer-table tbody tr:nth-child(even) {background:#f8fbf8}
+@media(max-width:600px){.monthly-prayer-schedule{padding:11px}.monthly-prayer-heading{gap:7px}#prayerMonth{max-width:155px}}
+
 /* Prayer dashboard */
 .prayer-panel,.prayer-rakats {
   max-width:900px;margin:0 auto 18px;padding:20px;
@@ -931,6 +946,26 @@ footer{background:#073f2e!important}
       <div class="prayer-time-card"><b>আসর</b><strong>শুরু —</strong><span>শেষ —</span></div>
       <div class="prayer-time-card"><b>মাগরিব</b><strong>শুরু —</strong><span>শেষ —</span></div>
       <div class="prayer-time-card"><b>এশা</b><strong>শুরু —</strong><span>শেষ —</span></div>
+    </div>
+    <div class="monthly-prayer-tools">
+      <button type="button" id="monthlyPrayerToggle" class="monthly-prayer-btn" data-bn="📅 মাসিক সময়সূচি দেখুন" data-en="📅 View monthly timetable">📅 মাসিক সময়সূচি দেখুন</button>
+      <div id="monthlyPrayerSchedule" class="monthly-prayer-schedule" hidden>
+        <div class="monthly-prayer-heading">
+          <label for="prayerMonth" data-bn="মাস নির্বাচন করুন" data-en="Choose month">মাস নির্বাচন করুন</label>
+          <input type="month" id="prayerMonth">
+          <button type="button" id="loadMonthlyPrayer" class="monthly-prayer-load" data-bn="দেখুন" data-en="Show">দেখুন</button>
+        </div>
+        <p id="monthlyPrayerStatus" class="prayer-source" role="status"></p>
+        <div class="monthly-prayer-table-wrap">
+          <table class="monthly-prayer-table">
+            <thead><tr>
+              <th data-bn="তারিখ" data-en="Date">তারিখ</th><th data-bn="ফজর" data-en="Fajr">ফজর</th><th data-bn="যোহর" data-en="Dhuhr">যোহর</th><th data-bn="আসর" data-en="Asr">আসর</th><th data-bn="মাগরিব" data-en="Maghrib">মাগরিব</th><th data-bn="এশা" data-en="Isha">এশা</th>
+            </tr></thead>
+            <tbody id="monthlyPrayerRows"><tr><td colspan="6">মাস নির্বাচন করে দেখুন</td></tr></tbody>
+          </table>
+        </div>
+        <p class="prayer-source" data-bn="সময় জেলার কেন্দ্রের স্থানাঙ্ক ধরে গণনা করা। স্থানীয় মসজিদের সময়ের সঙ্গে পার্থক্য হতে পারে।" data-en="Times are calculated for the district-center coordinates and may differ from local mosque timetables.">সময় জেলার কেন্দ্রের স্থানাঙ্ক ধরে গণনা করা। স্থানীয় মসজিদের সময়ের সঙ্গে পার্থক্য হতে পারে।</p>
+      </div>
     </div>
     <p class="prayer-source">সময়: AlAdhan Prayer Times API · Karachi পদ্ধতি · হানাফি আসর</p><p class="prayer-source">নোট: সময় জেলার কেন্দ্রের স্থানাঙ্ক ধরে গণনা করা হয়; স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের ঘোষিত সময়ের সঙ্গে কয়েক মিনিট পার্থক্য হতে পারে। জামাতের জন্য স্থানীয় মসজিদের সময় অনুসরণ করুন।</p>
     <p id="prayerError" class="prayer-error" role="status"></p>
@@ -1256,6 +1291,62 @@ changeLanguage(currentLanguage);
       dateEl.textContent = "নামাজের সময় পাওয়া যায়নি";
     } finally { loading = false; }
   }
+  const monthlyToggle = document.getElementById("monthlyPrayerToggle");
+  const monthlyPanel = document.getElementById("monthlyPrayerSchedule");
+  const monthInput = document.getElementById("prayerMonth");
+  const monthlyRows = document.getElementById("monthlyPrayerRows");
+  const monthlyStatus = document.getElementById("monthlyPrayerStatus");
+  const monthlyLoad = document.getElementById("loadMonthlyPrayer");
+  function setDefaultPrayerMonth() {
+    const p = dhakaParts();
+    monthInput.value = p.year + "-" + String(p.month).padStart(2,"0");
+  }
+  async function loadMonthlyTimes() {
+    if (!monthInput.value) { monthlyStatus.textContent = "আগে একটি মাস নির্বাচন করুন।"; return; }
+    const [year,month] = monthInput.value.split("-").map(Number);
+    const [lat,lon] = select.value.split(",");
+    monthlyLoad.disabled = true;
+    monthlyStatus.textContent = notifyText("মাসিক সময়সূচি লোড হচ্ছে…","Loading monthly timetable…");
+    monthlyRows.innerHTML = "";
+    try {
+      const url = "https://api.aladhan.com/v1/calendar/" + year + "/" + month +
+        "?latitude=" + lat + "&longitude=" + lon + "&method=1&school=1";
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Calendar API response");
+      const json = await response.json();
+      if (json.code !== 200 || !Array.isArray(json.data)) throw new Error("No calendar data");
+      const bnDigits = value => String(value).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+      monthlyRows.innerHTML = json.data.map(day => {
+        const t = day.timings;
+        const date = day.date?.gregorian?.day || "";
+        const vals = ["Fajr","Dhuhr","Asr","Maghrib","Isha"].map(k => {
+          const raw = cleanTime(t[k]);
+          const both = formatBoth(raw);
+          return document.documentElement.lang === "en" ? both.english : both.bangla;
+        });
+        const shownDate = document.documentElement.lang === "en" ? date : bnDigits(date);
+        return "<tr><td>" + shownDate + "</td>" + vals.map(v => "<td>" + v + "</td>").join("") + "</tr>";
+      }).join("");
+      monthlyStatus.textContent = notifyText("মাসিক সময়সূচি দেখানো হচ্ছে।","Monthly timetable is displayed.");
+    } catch (e) {
+      monthlyRows.innerHTML = '<tr><td colspan="6">সময়সূচি লোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।</td></tr>';
+      monthlyStatus.textContent = notifyText("মাসিক সময়সূচি পাওয়া যায়নি।","Could not load the monthly timetable.");
+    } finally { monthlyLoad.disabled = false; }
+  }
+  monthlyToggle.addEventListener("click", () => {
+    monthlyPanel.hidden = !monthlyPanel.hidden;
+    if (!monthlyPanel.hidden && !monthlyRows.dataset.loaded) {
+      loadMonthlyTimes().then(() => { monthlyRows.dataset.loaded = "yes"; });
+    }
+  });
+  monthlyLoad.addEventListener("click", () => { monthlyRows.dataset.loaded = ""; loadMonthlyTimes().then(() => { monthlyRows.dataset.loaded = "yes"; }); });
+  select.addEventListener("change", () => {
+    localStorage.setItem("ummahPrayerDistrict",select.value);
+    loadTimes();
+    if (!monthlyPanel.hidden) { monthlyRows.dataset.loaded = ""; loadMonthlyTimes().then(() => { monthlyRows.dataset.loaded = "yes"; }); }
+  });
+  setDefaultPrayerMonth();
+
   select.addEventListener("change", () => { localStorage.setItem("ummahPrayerDistrict",select.value); loadTimes(); });
   loadTimes();
   setInterval(tick,1000);
