@@ -66,12 +66,19 @@ main{max-width:820px!important;margin:34px auto!important}
 
 .hadith-app{margin-top:22px;text-align:left}.hadith-tools{display:grid;gap:11px;margin-bottom:16px}.hadith-select,.hadith-search{width:100%;padding:14px 15px;border:1px solid #d7e5da;border-radius:13px;background:#fff;color:#214333;font:inherit;outline:none}.hadith-search:focus,.hadith-select:focus{border-color:#16815b;box-shadow:0 0 0 3px #16815b18}.hadith-status{font-size:13px;color:#718176;margin:8px 2px 14px}.hadith-list{display:grid;gap:13px}.hadith-card{padding:18px;border:1px solid #dce9df;border-radius:17px;background:linear-gradient(145deg,#fff,#f9fcf9);box-shadow:0 7px 20px rgba(18,70,46,.045)}.hadith-ref{font-size:12px;color:#14704d;font-weight:700;margin-bottom:12px}.hadith-ar{font-family:"Times New Roman",serif;font-size:25px;line-height:2.05;text-align:right;direction:rtl;color:#173d35;margin:6px 0 14px}.hadith-bn{font-size:16px;line-height:1.95;color:#31483b;white-space:pre-wrap}.hadith-grade{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:30px;background:#edf6ef;color:#26704b;font-size:12px}.hadith-source{font-size:12px;line-height:1.7;color:#718176;margin-top:18px}.hadith-source a{color:#08734f}.hadith-more{display:block;margin:18px auto 0;padding:12px 20px;border:0;border-radius:12px;background:#08734f;color:white;font:inherit}.hadith-empty{padding:22px;text-align:center;color:#758176;background:#f7faf7;border-radius:14px}
 
+
+.qibla-app{margin-top:22px;text-align:center}.qibla-box{padding:20px;border:1px solid #dce9df;border-radius:18px;background:linear-gradient(145deg,#fff,#f7fbf7)}
+.qibla-compass{width:min(72vw,260px);aspect-ratio:1;margin:20px auto;border:8px solid #e2eee5;border-radius:50%;background:radial-gradient(circle,#fff 0 55%,#f0f7f1 56% 100%);position:relative;display:grid;place-items:center;box-shadow:0 8px 24px rgba(18,70,46,.08)}
+.qibla-compass:before{content:"N";position:absolute;top:9px;font-weight:700;color:#08734f}.qibla-arrow{font-size:78px;line-height:1;color:#08734f;transform:rotate(0deg);transition:transform .25s ease}.qibla-kaaba{font-size:22px;position:absolute;bottom:24px}
+.qibla-degree{font-size:27px;font-weight:700;color:#07543d;margin:10px}.qibla-status{font-size:14px;color:#687b6e;line-height:1.8;margin:12px 0}
+.qibla-button{border:0;border-radius:13px;padding:13px 18px;background:#08734f;color:#fff;font:inherit;cursor:pointer;margin:5px}.qibla-note{font-size:12px;line-height:1.8;color:#758277;margin-top:15px}
+
 </style>
 </head>
 <body>
 <header><a class="brand" href="index.html">Ummah Ecosystem</a><button class="lang" id="lang">English</button></header>
 <main><a class="back" href="index.html" id="back">← হোমে ফিরে যান</a>
-<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">শীঘ্রই আসছে</span><div id="tasbihArea"></div><div id="calendarArea"></div><div id="hadithArea"></div></section>
+<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">শীঘ্রই আসছে</span><div id="tasbihArea"></div><div id="calendarArea"></div><div id="hadithArea"></div><div id="qiblaArea"></div></section>
 </main>
 <script>
 const services={
@@ -190,6 +197,62 @@ if(key==="hadith"){
   }
   renderHadithBooks();
   $("lang").addEventListener("click",renderHadithBooks);
+}
+
+
+if(key==="qibla"){
+  $("status").textContent=language==="bn"?"কিবলার দিক নির্ণয় করুন":"Find the Qibla direction";
+  $("qiblaArea").innerHTML='<div class="qibla-app"><div class="qibla-box"><p class="qibla-status" id="qiblaStatus">'+(language==="bn"?"কিবলার দিক জানতে আপনার অবস্থানের অনুমতি দিন।":"Allow location access to calculate the Qibla direction.")+'</p><div class="qibla-compass" aria-label="Qibla compass"><div class="qibla-arrow" id="qiblaArrow">↑</div><div class="qibla-kaaba">🕋</div></div><div class="qibla-degree" id="qiblaDegree">—°</div><p class="qibla-status" id="qiblaBearing"></p><button class="qibla-button" id="qiblaStart" type="button">'+(language==="bn"?"কিবলার দিক বের করুন":"Find Qibla")+'</button><p class="qibla-note" id="qiblaNote">'+(language==="bn"?"আপনার অবস্থান শুধু এই ব্রাউজারেই হিসাবের জন্য ব্যবহৃত হবে; এই ফিচার অবস্থান সংরক্ষণ করে না। কম্পাস কাজ না করলে ডিগ্রি দেখে সাধারণ কম্পাসে উত্তর দিক থেকে ঘড়ির কাঁটার দিকে মিলিয়ে নিন।":"Your location is used in this browser to calculate the direction and is not saved by this feature. If the compass is unavailable, use the degree value with a physical compass, measured clockwise from north.")+'</p></div></div>';
+  let bearing=null,heading=null,orientationActive=false;
+  const setStatus=(bn,en)=>$("qiblaStatus").textContent=language==="bn"?bn:en;
+  const setBearing=(lat,lon)=>{
+    const phi1=lat*Math.PI/180,phi2=21.4225*Math.PI/180,dl=(39.8262-lon)*Math.PI/180;
+    const y=Math.sin(dl)*Math.cos(phi2);
+    const x=Math.cos(phi1)*Math.sin(phi2)-Math.sin(phi1)*Math.cos(phi2)*Math.cos(dl);
+    bearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
+    $("qiblaDegree").textContent=(language==="bn"?String(Math.round(bearing)).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]):Math.round(bearing))+"°";
+    $("qiblaBearing").textContent=language==="bn"?"উত্তর দিক থেকে ঘড়ির কাঁটার দিকে "+Math.round(bearing)+"°":"Clockwise from true north: "+Math.round(bearing)+"°";
+    updateArrow();
+  };
+  const updateArrow=()=>{
+    if(bearing===null)return;
+    if(heading===null){$("qiblaArrow").style.transform="rotate("+bearing+"deg)";return;}
+    $("qiblaArrow").style.transform="rotate("+(bearing-heading)+"deg)";
+  };
+  const onOrientation=e=>{
+    let h=null;
+    if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;
+    else if(e.absolute===true&&typeof e.alpha==="number")h=(360-e.alpha+(screen.orientation&&screen.orientation.angle||0))%360;
+    if(h!==null){heading=h;orientationActive=true;updateArrow();setStatus(language==="bn"?"কম্পাস সক্রিয়। ফোনটি সমতল রেখে ধীরে ঘোরান।":"Compass active. Hold the phone flat and rotate slowly.");}
+  };
+  const startCompass=async()=>{
+    try{
+      if(typeof DeviceOrientationEvent==="undefined"){setStatus("এই ডিভাইসে কম্পাস সুবিধা পাওয়া যাচ্ছে না। ডিগ্রি ব্যবহার করুন।","Compass is unavailable on this device. Use the degree value.");return;}
+      if(typeof DeviceOrientationEvent.requestPermission==="function"){
+        const permission=await DeviceOrientationEvent.requestPermission();
+        if(permission!=="granted"){setStatus("কম্পাস অনুমতি দেওয়া হয়নি। ডিগ্রি দেখে দিক মিলিয়ে নিন।","Compass permission was not granted. Use the degree value.");return;}
+      }
+      window.addEventListener("deviceorientation",onOrientation,true);
+      window.addEventListener("deviceorientationabsolute",onOrientation,true);
+      setTimeout(()=>{if(!orientationActive)setStatus("কম্পাস সেন্সর পাওয়া যায়নি। ডিগ্রি দেখে সাধারণ কম্পাস ব্যবহার করুন।","No compass sensor reading detected. Use the degree value with a physical compass.");},3500);
+    }catch(err){setStatus("কম্পাস চালু করা যায়নি। ডিগ্রি দেখে দিক মিলিয়ে নিন।","Could not start the compass. Use the degree value.");}
+  };
+  $("qiblaStart").addEventListener("click",()=>{
+    if(!navigator.geolocation){setStatus("এই ব্রাউজারে লোকেশন সুবিধা নেই।","Geolocation is unavailable in this browser.");return;}
+    setStatus("আপনার অবস্থান নেওয়া হচ্ছে…","Getting your location…");
+    navigator.geolocation.getCurrentPosition(async pos=>{
+      setBearing(pos.coords.latitude,pos.coords.longitude);
+      await startCompass();
+    },err=>{
+      setStatus(err.code===1?"লোকেশন অনুমতি দেওয়া হয়নি। ব্রাউজারের Settings থেকে অনুমতি দিন।":"লোকেশন পাওয়া যায়নি। ইন্টারনেট ও Location চালু আছে কি না দেখুন।",err.code===1?"Location permission was denied. Allow it in browser settings.":"Could not get location. Check internet and location settings.");
+    },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+  });
+  $("lang").addEventListener("click",()=>{
+    $("status").textContent=language==="bn"?"কিবলার দিক নির্ণয় করুন":"Find the Qibla direction";
+    $("qiblaStart").textContent=language==="bn"?"কিবলার দিক বের করুন":"Find Qibla";
+    $("qiblaNote").textContent=language==="bn"?"আপনার অবস্থান শুধু এই ব্রাউজারেই হিসাবের জন্য ব্যবহৃত হবে; এই ফিচার অবস্থান সংরক্ষণ করে না। কম্পাস কাজ না করলে ডিগ্রি দেখে সাধারণ কম্পাসে উত্তর দিক থেকে ঘড়ির কাঁটার দিকে মিলিয়ে নিন।":"Your location is used in this browser to calculate the direction and is not saved by this feature. If the compass is unavailable, use the degree value with a physical compass, measured clockwise from north.";
+    if(bearing!==null){$("qiblaBearing").textContent=language==="bn"?"উত্তর দিক থেকে ঘড়ির কাঁটার দিকে "+Math.round(bearing)+"°":"Clockwise from true north: "+Math.round(bearing)+"°";}
+  });
 }
 
 if(key==="tasbih"){
