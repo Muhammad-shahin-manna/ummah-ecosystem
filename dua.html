@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Ummah Ecosystem | Islamic Services</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#17243b;font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{padding:18px 5%;background:#fff;border-bottom:1px solid #e8ebf0;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700;color:#17243b;text-decoration:none}.lang{border:1px solid #d8dee8;background:#fff;border-radius:20px;padding:8px 13px}
+main{max-width:760px;margin:34px auto;padding:16px}.back{display:inline-block;color:#26364e;text-decoration:none;border:1px solid #d9dee7;border-radius:22px;padding:9px 15px;background:#fff}
+.panel{margin-top:20px;background:#fff;border:1px solid #e6eaf0;border-radius:22px;padding:30px;text-align:center;box-shadow:0 8px 28px rgba(20,35,60,.04)}
+.icon{font-size:42px}.panel h1{font-size:27px;margin:14px 0 8px}.desc{color:#657187;line-height:1.8}
+.status{display:inline-block;margin-top:18px;padding:9px 17px;border-radius:20px;background:#f0f1f4;color:#4b5565;font-size:14px}
+.tasbih{margin-top:22px;padding:22px;border:1px solid #cbd8ee;border-radius:18px;background:linear-gradient(145deg,#eaf2ff 0%,#e9e7ff 52%,#f2edff 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}.tasbih-name{font-size:23px;font-weight:700;margin:6px}.dhikr-arabic{font-family:"Times New Roman",serif;font-size:30px;line-height:1.9;color:#173d68;margin:4px 0 8px;direction:rtl}.count{font-size:48px;font-weight:700;margin:16px}.primary,.secondary{border:0;border-radius:14px;padding:14px 22px;font-size:16px;cursor:pointer}.primary{background:#17243b;color:#fff;min-width:190px}.secondary{background:#eef0f4;color:#25334a;margin-left:8px}.hint{color:#687386;font-size:14px;line-height:1.8}.final{font-size:20px;line-height:2.1;margin-top:20px}
+@media(max-width:520px){.panel{padding:22px 16px}.panel h1{font-size:23px}.secondary{margin:10px 0 0}}
+
+.calendar-wrap{margin-top:22px;text-align:left}.today-card{padding:20px;border-radius:18px;background:linear-gradient(135deg,#e8f5ec,#f4fbf5);border:1px solid #cfe5d5;text-align:center}.today-card .hijri{font-size:25px;font-weight:700;color:#145b36;margin:8px 0}.today-card .greg{color:#647568;font-size:14px}.event-title{font-size:19px;margin:24px 0 12px;color:#174b30}.event-list{display:grid;gap:10px}.event{padding:13px 15px;border:1px solid #e2e9e3;border-radius:14px;background:#fff}.event strong{display:block;color:#1e5134}.event small{display:block;color:#6c786f;margin-top:5px;line-height:1.6}.event .left{color:#21663e;font-weight:700;font-size:13px;margin-top:7px}.calendar-note{font-size:12px;color:#78847b;line-height:1.7;margin-top:14px}
+
+
+/* Distinct Islamic calendar colour theme */
+.calendar-wrap .today-card{background:linear-gradient(135deg,#173f55 0%,#286b70 52%,#4d8b78 100%);border:1px solid #3f7e7d;color:#fff;box-shadow:0 10px 26px rgba(20,65,75,.16)}
+.calendar-wrap .today-card .hijri{color:#fff;font-size:28px}
+.calendar-wrap .today-card .greg{color:#e0f0eb}
+.calendar-wrap .event-title{color:#245c68}
+.calendar-wrap .event{background:linear-gradient(120deg,#f0f7f7,#f7f4ec);border:1px solid #d6e5e2}
+.calendar-wrap .event strong{color:#245c68}
+.calendar-wrap .event small{color:#637b79}
+.calendar-wrap .event .left{color:#9a7132}
+.calendar-wrap .calendar-note{color:#788b88}
+
+
+.calendar-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}
+.calendar-controls button{border:1px solid #c8dcd9;background:#e8f2ef;color:#245c68;border-radius:12px;padding:10px 14px;font-size:18px;cursor:pointer}
+.calendar-month{font-weight:700;color:#245c68;text-align:center;flex:1}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.calendar-weekday{font-size:12px;text-align:center;color:#627b78;padding:7px 0;font-weight:700}
+.calendar-day{min-height:66px;padding:6px 2px;border:1px solid #e0e9e6;border-radius:10px;background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.calendar-day.empty{background:transparent;border-color:transparent}
+.calendar-day.today{background:#d9eee6;border:2px solid #347c70}
+.calendar-day .gday{font-size:15px;font-weight:700;color:#294f50}
+.calendar-day .hday{font-size:11px;color:#71827d}
+.calendar-day.marked:after{content:"";width:5px;height:5px;border-radius:50%;background:#b68b45}
+.calendar-legend{font-size:12px;color:#71827d;margin:9px 0 18px}
+@media(max-width:420px){.calendar-day{min-height:57px}.calendar-day .gday{font-size:13px}.calendar-day .hday{font-size:10px}.calendar-controls button{padding:8px 11px}}
+
+
+/* Premium Islamic visual refresh */
+:root{--premium-green:#08734f;--premium-deep:#07543d;--premium-gold:#bd9850}
+body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50% 0%,rgba(8,115,79,.10),transparent 58%),linear-gradient(180deg,#fbfdfb,#eff6f1)!important;color:#18372b!important;font-family:'Hind Siliguri',Arial,sans-serif!important}
+header{background:rgba(255,255,255,.94)!important;border-bottom:1px solid #dce9df!important;box-shadow:0 5px 22px rgba(18,70,46,.05)}
+.brand{color:#07543d!important;font-size:20px;letter-spacing:-.3px}
+.lang{color:#08734f!important;border:1px solid #c9ddce!important;background:#f7fbf7!important;border-radius:999px!important;font:inherit;cursor:pointer}
+main{max-width:820px!important;margin:34px auto!important}
+.back{color:#08734f!important;border:1px solid #d3e4d7!important;background:#fff!important;border-radius:999px!important;box-shadow:0 4px 14px rgba(20,70,45,.04)}
+.panel{position:relative;overflow:hidden;margin-top:20px!important;background:linear-gradient(145deg,#fff,#fbfdfb)!important;border:1px solid #dce9df!important;border-radius:26px!important;padding:clamp(22px,5vw,38px)!important;box-shadow:0 16px 42px rgba(18,70,46,.075)!important}
+.panel:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,#08734f,#bd9850,transparent)}
+.panel h1{color:#07543d!important}
+.desc{color:#657a6c!important}
+.status{background:#eff7f0!important;color:#176746!important;border:1px solid #d6e8d9!important}
+.calendar-wrap,.today-card{border-radius:18px!important}
+.calendar-wrap{border-color:#dce9df!important;box-shadow:0 8px 24px rgba(18,70,46,.045)}
+.calendar-controls button{border-radius:12px!important}
+@media(max-width:520px){main{margin:22px auto!important}.panel{border-radius:20px!important}}
+
+
+.hadith-app{margin-top:22px;text-align:left}.hadith-tools{display:grid;gap:11px;margin-bottom:16px}.hadith-select,.hadith-search{width:100%;padding:14px 15px;border:1px solid #d7e5da;border-radius:13px;background:#fff;color:#214333;font:inherit;outline:none}.hadith-search:focus,.hadith-select:focus{border-color:#16815b;box-shadow:0 0 0 3px #16815b18}.hadith-status{font-size:13px;color:#718176;margin:8px 2px 14px}.hadith-list{display:grid;gap:13px}.hadith-card{padding:18px;border:1px solid #dce9df;border-radius:17px;background:linear-gradient(145deg,#fff,#f9fcf9);box-shadow:0 7px 20px rgba(18,70,46,.045)}.hadith-ref{font-size:12px;color:#14704d;font-weight:700;margin-bottom:12px}.hadith-ar{font-family:"Times New Roman",serif;font-size:25px;line-height:2.05;text-align:right;direction:rtl;color:#173d35;margin:6px 0 14px}.hadith-bn{font-size:16px;line-height:1.95;color:#31483b;white-space:pre-wrap}.hadith-grade{display:inline-block;margin-top:12px;padding:5px 10px;border-radius:30px;background:#edf6ef;color:#26704b;font-size:12px}.hadith-source{font-size:12px;line-height:1.7;color:#718176;margin-top:18px}.hadith-source a{color:#08734f}.hadith-more{display:block;margin:18px auto 0;padding:12px 20px;border:0;border-radius:12px;background:#08734f;color:white;font:inherit}.hadith-empty{padding:22px;text-align:center;color:#758176;background:#f7faf7;border-radius:14px}
+
+
+.qibla-app{margin-top:22px;text-align:center}.qibla-box{padding:20px;border:1px solid #d9e1ef;border-radius:18px;background:linear-gradient(145deg,#fff,#f5f7fc)}
+.qibla-compass{width:min(78vw,310px);aspect-ratio:1;margin:22px auto;border:9px solid #d5dfef;border-radius:50%;background:radial-gradient(circle,#fff 0 57%,#e9eff9 58% 100%);position:relative;--compass-heading:0deg;box-shadow:0 0 0 5px #f6f8fc,0 0 0 7px #cbd7e9,0 12px 30px rgba(31,53,91,.16),inset 0 0 22px rgba(36,59,104,.08)}
+.qibla-compass:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,#c5d1e3 0deg 1deg,transparent 1deg 5deg);transform:rotate(calc(-1 * var(--compass-heading)));transition:transform .25s ease,opacity .25s ease;z-index:0}.qibla-compass.sensor-waiting:before{opacity:.28}.qibla-rose{position:absolute;inset:0;z-index:2;transform:rotate(calc(-1 * var(--compass-heading)));transition:transform .25s ease}.qibla-point{position:absolute;z-index:2;font-size:13px;font-weight:900;color:#243b68;line-height:1.2;white-space:nowrap;text-shadow:0 1px 0 #fff}.qibla-point small{font-size:9px;font-weight:700;color:#718096}.qibla-n{top:15px;left:50%;transform:translateX(-50%);color:#b17b22;font-size:17px}.qibla-e{right:15px;top:50%;transform:translateY(-50%)}.qibla-s{bottom:15px;left:50%;transform:translateX(-50%)}.qibla-w{left:15px;top:50%;transform:translateY(-50%)}
+.qibla-arrow{position:absolute;z-index:1;left:50%;top:23%;font-size:76px;line-height:1;color:#c18a28;filter:drop-shadow(0 3px 3px rgba(130,91,26,.22));transform:translateX(-50%) rotate(0deg);transform-origin:50% 108%;transition:transform .25s ease,opacity .25s ease;opacity:0}.qibla-center{position:absolute;z-index:3;left:50%;top:59%;transform:translate(-50%,-50%);width:54px;height:54px;border:2px solid #d8c18f;border-radius:50%;background:linear-gradient(145deg,#fff,#f4f0e7);display:grid;place-items:center;font-size:27px;box-shadow:0 0 0 5px rgba(255,255,255,.8),0 4px 13px rgba(31,53,91,.16)}
+.qibla-degree{font-size:32px;font-weight:800;letter-spacing:1px;color:#243b68;margin:12px auto 4px;padding:9px 20px;width:max-content;min-width:116px;border:1px solid #dce4f2;border-radius:14px;background:linear-gradient(145deg,#fff,#f1f5fb);font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 3px rgba(31,53,91,.06)}.qibla-status{font-size:14px;color:#687b6e;line-height:1.8;margin:12px 0}
+.qibla-button{border:0;border-radius:13px;padding:13px 18px;background:#243b68;color:#fff;font:inherit;cursor:pointer;margin:5px}.qibla-note{font-size:12px;line-height:1.8;color:#758277;margin-top:15px}
+
+.monthly-prayer{margin:14px 0 24px;text-align:left;padding:15px;border:1px solid #e0e9e6;border-radius:16px;background:#fbfdfb}
+.monthly-prayer label{display:block;font-weight:700;color:#245c68;margin:0 0 8px}
+.calendar-district{width:100%;padding:12px;border:1px solid #d6e5e2;border-radius:11px;background:#fff;color:#294f50;font:inherit}
+.calendar-prayer-note{font-size:12px;line-height:1.7;color:#71827d;margin:10px 0}
+.prayer-table-wrap{overflow-x:auto;border:1px solid #e0e9e6;border-radius:12px;background:#fff}
+.calendar-prayer-table{width:100%;border-collapse:collapse;min-width:570px;font-size:13px;text-align:center}.calendar-prayer-table .monthly-full-date{font-weight:700;color:#245c68;min-width:100px}
+.calendar-prayer-table th{padding:10px 6px;background:#edf4f0;color:#245c68;white-space:nowrap}
+.calendar-prayer-table td{padding:9px 5px;border-top:1px solid #edf0ed;color:#354f45;white-space:nowrap}
+.calendar-prayer-table tbody tr:nth-child(even){background:#fafcf9}
+.calendar-prayer-table .today-row{background:#e8f3eb!important;font-weight:700}
+
+
+.dua-app{margin-top:22px;text-align:left}
+.dua-intro{font-size:14px;line-height:1.8;color:#687b70;margin:0 0 16px}
+.dua-filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.dua-filter{border:1px solid #d5e4d9;background:#fff;color:#28533e;border-radius:20px;padding:9px 13px;font:inherit;cursor:pointer}
+.dua-filter.active{background:#e6f1e9;border-color:#a9cbb3;color:#07543d;font-weight:700}
+.dua-list{display:grid;gap:14px}
+.dua-card{padding:18px;border:1px solid #dce9df;border-radius:17px;background:linear-gradient(145deg,#fff,#f8fbf8);box-shadow:0 7px 20px rgba(18,70,46,.04)}
+.dua-category{font-size:12px;color:#28704d;font-weight:700;margin-bottom:8px}
+.dua-ar{font-family:"Times New Roman",serif;font-size:27px;line-height:2;text-align:right;direction:rtl;color:#173d35;margin:8px 0 13px}
+.dua-label{font-size:13px;font-weight:700;color:#52715d;margin:10px 0 4px}
+.dua-translit,.dua-meaning{font-size:15px;line-height:1.9;color:#31483b}
+.dua-repeat{display:inline-block;margin-top:10px;padding:5px 10px;border-radius:20px;background:#edf5ef;color:#286344;font-size:12px}
+.dua-source{font-size:12px;line-height:1.8;color:#718176;margin-top:12px;padding-top:10px;border-top:1px solid #e8eee9}
+.dua-source a{color:#08734f}
+
+
+/* Dua & Dhikr: a distinct soft lavender and sand theme */
+.dua-app{margin-top:22px;text-align:left;color:#34344d}
+.dua-hero{padding:23px 20px;border-radius:20px;background:linear-gradient(135deg,#f0edf9 0%,#e8f1f5 55%,#f8f0e5 100%);border:1px solid #e0dced;text-align:left}
+.dua-kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#71678d;font-weight:700}
+.dua-hero h2{font-size:23px;line-height:1.4;color:#413b5c;margin:8px 0}
+.dua-hero p{font-size:14px;line-height:1.8;color:#69677b;margin:0}
+.dua-count{display:inline-block;margin-top:13px;padding:6px 11px;border-radius:30px;background:#fff9;color:#51496f;font-size:12px;border:1px solid #ded8ed}
+.dua-controls{display:grid;gap:10px;margin:16px 0}
+.dua-search,.dua-chapter{width:100%;padding:13px 14px;border:1px solid #dcd8e8;border-radius:13px;background:#fff;color:#3f3c55;font:inherit;outline:none}
+.dua-search:focus,.dua-chapter:focus{border-color:#8274aa;box-shadow:0 0 0 3px #8274aa20}
+.dua-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 2px 12px;flex-wrap:wrap}
+.dua-result-count{font-size:12px;color:#77748a}
+.dua-list{display:grid;gap:13px}
+.dua-card{padding:18px;border:1px solid #e5e0ed;border-radius:17px;background:linear-gradient(145deg,#fff,#fcfbfe);box-shadow:0 6px 18px rgba(70,57,105,.045)}
+.dua-card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:9px}
+.dua-card-title{font-size:15px;font-weight:700;color:#51496f;line-height:1.6}
+.dua-ref{font-size:11px;color:#8a829e;white-space:nowrap}
+.dua-instruction{font-size:13px;line-height:1.8;color:#777187;background:#f7f5fa;border-radius:10px;padding:9px 11px;margin:9px 0}
+.dua-ar{font-family:"Times New Roman",serif;font-size:27px;line-height:2.05;text-align:right;direction:rtl;color:#283d52;margin:12px 0}
+.dua-label{font-size:12px;font-weight:700;color:#7c719b;margin:10px 0 4px}
+.dua-translit,.dua-meaning{font-size:14px;line-height:1.9;color:#4f5062;white-space:pre-wrap}
+.dua-variation{font-size:11px;color:#7b7390;margin:9px 0 4px}
+.dua-empty{padding:24px 15px;text-align:center;color:#77748a;background:#f7f5fa;border:1px dashed #d9d2e5;border-radius:14px;line-height:1.8}
+.dua-credit{margin-top:17px;padding:15px;border:1px solid #e2ddeb;border-radius:15px;background:#f6f3fa;color:#666176;font-size:11px;line-height:1.8;overflow-wrap:anywhere}
+.dua-credit a{color:#63558d}
+.dua-credit strong{color:#4e466d}
+@media(min-width:600px){.dua-controls{grid-template-columns:1fr 1fr}.dua-hero{padding:28px}}
+
+</style>
+
+</head>
+<body>
+<header><a class="brand" href="index.html">Ummah Ecosystem</a><button class="lang" id="lang">English</button></header>
+<main><a class="back" href="index.html" id="back">← হোমে ফিরে যান</a>
+<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">সেবা লোড হচ্ছে…</span><div id="tasbihArea"></div><div id="calendarArea"></div><div id="hadithArea"></div><div id="qiblaArea"></div><div id="duaArea"></div></section>
+</main>
+<script>
+const services={
+hadith:{icon:"📚",bn:"হাদিস",en:"Hadith",db:"হাদিস বিভাগ প্রস্তুত করা হচ্ছে",de:"The Hadith section is being prepared"},
+prayer:{icon:"🕌",bn:"নামাজের সময়",en:"Prayer Times",db:"দৈনিক পাঁচ ওয়াক্ত নামাজের সময়সূচি",de:"Daily five prayer schedules"},
+qibla:{icon:"🧭",bn:"কিবলা নির্ণয়",en:"Qibla Direction",db:"কিবলার সঠিক দিক নির্ণয়",de:"Find the correct Qibla direction"},
+dua:{icon:"🤲",bn:"দোয়া ও যিকির",en:"Dua & Dhikr",db:"দৈনন্দিন দোয়া ও সকাল-সন্ধ্যার যিকির",de:"Daily duas and morning-evening dhikr"},
+tasbih:{icon:"📿",bn:"ডিজিটাল তাসবিহ",en:"Digital Tasbih",db:"প্রতিটি যিকির ৩৩ বার গণনা করুন",de:"Count each dhikr 33 times"},
+calendar:{icon:"🌙",bn:"ইসলামিক ক্যালেন্ডার",en:"Islamic Calendar",db:"হিজরি তারিখ, রমজান ও গুরুত্বপূর্ণ দিন",de:"Hijri dates, Ramadan and important days"},
+masail:{icon:"⚖",bn:"ইসলামিক মাসআলা",en:"Islamic Masail",db:"পবিত্রতা, নামাজ, রোজা, যাকাত ও পারিবারিক মাসআলা",de:"Guidance on purity, prayer, fasting, zakat and family matters"},
+qa:{icon:"❓",bn:"ইসলামিক প্রশ্নোত্তর",en:"Islamic Q&A",db:"আলেমদের যাচাইকৃত প্রশ্নোত্তর",de:"Answers reviewed by qualified scholars"},
+library:{icon:"📕",bn:"ইসলামিক লাইব্রেরি",en:"Islamic Library",db:"ইসলামিক বই, প্রবন্ধ ও শিক্ষামূলক লেখা",de:"Islamic books, articles and educational content"},
+hajj:{icon:"🕋",bn:"হজ ও উমরাহ গাইড",en:"Hajj & Umrah Guide",db:"হজ ও উমরাহর নিয়মকানুন ও প্রস্তুতি",de:"Guidance and preparation for Hajj and Umrah"},
+prophets:{icon:"🌿",bn:"নবী ও সাহাবিদের জীবনী",en:"Prophets & Companions",db:"নবী-রাসুল ও সাহাবিদের জীবনকাহিনি",de:"Stories of Prophets and Companions"},
+education:{icon:"🎓",bn:"ইসলামিক শিক্ষা",en:"Islamic Education",db:"আকিদা, ফিকহ, আরবি ও কুরআন শিক্ষা",de:"Aqidah, Fiqh, Arabic and Quran learning"},
+history:{icon:"🏛",bn:"ইসলামের ইতিহাস",en:"Islamic History",db:"ইসলামের ইতিহাস ও গুরুত্বপূর্ণ ঘটনা",de:"Islamic history and important events"}
+};
+const key="dua";
+const item=services[key]||services.hadith;let language="bn";
+const $=id=>document.getElementById(id);
+function render(){ $("icon").textContent=item.icon;$("title").textContent=language==="bn"?item.bn:item.en;$("desc").textContent=language==="bn"?item.db:item.de;$("status").textContent=key==="tasbih"?(language==="bn"?"যিকির গণনা করুন":"Count Dhikr"):key==="prayer"?(language==="bn"?"আজকের নামাজের সময় দেখুন":"View today’s prayer times"):key==="dua"?(language==="bn"?"দোয়া ও যিকির পড়ুন":"Explore Duas & Dhikr"):(language==="bn"?"শীঘ্রই আসছে":"Coming Soon");$("back").textContent=language==="bn"?"← হোমে ফিরে যান":"← Back to Home";$("lang").textContent=language==="bn"?"English":"বাংলা";}
+$("lang").addEventListener("click",()=>{language=language==="bn"?"en":"bn";render();});
+render();
+if(key==="prayer"){
+  $("tasbihArea").innerHTML = '<a id="prayerLink" class="prayer-link" href="index.html#prayer-dashboard">আজকের নামাজের সময় দেখুন →</a>';
+  const prayerStyle = document.createElement("style");
+  prayerStyle.textContent = ".prayer-link{display:inline-block;margin-top:22px;padding:13px 20px;border-radius:13px;background:#07543d;color:#fff;text-decoration:none;font-weight:600;border:1px solid #07543d}.prayer-link:focus-visible{outline:3px solid #bd9850;outline-offset:3px}";
+  document.head.appendChild(prayerStyle);
+}
+if(key==="calendar"){
+  $("status").textContent=language==="bn"?"আজকের ইসলামিক তারিখ":"Today’s Islamic Date";
+  $("calendarArea").innerHTML='<div class="calendar-wrap"><div class="today-card"><div id="todayLabel">আজকের হিজরি তারিখ</div><div class="hijri" id="hijriToday">লোড হচ্ছে...</div><div class="greg" id="gregToday"></div></div><div class="calendar-controls"><button type="button" id="prevMonth" aria-label="Previous month">‹</button><div class="calendar-month" id="calendarMonth"></div><button type="button" id="nextMonth" aria-label="Next month">›</button></div><div class="calendar-grid" id="calendarWeekdays"></div><div class="calendar-grid" id="calendarDays"></div><div class="calendar-legend" id="calendarLegend">বড় সংখ্যা: ইংরেজি তারিখ · ছোট সংখ্যা: হিজরি তারিখ · বিন্দু: বিশেষ ইসলামি দিবস</div><h2 class="event-title" id="prayerMonthTitle">মাসভিত্তিক নামাজের সময়সূচি</h2><div class="monthly-prayer"><label for="calendarDistrict" id="districtLabel">জেলা নির্বাচন করুন</label><select id="calendarDistrict" class="calendar-district"></select><p class="calendar-prayer-note" id="prayerMethodNote">ফজর, সূর্যোদয়, যোহর, আসর (হানাফি), মাগরিব ও ইশা · করাচি গণনা পদ্ধতি</p><div class="prayer-table-wrap"><table class="calendar-prayer-table"><thead><tr id="monthlyPrayerHead"></tr></thead><tbody id="monthlyPrayerBody"><tr><td colspan="7">লোড হচ্ছে...</td></tr></tbody></table></div><p class="calendar-note" id="monthlyPrayerDisclaimer">এগুলো নির্বাচিত জেলার কেন্দ্রীয় স্থান অনুযায়ী আনুমানিক সময়। স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচির সঙ্গে সামান্য পার্থক্য হতে পারে।</p></div><h2 class="event-title" id="eventTitle">আসন্ন গুরুত্বপূর্ণ ইসলামি দিবস</h2><div class="event-list" id="eventList"></div><p class="calendar-note" id="calendarNote">তারিখগুলো বাংলাদেশে চাঁদ দেখার ওপর নির্ভরশীল। এখানে দেখানো ইংরেজি তারিখগুলো সম্ভাব্য; ইসলামিক ফাউন্ডেশন/জাতীয় চাঁদ দেখা কমিটির ঘোষণাই চূড়ান্ত।</p></div>';
+  try{
+    const now=new Date();
+    const hijri=new Intl.DateTimeFormat("bn-BD-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(now);
+    $("hijriToday").textContent=hijri;
+    $("gregToday").textContent=new Intl.DateTimeFormat("bn-BD",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(now);
+  }catch(e){$("hijriToday").textContent="হিজরি তারিখ দেখানো যাচ্ছে না";}
+  const calendarDistricts = [
+    ["ঢাকা","23.8103,90.4125"],["গাজীপুর","24.0023,90.4264"],["নারায়ণগঞ্জ","23.6238,90.5000"],["নরসিংদী","23.9229,90.7177"],["মুন্সিগঞ্জ","23.5422,90.5305"],["মানিকগঞ্জ","23.8644,90.0047"],["ফরিদপুর","23.6070,89.8429"],["গোপালগঞ্জ","23.0051,89.8266"],["মাদারীপুর","23.1641,90.1897"],["রাজবাড়ী","23.7574,89.6445"],["শরীয়তপুর","23.2423,90.4348"],["কিশোরগঞ্জ","24.4449,90.7766"],["টাঙ্গাইল","24.2513,89.9167"],
+    ["চট্টগ্রাম","22.3569,91.7832"],["কক্সবাজার","21.4272,92.0058"],["কুমিল্লা","23.4607,91.1809"],["ব্রাহ্মণবাড়িয়া","23.9571,91.1119"],["চাঁদপুর","23.2333,90.6712"],["ফেনী","23.0159,91.3976"],["লক্ষ্মীপুর","22.9447,90.8282"],["নোয়াখালী","22.8696,91.0995"],["রাঙ্গামাটি","22.7324,92.2985"],["খাগড়াছড়ি","23.1193,91.9847"],["বান্দরবান","22.1953,92.2184"],
+    ["রাজশাহী","24.3745,88.6042"],["নাটোর","24.4206,89.0000"],["নওগাঁ","24.7936,88.9318"],["চাঁপাইনবাবগঞ্জ","24.5965,88.2775"],["পাবনা","24.0064,89.2372"],["সিরাজগঞ্জ","24.4534,89.7007"],["বগুড়া","24.8465,89.3778"],["জয়পুরহাট","25.0968,89.0227"],
+    ["রংপুর","25.7439,89.2752"],["কুড়িগ্রাম","25.8054,89.6362"],["গাইবান্ধা","25.3288,89.5281"],["লালমনিরহাট","25.9165,89.4532"],["নীলফামারী","25.9318,88.8560"],["দিনাজপুর","25.6279,88.6332"],["ঠাকুরগাঁও","26.0337,88.4617"],["পঞ্চগড়","26.3411,88.5542"],
+    ["খুলনা","22.8456,89.5403"],["যশোর","23.1664,89.2081"],["সাতক্ষীরা","22.7185,89.0705"],["বাগেরহাট","22.6516,89.7859"],["নড়াইল","23.1725,89.5127"],["মাগুরা","23.4873,89.4199"],["ঝিনাইদহ","23.5448,89.1539"],["কুষ্টিয়া","23.9013,89.1205"],["চুয়াডাঙ্গা","23.6402,88.8418"],["মেহেরপুর","23.7622,88.6318"],
+    ["বরিশাল","22.7010,90.3535"],["ভোলা","22.6859,90.6482"],["পটুয়াখালী","22.3596,90.3299"],["বরগুনা","22.1592,90.1266"],["ঝালকাঠি","22.6406,90.1987"],["পিরোজপুর","22.5841,89.9720"],
+    ["সিলেট","24.8949,91.8687"],["মৌলভীবাজার","24.4829,91.7774"],["হবিগঞ্জ","24.3745,91.4155"],["সুনামগঞ্জ","25.0658,91.3950"],
+    ["ময়মনসিংহ","24.7471,90.4203"],["জামালপুর","24.9375,89.9372"],["শেরপুর","25.0204,90.0152"],["নেত্রকোনা","24.8700,90.7278"]
+  ];
+  const events=[
+    {name:"শবে মেরাজ",hijri:"২৭ রজব ১৪৪৮",date:"2027-01-06"},
+    {name:"শবে বরাত",hijri:"১৫ শাবান ১৪৪৮",date:"2027-01-24"},
+    {name:"রমজান শুরু (সম্ভাব্য)",hijri:"১ রমজান ১৪৪৮",date:"2027-02-09"},
+    {name:"শবে কদর",hijri:"২৭ রমজান ১৪৪৮",date:"2027-03-07"},
+    {name:"ঈদুল ফিতর",hijri:"১ শাওয়াল ১৪৪৮",date:"2027-03-10"},
+    {name:"আরাফার দিন",hijri:"৯ জিলহজ ১৪৪৮",date:"2027-05-16"},
+    {name:"ঈদুল আজহা",hijri:"১০ জিলহজ ১৪৪৮",date:"2027-05-17"},
+    {name:"হিজরি নববর্ষ",hijri:"১ মহররম ১৪৪৯",date:"2027-06-06"}
+  ];
+  const fmt=d=>new Intl.DateTimeFormat("bn-BD",{day:"numeric",month:"long",year:"numeric"}).format(d);
+  let shownMonth=new Date();shownMonth.setDate(1);
+  const hijriFormatter=new Intl.DateTimeFormat("bn-BD-u-ca-islamic-umalqura",{day:"numeric"});
+  const weekdayBn=["রবি","সোম","মঙ্গল","বুধ","বৃহস্পতি","শুক্র","শনি"];
+  const weekdayEn=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const bnNum=n=>String(n).replace(/\\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
+  function drawCalendar(){
+    const yr=shownMonth.getFullYear(),mo=shownMonth.getMonth();
+    $("calendarMonth").textContent=new Intl.DateTimeFormat(language==="bn"?"bn-BD":"en",{month:"long",year:"numeric"}).format(shownMonth);
+    $("calendarWeekdays").innerHTML=(language==="bn"?weekdayBn:weekdayEn).map(w=>'<div class="calendar-weekday">'+w+'</div>').join("");
+    const first=new Date(yr,mo,1).getDay(),total=new Date(yr,mo+1,0).getDate();
+    const todayDate=new Date();todayDate.setHours(0,0,0,0);
+    const eventDates=new Set(events.map(e=>e.date));
+    let cells="";
+    for(let i=0;i<first;i++)cells+='<div class="calendar-day empty"></div>';
+    for(let day=1;day<=total;day++){
+      const date=new Date(yr,mo,day);date.setHours(0,0,0,0);
+      const iso=yr+"-"+String(mo+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+      const hday=hijriFormatter.format(date);
+      const isToday=date.getTime()===todayDate.getTime();
+      const marked=eventDates.has(iso);
+      cells+='<div class="calendar-day'+(isToday?' today':'')+(marked?' marked':'')+'"><span class="gday">'+(language==="bn"?bnNum(day):day)+'</span><span class="hday">'+hday+'</span></div>';
+    }
+    $("calendarDays").innerHTML=cells;
+    $("calendarLegend").textContent=language==="bn"?"বড় সংখ্যা: ইংরেজি তারিখ · ছোট সংখ্যা: হিজরি তারিখ · বিন্দু: বিশেষ ইসলামি দিবস":"Large: Gregorian date · Small: Hijri date · Dot: Islamic occasion";
+    $("prevMonth").setAttribute("aria-label",language==="bn"?"আগের মাস":"Previous month");
+    $("nextMonth").setAttribute("aria-label",language==="bn"?"পরের মাস":"Next month");
+  }
+  const districtSelect=$("calendarDistrict");
+  districtSelect.innerHTML=calendarDistricts.map(([name,coords])=>'<option value="'+coords+'">'+name+'</option>').join("");
+  districtSelect.value=localStorage.getItem("ummahPrayerDistrict")||"25.8054,89.6362";
+  const prayerLabelsBn=["তারিখ","ফজর","সূর্যোদয়","যোহর","আসর","মাগরিব","ইশা"];
+  const prayerLabelsEn=["Date","Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
+  const prayerKeys=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
+  const prayerNamesBn=["ফজর","সূর্যোদয়","যোহর","আসর","মাগরিব","ইশা"];
+  const prayerNamesEn=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
+  const bnDigits=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
+  async function loadMonthlyPrayerTimes(){
+    const [lat,lon]=districtSelect.value.split(",");
+    const yr=shownMonth.getFullYear(),mo=shownMonth.getMonth()+1;
+    $("monthlyPrayerHead").innerHTML=(language==="bn"?prayerLabelsBn:prayerLabelsEn).map(x=>"<th>"+x+"</th>").join("");
+    $("monthlyPrayerBody").innerHTML='<tr><td colspan="7">'+(language==="bn"?"নামাজের সময় লোড হচ্ছে...":"Loading prayer times...")+'</td></tr>';
+    try{
+      const response=await fetch("https://api.aladhan.com/v1/calendar/"+yr+"/"+mo+"?latitude="+encodeURIComponent(lat)+"&longitude="+encodeURIComponent(lon)+"&method=1&school=1");
+      if(!response.ok)throw new Error("Prayer API unavailable");
+      const result=await response.json();
+      if(result.code!==200||!Array.isArray(result.data))throw new Error("Invalid prayer data");
+      const todayIso=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0")+"-"+String(new Date().getDate()).padStart(2,"0");
+      $("monthlyPrayerBody").innerHTML=result.data.map(day=>{
+        const g=day.date.gregorian;
+        const iso=g.year+"-"+String(g.month.number).padStart(2,"0")+"-"+String(g.day).padStart(2,"0");
+        const times=prayerKeys.map(k=>(day.timings[k]||"—").split(" ")[0]);
+        const shortDate=new Intl.DateTimeFormat(language==="bn"?"bn-BD":"en-GB",{day:"2-digit",month:"short",year:"numeric"}).format(new Date(Number(g.year),Number(g.month.number)-1,Number(g.day)));
+        return '<tr class="'+(iso===todayIso?'today-row':'')+'"><td class="monthly-full-date">'+shortDate+'</td>'+times.map(t=>"<td>"+t+"</td>").join("")+'</tr>';
+      }).join("");
+      $("prayerMethodNote").textContent=language==="bn"?"ফজর, সূর্যোদয়, যোহর, আসর (হানাফি), মাগরিব ও ইশা · করাচি গণনা পদ্ধতি":"Fajr, Sunrise, Dhuhr, Asr (Hanafi), Maghrib and Isha · Karachi calculation method";
+      $("monthlyPrayerDisclaimer").textContent=language==="bn"?"নির্বাচিত জেলার কেন্দ্রীয় স্থান অনুযায়ী আনুমানিক সময়। স্থানীয় মসজিদ বা ইসলামিক ফাউন্ডেশনের সময়সূচির সঙ্গে সামান্য পার্থক্য হতে পারে।":"Estimated times for the selected district-centre coordinates. Local mosque or Islamic Foundation timetables may differ slightly.";
+    }catch(err){
+      $("monthlyPrayerBody").innerHTML='<tr><td colspan="7">'+(language==="bn"?"নামাজের সময় আনা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।":"Could not load prayer times. Check your internet connection and try again.")+'</td></tr>';
+    }
+  }
+  districtSelect.addEventListener("change",()=>{localStorage.setItem("ummahPrayerDistrict",districtSelect.value);loadMonthlyPrayerTimes();});
+  $("prevMonth").addEventListener("click",()=>{shownMonth.setMonth(shownMonth.getMonth()-1);drawCalendar();loadMonthlyPrayerTimes();});
+  $("nextMonth").addEventListener("click",()=>{shownMonth.setMonth(shownMonth.getMonth()+1);drawCalendar();loadMonthlyPrayerTimes();});
+  $("prayerMonthTitle").textContent=language==="bn"?"মাসভিত্তিক নামাজের সময়সূচি":"Monthly Prayer Timetable";
+  $("districtLabel").textContent=language==="bn"?"জেলা নির্বাচন করুন":"Select district";
+  drawCalendar();
+  loadMonthlyPrayerTimes();
+  $("lang").addEventListener("click",()=>{drawCalendar();loadMonthlyPrayerTimes();$("todayLabel").textContent=language==="bn"?"আজকের হিজরি তারিখ":"Today’s Hijri date";$("prayerMonthTitle").textContent=language==="bn"?"মাসভিত্তিক নামাজের সময়সূচি":"Monthly Prayer Timetable";$("districtLabel").textContent=language==="bn"?"জেলা নির্বাচন করুন":"Select district";$("eventTitle").textContent=language==="bn"?"আসন্ন গুরুত্বপূর্ণ ইসলামি দিবস":"Upcoming Islamic occasions";});
+  const today=new Date();today.setHours(0,0,0,0);
+  const upcoming=events.filter(ev=>new Date(ev.date+"T00:00:00")>=today);
+  $("eventList").innerHTML=upcoming.map(ev=>{
+    const d=new Date(ev.date+"T00:00:00");
+    const days=Math.ceil((d-today)/86400000);
+    return '<div class="event"><strong>'+ev.name+'</strong><small>'+ev.hijri+' · '+fmt(d)+'</small><div class="left">'+(days===0?"আজ":days+" দিন বাকি")+'</div></div>';
+  }).join("");
+  if(language==="en"){
+    $("todayLabel").textContent="Today’s Hijri date";
+    $("eventTitle").textContent="Upcoming Islamic occasions";
+    $("calendarNote").textContent="Dates in Bangladesh depend on local moon sighting. Gregorian dates shown are estimates; follow the official announcement by the National Moon Sighting Committee and Islamic Foundation Bangladesh.";
+    $("eventList").innerHTML=upcoming.map(ev=>{const d=new Date(ev.date+"T00:00:00");const days=Math.ceil((d-today)/86400000);return '<div class="event"><strong>'+ev.name+'</strong><small>'+ev.hijri+' · '+new Intl.DateTimeFormat("en",{day:"numeric",month:"long",year:"numeric"}).format(d)+'</small><div class="left">'+(days===0?"Today":days+" days left")+'</div></div>';}).join("");
+  }
+}
+
+if(key==="hadith"){
+  $("status").textContent=language==="bn"?"শীঘ্রই আসছে":"Coming Soon";
+  $("hadithArea").innerHTML='<div class="hadith-card" style="margin-top:22px;text-align:center;padding:28px 18px"><div style="font-size:38px;margin-bottom:10px">📚</div><h2 id="hadithComingTitle" style="margin:0 0 10px;color:#07543d">'+(language==="bn"?"হাদিস বিভাগ":"Hadith Section")+'</h2><p id="hadithComingText" class="hadith-bn" style="text-align:center">'+(language==="bn"?"হাদিসের কিতাবসমূহ ও পাঠক নির্ভরযোগ্য উৎস, নির্ভুলতা এবং ব্যবহারের অনুমতি যাচাই করে প্রস্তুত করা হচ্ছে। ইনশাআল্লাহ, প্রস্তুত হলে এখানে চালু করা হবে।":"Hadith collections and the reader are being prepared after checking reliable sources, accuracy and usage permissions. InshaAllah, this section will be available when ready.")+'</p><span class="status">'+(language==="bn"?"শীঘ্রই আসছে":"Coming Soon")+'</span></div>';
+  $("lang").addEventListener("click",()=>{
+    $("status").textContent=language==="bn"?"শীঘ্রই আসছে":"Coming Soon";
+    $("hadithComingTitle").textContent=language==="bn"?"হাদিস বিভাগ":"Hadith Section";
+    $("hadithComingText").textContent=language==="bn"?"হাদিসের কিতাবসমূহ ও পাঠক নির্ভরযোগ্য উৎস, নির্ভুলতা এবং ব্যবহারের অনুমতি যাচাই করে প্রস্তুত করা হচ্ছে। ইনশাআল্লাহ, প্রস্তুত হলে এখানে চালু করা হবে।":"Hadith collections and the reader are being prepared after checking reliable sources, accuracy and usage permissions. InshaAllah, this section will be available when ready.";
+    $("hadithArea").querySelector(".status").textContent=language==="bn"?"শীঘ্রই আসছে":"Coming Soon";
+  });
+}
+
+
+if(key==="qibla"){
+  $("status").textContent=language==="bn"?"কিবলার দিক নির্ণয় করুন":"Find the Qibla direction";
+  $("qiblaArea").innerHTML='<div class="qibla-app"><div class="qibla-box"><p class="qibla-status" id="qiblaStatus">'+(language==="bn"?"কিবলার দিক জানতে আপনার অবস্থানের অনুমতি দিন।":"Allow location access to calculate the Qibla direction.")+'</p><div class="qibla-compass sensor-waiting" id="qiblaCompass" role="img" aria-label="Qibla compass with north, east, south and west"><div class="qibla-rose" id="qiblaRose"><span class="qibla-point qibla-n">উত্তর <small>(N)</small></span><span class="qibla-point qibla-e">পূর্ব <small>(E)</small></span><span class="qibla-point qibla-s">দক্ষিণ <small>(S)</small></span><span class="qibla-point qibla-w">পশ্চিম <small>(W)</small></span></div><div class="qibla-arrow" id="qiblaArrow">↑</div><div class="qibla-center">🕋</div></div><div class="qibla-degree" id="qiblaDegree">—°</div><p class="qibla-status" id="qiblaBearing"></p><p class="qibla-status" id="qiblaDirection"></p><p class="qibla-note" id="qiblaGuide">কম্পাস সক্রিয় থাকলে সোনালি তীর যে দিকে দেখাবে, সেটিই কিবলার দিক। ফোন ঘোরালে N/E/S/W-ও ঘুরবে। সেন্সর সক্রিয় না থাকলে তীর অনুসরণ করবেন না। / When the compass is active, the gold arrow points toward Qibla and N/E/S/W rotate with the phone. Do not follow the arrow if the sensor is inactive.</p><button class="qibla-button" id="qiblaStart" type="button">'+(language==="bn"?"কিবলার দিক বের করুন":"Find Qibla")+'</button><div class="qibla-note" id="qiblaSources"><strong>তথ্যসূত্র / Sources</strong><br><a href="https://qiblafinder.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google Qibla Finder</a><br><a href="https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent" target="_blank" rel="noopener noreferrer">MDN: Device Orientation Event</a><br><a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API" target="_blank" rel="noopener noreferrer">MDN: Geolocation API</a></div><p class="qibla-note" id="qiblaNote">'+(language==="bn"?"আপনার অবস্থান শুধু এই ব্রাউজারেই হিসাবের জন্য ব্যবহৃত হবে; এই ফিচার অবস্থান সংরক্ষণ করে না। কম্পাস কাজ না করলে ডিগ্রি দেখে সাধারণ কম্পাসে উত্তর দিক থেকে ঘড়ির কাঁটার দিকে মিলিয়ে নিন।":"Your location is used in this browser to calculate the direction and is not saved by this feature. If the compass is unavailable, use the degree value with a physical compass, measured clockwise from north.")+'</p></div></div>';
+
+  let bearing=null,heading=null,orientationActive=false,compassStarted=false,compassTimer=null;
+  const setStatus=(bn,en)=>$("qiblaStatus").textContent=language==="bn"?bn:en;
+  const directionName=deg=>{const names=language==="bn"?["উত্তর","উত্তর-পূর্ব","পূর্ব","দক্ষিণ-পূর্ব","দক্ষিণ","দক্ষিণ-পশ্চিম","পশ্চিম","উত্তর-পশ্চিম"]:["North","Northeast","East","Southeast","South","Southwest","West","Northwest"];return names[Math.round(deg/45)%8];};
+  const setBearing=(lat,lon)=>{
+    const phi1=lat*Math.PI/180,phi2=21.4225*Math.PI/180,dl=(39.8262-lon)*Math.PI/180;
+    const y=Math.sin(dl)*Math.cos(phi2);
+    const x=Math.cos(phi1)*Math.sin(phi2)-Math.sin(phi1)*Math.cos(phi2)*Math.cos(dl);
+    bearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
+    const rounded=Math.round(bearing);
+    $("qiblaDegree").textContent=(language==="bn"?String(rounded).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]):rounded)+"°";
+    $("qiblaBearing").textContent=language==="bn"?"উত্তর দিক থেকে ঘড়ির কাঁটার দিকে "+rounded+"°":"Clockwise from true north: "+rounded+"°";
+    updateArrow();
+    $("qiblaDirection").textContent=(language==="bn"?"আনুমানিক দিক: ":"Approximate direction: ")+directionName(bearing);
+  };
+  const updateCompassRose=()=>{
+    const h=heading===null?0:heading;
+    $("qiblaCompass").style.setProperty("--compass-heading",h+"deg");
+    $("qiblaRose").style.transform="rotate("+(-h)+"deg)";
+  };
+  const updateArrow=()=>{
+    const arrow=$("qiblaArrow");
+    arrow.style.opacity=(bearing!==null&&heading!==null)?"1":"0";
+    if(bearing===null||heading===null)return;
+    arrow.style.transform="translateX(-50%) rotate("+(bearing-heading)+"deg)";
+  };
+  const screenAngle=()=>((screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(typeof window.orientation==="number"?window.orientation:0));
+  const onOrientation=(e,absoluteEvent=false)=>{
+    let h=null;
+    if(typeof e.webkitCompassHeading==="number"){
+      h=e.webkitCompassHeading;
+    }else if((absoluteEvent||e.absolute===true)&&typeof e.alpha==="number"){
+      h=(360-e.alpha+screenAngle()+360)%360;
+    }
+    if(h!==null&&Number.isFinite(h)){
+      heading=(h+360)%360;orientationActive=true;$("qiblaCompass").classList.remove("sensor-waiting");updateCompassRose();updateArrow();
+      setStatus(language==="bn"?"কম্পাস সক্রিয়। ফোনটি সমতল রেখে ধীরে ঘোরান।":"Compass active. Hold the phone flat and rotate slowly.");
+    }
+  };
+  const onAbsoluteOrientation=e=>onOrientation(e,true);
+  const startCompass=async()=>{
+    if(compassStarted)return;
+    compassStarted=true;
+    try{
+      if(typeof DeviceOrientationEvent==="undefined"){
+        setStatus("এই ডিভাইস/ব্রাউজারে কম্পাস সুবিধা পাওয়া যাচ্ছে না। ডিগ্রি ব্যবহার করুন।","Compass is unavailable in this device or browser. Use the degree value.");return;
+      }
+      // iOS Safari requires this permission request directly inside the button tap.
+      if(typeof DeviceOrientationEvent.requestPermission==="function"){
+        const permission=await DeviceOrientationEvent.requestPermission();
+        if(permission!=="granted"){
+          setStatus("কম্পাস অনুমতি দেওয়া হয়নি। ডিগ্রি দেখে দিক মিলিয়ে নিন।","Compass permission was not granted. Use the degree value.");return;
+        }
+      }
+      window.addEventListener("deviceorientation",onOrientation,true);
+      window.addEventListener("deviceorientationabsolute",onAbsoluteOrientation,true);
+      if(compassTimer)clearTimeout(compassTimer);
+      compassTimer=setTimeout(()=>{
+        if(!orientationActive)setStatus("কম্পাস সেন্সর থেকে তথ্য পাওয়া যায়নি। ডিগ্রি দেখে সাধারণ কম্পাস ব্যবহার করুন।","No compass sensor reading was received. Use the degree value with a physical compass.");
+      },5000);
+    }catch(err){
+      setStatus("কম্পাস চালু করা যায়নি। ডিগ্রি দেখে দিক মিলিয়ে নিন।","Could not start the compass. Use the degree value.");
+    }
+  };
+  $("qiblaStart").addEventListener("click",()=>{
+    // Request motion permission before the asynchronous location callback, preserving iOS user activation.
+    startCompass();
+    if(!navigator.geolocation){setStatus("এই ব্রাউজারে লোকেশন সুবিধা নেই।","Geolocation is unavailable in this browser.");return;}
+    setStatus("আপনার অবস্থান নেওয়া হচ্ছে…","Getting your location…");
+    navigator.geolocation.getCurrentPosition(pos=>{
+      setBearing(pos.coords.latitude,pos.coords.longitude);
+      if(!compassStarted)setStatus("কিবলার দিক হিসাব হয়েছে।","Qibla direction calculated.");
+    },err=>{
+      setStatus(err.code===1?"লোকেশন অনুমতি দেওয়া হয়নি। ব্রাউজারের Settings থেকে অনুমতি দিন।":"লোকেশন পাওয়া যায়নি। ইন্টারনেট ও Location চালু আছে কি না দেখুন.",err.code===1?"Location permission was denied. Allow it in browser settings.":"Could not get location. Check internet and location settings.");
+    },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+  });
+  $("lang").addEventListener("click",()=>{
+    $("status").textContent=language==="bn"?"কিবলার দিক নির্ণয় করুন":"Find the Qibla direction";
+    $("qiblaStart").textContent=language==="bn"?"কিবলার দিক বের করুন":"Find Qibla";
+    $("qiblaNote").textContent=language==="bn"?"আপনার অবস্থান শুধু এই ব্রাউজারেই হিসাবের জন্য ব্যবহৃত হবে; এই ফিচার অবস্থান সংরক্ষণ করে না। কম্পাস কাজ না করলে ডিগ্রি দেখে সাধারণ কম্পাসে উত্তর দিক থেকে ঘড়ির কাঁটার দিকে মিলিয়ে নিন।":"Your location is used in this browser to calculate the direction and is not saved by this feature. If the compass is unavailable, use the degree value with a physical compass, measured clockwise from north.";
+    if(bearing!==null){
+      $("qiblaDirection").textContent=(language==="bn"?"আনুমানিক দিক: ":"Approximate direction: ")+directionName(bearing);
+      const rounded=Math.round(bearing);
+      $("qiblaBearing").textContent=language==="bn"?"উত্তর দিক থেকে ঘড়ির কাঁটার দিকে "+rounded+"°":"Clockwise from true north: "+rounded+"°";
+      $("qiblaDegree").textContent=(language==="bn"?String(rounded).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]):rounded)+"°";
+    }
+  });
+}
+
+if(key==="tasbih"){
+$("tasbihArea").innerHTML='<div class="tasbih"><div class="dhikr-arabic" id="dhikrArabic" lang="ar" dir="rtl">سُبْحَانَ اللّٰهِ</div><div class="tasbih-name" id="dhikrName">সুবহানাল্লাহ</div><div class="count" id="dhikrCount">০ / ৩৩</div><button class="primary" id="tap">যিকির গণনা</button><button class="secondary" id="reset">রিসেট</button><p class="hint" id="progress">১ম যিকির</p><div class="final" id="final" hidden>لَا إِلَٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ<br><span>লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু, ওয়া হুয়া আলা কুল্লি শাইয়িন কাদীর</span><p class="hint" style="margin-top:12px;color:#31445f">অর্থ: আল্লাহ ছাড়া কোনো উপাস্য নেই, তিনি এক, তাঁর কোনো শরিক নেই। রাজত্ব তাঁরই এবং সমস্ত প্রশংসা তাঁরই। তিনি সব কিছুর ওপর ক্ষমতাবান।</p></div></div>';
+const names=["সুবহানাল্লাহ","আলহামদুলিল্লাহ","আল্লাহু আকবার"];const arabicNames=["سُبْحَانَ اللّٰهِ","الْحَمْدُ لِلّٰهِ","اللّٰهُ أَكْبَرُ"];let stage=0,count=0;
+const digits=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
+function draw(){$("dhikrName").textContent=stage>=3?"৩৩ বার করে যিকির সম্পন্ন":names[stage];$("dhikrArabic").textContent=stage>=3?"تَمَّ الذِّكْرُ":arabicNames[stage];$("dhikrCount").textContent=stage>=3?"৩৩ / ৩৩":digits(count)+" / ৩৩";$("progress").textContent=stage>=3?"আলহামদুলিল্লাহ":digits(stage+1)+" নম্বর যিকির";$("tap").disabled=stage>=3;$("tap").textContent=stage>=3?"সম্পন্ন হয়েছে":"যিকির গণনা";$("final").hidden=stage<3;}
+$("tap").addEventListener("click",()=>{if(stage>=3)return;count++;if(count===33){stage++;count=0;}draw();});
+$("reset").addEventListener("click",()=>{stage=0;count=0;draw();});draw();
+}
+
+
+if(key==="dua"){
+  $("status").textContent=language==="bn"?"দোয়া ও যিকির পড়ুন":"Explore Duas & Dhikr";
+  $("duaArea").innerHTML='<div class="dua-app"><div class="dua-hero"><div class="dua-kicker">UMMAH ECOSYSTEM · DUAS & DHIKR</div><h2 id="duaHeroTitle">দোয়া ও যিকিরের সংগ্রহ</h2><p id="duaHeroText">দৈনন্দিন জীবনের প্রয়োজনীয় দোয়া ও যিকির অধ্যায়ভিত্তিকভাবে পড়ুন। আরবি পাঠ, উচ্চারণ ও অর্থ একসঙ্গে দেখুন।</p><span class="dua-count" id="duaCount">লোড হচ্ছে…</span></div><div class="dua-controls"><input class="dua-search" id="duaSearch" type="search" placeholder="দোয়া বা অধ্যায় খুঁজুন…"><select class="dua-chapter" id="duaChapter"><option value="">অধ্যায় নির্বাচন করুন</option></select></div><div class="dua-toolbar"><span class="dua-result-count" id="duaResultCount"></span><span class="dua-result-count" id="duaSourceShort">Hisn al-Muslim collection</span></div><div class="dua-list" id="duaList"><div class="dua-empty">দোয়া ও যিকিরের তথ্য লোড হচ্ছে…</div></div><div class="dua-credit"><strong>তথ্যসূত্র ও লাইসেন্স</strong><br><span id="duaCreditText">OpenDua dataset v0.0.4 (https://opendua.org), by Ihsan Labs at the Human Development Fund. Based on Hisn al-Muslim by Sa'id ibn Ali ibn Wahf al-Qahtani. OpenDua editorial text, dataset structure and the recitation by Muhammad Jumah are licensed CC BY 4.0. OpenDua makes no ownership claim over the underlying religious texts.</span><br><a href="https://opendua.org/" target="_blank" rel="noopener noreferrer">OpenDua source</a> · <a href="https://opendua.org/licence/data" target="_blank" rel="noopener noreferrer">CC BY 4.0 licence</a> · <a href="https://github.com/ThelightHub/dua-api" target="_blank" rel="noopener noreferrer">Bengali translation source (MIT)</a><br><span id="duaCaution">বাংলা অনুবাদ MIT-লাইসেন্সপ্রাপ্ত Hisnul Muslim Dua API থেকে আরবি পাঠ মিলিয়ে দেখানো হয়। কোনো দোয়ার নির্ভরযোগ্য বাংলা অনুবাদ না মিললে তা দেখানো হবে না।</span></div></div>';
+  const catalogueUrl="https://opendua.org/v0.0.4/catalogue.json";
+  const safeText=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  let duaCatalogue=null,selectedChapter="",searchTerm="";
+  const duaBangla=new Map();
+  const normalizeArabic=value=>String(value||"").normalize("NFD").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"").replace(/\s+/g," ").trim();
+  async function loadBanglaDuas(){
+    try{
+      const pages=await Promise.all([1,2,3,4].map(page=>fetch("https://dua-api.hisnul.workers.dev/api/books/1/duas?page="+page+"&limit=100").then(res=>{if(!res.ok)throw new Error("Bengali source unavailable");return res.json();})));
+      pages.forEach(payload=>(payload.data||[]).forEach(dua=>(dua.segments||[]).forEach(segment=>{
+        if(segment.arabic&&segment.translations)duaBangla.set(normalizeArabic(segment.arabic),segment.translations);
+      })));
+      if(duaCatalogue)drawDuaList();
+    }catch(error){console.warn("Bengali dua translations could not be loaded",error);}
+  }
+  loadBanglaDuas();
+  const excludedChapters=new Set(["chapter-000081"]);
+  function entrySteps(entry){
+    if(Array.isArray(entry.variations)) return entry.variations;
+    if(Array.isArray(entry.steps)) return [{id:"standard",steps:entry.steps}];
+    return [];
+  }
+  function renderDuaEntry(entry){
+    const variations=entrySteps(entry);
+    let body="";
+    variations.forEach((variation,index)=>{
+      const label=variation.label||variation.condition||"";
+      if(label) body+='<div class="dua-variation">'+safeText(label)+'</div>';
+      (variation.steps||[]).forEach(step=>{
+        if(step.type==="instruction"&&(step.text||step.arabic)){
+          body+='<div class="dua-instruction">'+(step.text?safeText(step.text):"")+(step.arabic?'<div class="dua-ar" style="font-size:20px;margin:3px 0">'+safeText(step.arabic)+'</div>':"")+'</div>';
+        }
+        if(step.type==="recitation"){
+          (step.items||[]).forEach(item=>{
+            const d=item.dua;if(!d)return;
+            body+='<div class="dua-ar" lang="ar" dir="rtl">'+safeText(d.arabic)+'</div>';
+            if(d.transliteration)body+='<div class="dua-label">উচ্চারণ · Transliteration</div><div class="dua-translit">'+safeText(d.transliteration)+'</div>';
+            const bnMeaning=duaBangla.get(normalizeArabic(d.arabic));
+            if(bnMeaning)body+='<div class="dua-label">বাংলা অর্থ</div><div class="dua-meaning">'+safeText(bnMeaning)+'</div>';
+          });
+        }
+      });
+    });
+    if(!body) return "";
+    return '<article class="dua-card"><div class="dua-card-head"><div class="dua-card-title">'+safeText(entry.title)+'</div><div class="dua-ref">Hisn al-Muslim '+safeText(entry.sourceReference||"")+'</div></div>'+body+'</article>';
+  }
+  function drawDuaList(){
+    if(!duaCatalogue)return;
+    const chapters=duaCatalogue.chapters||[];
+    let entries=(duaCatalogue.entries||[]).filter(e=>!excludedChapters.has(e.chapterId));
+    if(selectedChapter&&!searchTerm)entries=entries.filter(e=>e.chapterId===selectedChapter);
+    if(searchTerm){
+      const q=searchTerm.toLocaleLowerCase();
+      entries=entries.filter(e=>{
+        const chapter=chapters.find(ch=>ch.id===e.chapterId);
+        const values=[e.title,chapter?.title,e.sourceReference,...(e.tags||[])];
+        entrySteps(e).forEach(v=>(v.steps||[]).forEach(st=>{
+          values.push(st.text,st.arabic);
+          (st.items||[]).forEach(it=>{values.push(it.dua?.arabic,it.dua?.transliteration,it.dua?.translation);});
+        }));
+        return values.filter(Boolean).join(" ").toLocaleLowerCase().includes(q);
+      });
+    }
+    const list=entries.map(renderDuaEntry).filter(Boolean);
+    $("duaList").innerHTML=list.length?list.join(""):'<div class="dua-empty">এই অনুসন্ধানে কোনো দোয়া পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>';
+    $("duaResultCount").textContent=(language==="bn"?"দেখানো হচ্ছে: ":"Showing: ")+list.length;
+  }
+  function fillChapters(){
+    const chapters=(duaCatalogue.chapters||[]).filter(ch=>!excludedChapters.has(ch.id));
+    $("duaChapter").innerHTML='<option value="">'+(language==="bn"?"সব অধ্যায়":"All chapters")+'</option>'+chapters.map(ch=>'<option value="'+safeText(ch.id)+'">'+safeText(ch.number)+". "+safeText(ch.title)+'</option>').join("");
+    $("duaChapter").value=selectedChapter;
+  }
+  $("duaSearch").addEventListener("input",e=>{searchTerm=e.target.value.trim();drawDuaList();});
+  $("duaChapter").addEventListener("change",e=>{selectedChapter=e.target.value;drawDuaList();});
+  $("lang").addEventListener("click",()=>{
+    $("status").textContent=language==="bn"?"দোয়া ও যিকির পড়ুন":"Explore Duas & Dhikr";
+    $("duaHeroTitle").textContent=language==="bn"?"দোয়া ও যিকিরের সংগ্রহ":"Duas & Dhikr Collection";
+    $("duaHeroText").textContent=language==="bn"?"দৈনন্দিন জীবনের প্রয়োজনীয় দোয়া ও যিকির অধ্যায়ভিত্তিকভাবে পড়ুন। আরবি পাঠ, উচ্চারণ ও অর্থ একসঙ্গে দেখুন।":"Browse daily supplications and remembrances by chapter, with Arabic text, transliteration and meaning.";
+    $("duaSearch").placeholder=language==="bn"?"দোয়া বা অধ্যায় খুঁজুন…":"Search duas or chapters…";
+    $("duaSourceShort").textContent=language==="bn"?"হিসনুল মুসলিম সংকলন":"Hisn al-Muslim collection";
+    $("duaCaution").textContent=language==="bn"?"বাংলা অনুবাদ আলাদা Hisnul Muslim Dua API থেকে আরবি পাঠ মিলিয়ে দেখানো হয়। নির্ভরযোগ্য বাংলা অনুবাদ না মিললে তা দেখানো হবে না।":"Bengali translations are matched against the Arabic text from a separate MIT-licensed Hisnul Muslim Dua API. Unmatched translations are not displayed.";
+    if(duaCatalogue)fillChapters();
+    drawDuaList();
+  });
+  fetch(catalogueUrl).then(res=>{if(!res.ok)throw new Error("Catalogue unavailable");return res.json();}).then(data=>{
+    if(!data||!Array.isArray(data.chapters)||!Array.isArray(data.entries))throw new Error("Invalid catalogue");
+    duaCatalogue=data;
+    $("duaCount").textContent=language==="bn"?("মোট "+(data.counts?.entries||data.entries.length)+"টি এন্ট্রি · "+(data.counts?.chapters||data.chapters.length)+"টি অধ্যায়"):((data.counts?.entries||data.entries.length)+" entries · "+(data.counts?.chapters||data.chapters.length)+" chapters");
+    fillChapters();
+    selectedChapter="chapter-000001";
+    $("duaChapter").value=selectedChapter;
+    drawDuaList();
+  }).catch(()=>{
+    $("duaList").innerHTML='<div class="dua-empty">দোয়া ও যিকিরের তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।<br><a href="https://opendua.org/" target="_blank" rel="noopener noreferrer">OpenDua-তে সংগ্রহটি দেখুন</a></div>';
+    $("duaCount").textContent=language==="bn"?"তথ্য পাওয়া যায়নি":"Catalogue unavailable";
+  });
+}
+
+</script></body></html>
