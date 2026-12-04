@@ -186,7 +186,7 @@ if(key==="calendar"){
   const prayerKeys=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
   const prayerNamesBn=["ফজর","সূর্যোদয়","যোহর","আসর","মাগরিব","ইশা"];
   const prayerNamesEn=["Fajr","Sunrise","Dhuhr","Asr","Maghrib","Isha"];
-  const bnDigits=n=>String(n).replace(/\\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
+  const bnDigits=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
   async function loadMonthlyPrayerTimes(){
     const [lat,lon]=districtSelect.value.split(",");
     const yr=shownMonth.getFullYear(),mo=shownMonth.getMonth()+1;
