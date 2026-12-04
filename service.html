@@ -73,7 +73,14 @@ main{max-width:820px!important;margin:34px auto!important}
 .qibla-degree{font-size:27px;font-weight:700;color:#243b68;margin:10px}.qibla-status{font-size:14px;color:#687b6e;line-height:1.8;margin:12px 0}
 .qibla-button{border:0;border-radius:13px;padding:13px 18px;background:#243b68;color:#fff;font:inherit;cursor:pointer;margin:5px}.qibla-note{font-size:12px;line-height:1.8;color:#758277;margin-top:15px}
 
+
+.qibla-map-title{font-weight:700;color:#243b68;margin:22px 0 8px}
+#qiblaMap{height:280px;width:100%;border:1px solid #d9e1ef;border-radius:16px;overflow:hidden;background:#eef2fa}
+.qibla-map-status{font-size:12px;color:#758277;line-height:1.7;margin:8px 0}
 </style>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 </head>
 <body>
 <header><a class="brand" href="index.html">Ummah Ecosystem</a><button class="lang" id="lang">English</button></header>
@@ -202,7 +209,34 @@ if(key==="hadith"){
 
 if(key==="qibla"){
   $("status").textContent=language==="bn"?"কিবলার দিক নির্ণয় করুন":"Find the Qibla direction";
-  $("qiblaArea").innerHTML='<div class="qibla-app"><div class="qibla-box"><p class="qibla-status" id="qiblaStatus">'+(language==="bn"?"কিবলার দিক জানতে আপনার অবস্থানের অনুমতি দিন।":"Allow location access to calculate the Qibla direction.")+'</p><div class="qibla-compass" aria-label="Qibla compass"><div class="qibla-arrow" id="qiblaArrow">↑</div><div class="qibla-kaaba">🕋</div></div><div class="qibla-degree" id="qiblaDegree">—°</div><p class="qibla-status" id="qiblaBearing"></p><p class="qibla-status" id="qiblaDirection"></p><p class="qibla-note" id="qiblaGuide">ফোনের কম্পাস সচল থাকলে 🕋 চিহ্ন যেদিকে নির্দেশ করবে, সেদিকে মুখ করুন। কম্পাস সচল না থাকলে স্ক্রিনের তীরকে চূড়ান্ত দিক মনে করবেন না। / When the compass is active, face the direction indicated by 🕋. If inactive, do not treat the on-screen arrow as a confirmed direction.</p><button class="qibla-button" id="qiblaStart" type="button">'+(language==="bn"?"কিবলার দিক বের করুন":"Find Qibla")+'</button><div class="qibla-note" id="qiblaSources"><strong>তথ্যসূত্র / Sources</strong><br><a href="https://qiblafinder.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google Qibla Finder</a><br><a href="https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent" target="_blank" rel="noopener noreferrer">MDN: Device Orientation Event</a><br><a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API" target="_blank" rel="noopener noreferrer">MDN: Geolocation API</a></div><p class="qibla-note" id="qiblaNote">'+(language==="bn"?"আপনার অবস্থান শুধু এই ব্রাউজারেই হিসাবের জন্য ব্যবহৃত হবে; এই ফিচার অবস্থান সংরক্ষণ করে না। কম্পাস কাজ না করলে ডিগ্রি দেখে সাধারণ কম্পাসে উত্তর দিক থেকে ঘড়ির কাঁটার দিকে মিলিয়ে নিন।":"Your location is used in this browser to calculate the direction and is not saved by this feature. If the compass is unavailable, use the degree value with a physical compass, measured clockwise from north.")+'</p></div></div>';
+  $("qiblaArea").innerHTML='<div class="qibla-app"><div class="qibla-box"><p class="qibla-status" id="qiblaStatus">'+(language==="bn"?"কিবলার দিক জানতে আপনার অবস্থানের অনুমতি দিন।":"Allow location access to calculate the Qibla direction.")+'</p><div class="qibla-compass" aria-label="Qibla compass"><div class="qibla-arrow" id="qiblaArrow">↑</div><div class="qibla-kaaba">🕋</div></div><div class="qibla-degree" id="qiblaDegree">—°</div><p class="qibla-status" id="qiblaBearing"></p><p class="qibla-status" id="qiblaDirection"></p><h3 class="qibla-map-title" id="qiblaMapTitle">মানচিত্রে কিবলার দিক</h3><div id="qiblaMap" role="application" aria-label="Map showing your location and the Kaaba"></div><p class="qibla-map-status" id="qiblaMapStatus">লোকেশন দিলে মানচিত্রে আপনার অবস্থান ও কাবার অবস্থান দেখানো হবে।</p><p class="qibla-note" id="qiblaGuide">ফোনের কম্পাস সচল থাকলে 🕋 চিহ্ন যেদিকে নির্দেশ করবে, সেদিকে মুখ করুন। কম্পাস সচল না থাকলে স্ক্রিনের তীরকে চূড়ান্ত দিক মনে করবেন না। / When the compass is active, face the direction indicated by 🕋. If inactive, do not treat the on-screen arrow as a confirmed direction.</p><button class="qibla-button" id="qiblaStart" type="button">'+(language==="bn"?"কিবলার দিক বের করুন":"Find Qibla")+'</button><div class="qibla-note" id="qiblaSources"><strong>তথ্যসূত্র / Sources</strong><br><a href="https://qiblafinder.withgoogle.com/" target="_blank" rel="noopener noreferrer">Google Qibla Finder</a><br><a href="https://developer.mozilla.org/en-US/docs/Web/API/DeviceOrientationEvent" target="_blank" rel="noopener noreferrer">MDN: Device Orientation Event</a><br><a href="https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API" target="_blank" rel="noopener noreferrer">MDN: Geolocation API</a></div><p class="qibla-note" id="qiblaNote">'+(language==="bn"?"আপনার অবস্থান শুধু এই ব্রাউজারেই হিসাবের জন্য ব্যবহৃত হবে; এই ফিচার অবস্থান সংরক্ষণ করে না। কম্পাস কাজ না করলে ডিগ্রি দেখে সাধারণ কম্পাসে উত্তর দিক থেকে ঘড়ির কাঁটার দিকে মিলিয়ে নিন।":"Your location is used in this browser to calculate the direction and is not saved by this feature. If the compass is unavailable, use the degree value with a physical compass, measured clockwise from north.")+'</p></div></div>';
+
+  let qiblaMap=null,userMarker=null,kaabaMarker=null,qiblaLine=null;
+  const drawQiblaMap=(lat,lon)=>{
+    const mapStatus=$("qiblaMapStatus");
+    if(!window.L){
+      mapStatus.textContent=language==="bn"?"মানচিত্র লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।":"Map could not load. Check your internet connection and try again.";
+      return;
+    }
+    const userPoint=[lat,lon],kaabaPoint=[21.4225,39.8262];
+    if(!qiblaMap){
+      qiblaMap=L.map("qiblaMap",{scrollWheelZoom:false}).setView(userPoint,3);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+        maxZoom:19,
+        attribution:"&copy; <a href='https://www.openstreetmap.org/copyright' target='_blank' rel='noopener'>OpenStreetMap contributors</a>"
+      }).addTo(qiblaMap);
+    }
+    if(userMarker)qiblaMap.removeLayer(userMarker);
+    if(kaabaMarker)qiblaMap.removeLayer(kaabaMarker);
+    if(qiblaLine)qiblaMap.removeLayer(qiblaLine);
+    userMarker=L.marker(userPoint).addTo(qiblaMap).bindPopup(language==="bn"?"আপনার অবস্থান":"Your location");
+    kaabaMarker=L.marker(kaabaPoint).addTo(qiblaMap).bindPopup(language==="bn"?"কাবা শরিফ":"The Kaaba");
+    qiblaLine=L.polyline([userPoint,kaabaPoint],{color:"#c18a28",weight:3,dashArray:"8 7"}).addTo(qiblaMap);
+    qiblaMap.fitBounds(L.latLngBounds(userPoint,kaabaPoint),{padding:[24,24]});
+    mapStatus.textContent=language==="bn"?"আপনার অবস্থান ও কাবা শরিফের অবস্থান দেখানো হয়েছে। সংযোগরেখাটি দিক বোঝানোর জন্য, রাস্তার পথ নয়।":"Your location and the Kaaba are shown. The connecting line indicates direction, not a road route.";
+    setTimeout(()=>qiblaMap.invalidateSize(),120);
+  };
+
   let bearing=null,heading=null,orientationActive=false,compassStarted=false,compassTimer=null;
   const setStatus=(bn,en)=>$("qiblaStatus").textContent=language==="bn"?bn:en;
   const directionName=deg=>{const names=language==="bn"?["উত্তর","উত্তর-পূর্ব","পূর্ব","দক্ষিণ-পূর্ব","দক্ষিণ","দক্ষিণ-পশ্চিম","পশ্চিম","উত্তর-পশ্চিম"]:["North","Northeast","East","Southeast","South","Southwest","West","Northwest"];return names[Math.round(deg/45)%8];};
@@ -216,6 +250,7 @@ if(key==="qibla"){
     $("qiblaBearing").textContent=language==="bn"?"উত্তর দিক থেকে ঘড়ির কাঁটার দিকে "+rounded+"°":"Clockwise from true north: "+rounded+"°";
     updateArrow();
     $("qiblaDirection").textContent=(language==="bn"?"আনুমানিক দিক: ":"Approximate direction: ")+directionName(bearing);
+    drawQiblaMap(lat,lon);
   };
   const updateArrow=()=>{
     if(bearing===null)return;
@@ -274,6 +309,8 @@ if(key==="qibla"){
   $("lang").addEventListener("click",()=>{
     $("status").textContent=language==="bn"?"কিবলার দিক নির্ণয় করুন":"Find the Qibla direction";
     $("qiblaStart").textContent=language==="bn"?"কিবলার দিক বের করুন":"Find Qibla";
+    $("qiblaMapTitle").textContent=language==="bn"?"মানচিত্রে কিবলার দিক":"Qibla direction on map";
+    if(bearing!==null&&userMarker&&kaabaMarker){userMarker.setPopupContent(language==="bn"?"আপনার অবস্থান":"Your location");kaabaMarker.setPopupContent(language==="bn"?"কাবা শরিফ":"The Kaaba");$("qiblaMapStatus").textContent=language==="bn"?"আপনার অবস্থান ও কাবা শরিফের অবস্থান দেখানো হয়েছে। সংযোগরেখাটি দিক বোঝানোর জন্য, রাস্তার পথ নয়।":"Your location and the Kaaba are shown. The connecting line indicates direction, not a road route.";}
     $("qiblaNote").textContent=language==="bn"?"আপনার অবস্থান শুধু এই ব্রাউজারেই হিসাবের জন্য ব্যবহৃত হবে; এই ফিচার অবস্থান সংরক্ষণ করে না। কম্পাস কাজ না করলে ডিগ্রি দেখে সাধারণ কম্পাসে উত্তর দিক থেকে ঘড়ির কাঁটার দিকে মিলিয়ে নিন।":"Your location is used in this browser to calculate the direction and is not saved by this feature. If the compass is unavailable, use the degree value with a physical compass, measured clockwise from north.";
     if(bearing!==null){
       $("qiblaDirection").textContent=(language==="bn"?"আনুমানিক দিক: ":"Approximate direction: ")+directionName(bearing);
