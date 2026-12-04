@@ -1117,12 +1117,12 @@ changeLanguage(currentLanguage);
       return;
     }
     try {
-      await registerPrayerWorker();
       const permission = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
       if (permission !== "granted") {
         notifyStatus.textContent = notifyText("নোটিফিকেশনের অনুমতি দেওয়া হয়নি।","Notification permission was not granted.");
         return;
       }
+      await registerPrayerWorker();
       notificationsEnabled = true;
       localStorage.setItem("ummahPrayerNotifications","on");
       notifyBtn.textContent = notifyText("🔔 নোটিফিকেশন চালু আছে","🔔 Notifications enabled");
