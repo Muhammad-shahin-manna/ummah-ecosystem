@@ -771,6 +771,8 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
   </div>
   <a class="quran-back" href="index.html" style="text-decoration:none">← হোমে ফিরে যান</a>
   <div class="quran-reader-box">
+    <label for="surahSearchInput">সূরার নাম বা নম্বর খুঁজুন</label>
+    <input id="surahSearchInput" type="search" inputmode="search" placeholder="যেমন: Al-Baqarah / 2" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #dce1e9;border-radius:10px;margin:0 0 12px;background:#fff;color:#17243b">
     <label for="surahSelect" data-bn="সূরা নির্বাচন করুন" data-en="Select Surah">সূরা নির্বাচন করুন</label>
     <select id="surahSelect"><option value="">সূরার তালিকা লোড হচ্ছে...</option></select>
     <div class="ayah-jump">
@@ -800,7 +802,24 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
 (() => {
   const base = "https://quran-json.risanb.com";
   const surahSelect = document.getElementById("surahSelect");
+  const surahSearchInput = document.getElementById("surahSearchInput");
   const status = document.getElementById("quranStatus");
+
+  function filterSurahs() {
+    const query = surahSearchInput.value.trim().toLocaleLowerCase();
+    const banglaDigits = "০১২৩৪৫৬৭৮৯";
+    const normalizedQuery = query.replace(/[০-৯]/g, digit => String(banglaDigits.indexOf(digit)));
+    Array.from(surahSelect.options).forEach(option => {
+      if (!option.value) return;
+      const label = option.textContent.toLocaleLowerCase();
+      const number = String(option.value);
+      option.hidden = Boolean(normalizedQuery) &&
+        !label.includes(normalizedQuery) &&
+        !number.includes(normalizedQuery);
+    });
+  }
+
+  surahSearchInput.addEventListener("input", filterSurahs);
   const versesBox = document.getElementById("quranVerses");
   const tafsirSourceLink = document.getElementById("tafsirSourceLink");
   const ayahNumberInput = document.getElementById("ayahNumberInput");
