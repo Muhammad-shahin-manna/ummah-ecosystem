@@ -816,8 +816,8 @@ footer {background:#0b472d !important;color:#e9f4ec !important;border-top:1px so
   background:#f7fbf8;color:#285943;font-size:13px
 }
 .prayer-time-card b {font-size:14px;color:#14583d}
-.prayer-time-card strong {display:flex;flex-direction:column;gap:3px;font-size:16px;line-height:1.35;color:#0b5a37}
-.prayer-time-card .bd-time {font-size:16px;font-weight:700;color:#0b5a37}
+.prayer-time-card strong {display:flex;flex-direction:column;gap:3px;font-size:19px;line-height:1.4;color:#0b5a37}
+.prayer-time-card .bd-time {font-size:19px;font-weight:750;color:#0b5a37}
 .prayer-time-card .intl-time {display:block;font-size:10px;line-height:1.3;font-weight:400;color:#78877e}
 .prayer-time-card span {font-size:11px;color:#687d70}
 .prayer-time-card span .intl-time {margin-top:2px}
@@ -1234,11 +1234,11 @@ changeLanguage(currentLanguage);
         const startLabel = document.documentElement.lang === "en" ? "Starts " : "শুরু ";
         const startTime=cleanTime(todayTimes[key]), startBoth=formatBoth(startTime), endBoth=formatBoth(endTime);
         const startHtml=document.documentElement.lang==="en"
-          ? '<span class="bd-time">Bangladesh: '+startBoth.english+'</span><small class="intl-time">International (24h): '+startTime+'</small>'
-          : '<span class="bd-time">বাংলাদেশি সময়: '+startBoth.bangla+'</span><small class="intl-time">International (24h): '+startTime+'</small>';
+          ? '<span class="bd-time">Bangladesh: '+startBoth.english+'</span><small class="intl-time">'+startTime+'</small>'
+          : '<span class="bd-time">বাংলাদেশি সময়: '+startBoth.bangla+'</span><small class="intl-time">'+startTime+'</small>';
         const endHtml=document.documentElement.lang==="en"
-          ? '<span>'+nextLabel+' '+endBoth.english+'<small class="intl-time">International (24h): '+endTime+'</small></span>'
-          : '<span>'+nextLabel+' '+endBoth.bangla+'<small class="intl-time">International (24h): '+endTime+'</small></span>';
+          ? '<span>'+nextLabel+' '+endBoth.english+'<small class="intl-time">'+endTime+'</small></span>'
+          : '<span>'+nextLabel+' '+endBoth.bangla+'<small class="intl-time">'+endTime+'</small></span>';
         return '<div class="prayer-time-card"><b>'+prayerName+'</b><strong>'+startHtml+'</strong>'+endHtml+'</div>';
       }).join("");
       const g = json.data.date?.gregorian?.date || "";
