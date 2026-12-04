@@ -734,6 +734,15 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
 @media(max-width:600px){#quran-reader{margin:20px auto!important;padding:14px!important}.quran-reader-box{border-radius:18px!important}}
 
 
+.ayah-jump{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:14px 0 18px;padding:13px;border:1px solid #dce9df;border-radius:13px;background:#f7fbf7}
+.ayah-jump-field{flex:1;min-width:130px}
+.ayah-jump label{display:block;color:#07543d;font-size:13px;font-weight:600;margin-bottom:5px}
+.ayah-jump input{width:100%;padding:10px 12px;border:1px solid #cbded0;border-radius:10px;background:#fff;color:#18372b;font:inherit}
+.ayah-jump button{padding:10px 16px;border:1px solid #07543d;border-radius:10px;background:#07543d;color:#fff;font:inherit;cursor:pointer}
+.ayah-jump button:focus-visible,.ayah-jump input:focus-visible{outline:3px solid #bd9850;outline-offset:2px}
+.ayah-card:target{background:#f1f8f2;border-radius:12px;padding-left:12px!important;padding-right:12px!important}
+@media(max-width:600px){.ayah-jump{gap:8px}.ayah-jump button{width:100%}}
+
 .tafsir-toggle {
   display:inline-block;margin-top:12px;padding:8px 14px;
   border:1px solid #b8d2c0;border-radius:20px;
@@ -764,6 +773,13 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
   <div class="quran-reader-box">
     <label for="surahSelect" data-bn="সূরা নির্বাচন করুন" data-en="Select Surah">সূরা নির্বাচন করুন</label>
     <select id="surahSelect"><option value="">সূরার তালিকা লোড হচ্ছে...</option></select>
+    <div class="ayah-jump">
+      <div class="ayah-jump-field">
+        <label for="ayahNumberInput">আয়াত নম্বর লিখুন</label>
+        <input id="ayahNumberInput" type="number" min="1" step="1" inputmode="numeric" placeholder="যেমন: ২৫">
+      </div>
+      <button id="ayahJumpButton" type="button">আয়াতে যান</button>
+    </div>
     <div class="tafsir-source-card" id="tafsirSourceCard">
       <strong>আয়াতভিত্তিক সংক্ষিপ্ত তাফসির</strong>
       <p>প্রতিটি আয়াতের নিচে থাকা বাটনে চাপ দিলে সেই আয়াতের সংক্ষিপ্ত তাফসির এখানে দেখা যাবে। তাফসিরের মূল উৎস QuranEnc.com।</p>
@@ -787,6 +803,32 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
   const status = document.getElementById("quranStatus");
   const versesBox = document.getElementById("quranVerses");
   const tafsirSourceLink = document.getElementById("tafsirSourceLink");
+  const ayahNumberInput = document.getElementById("ayahNumberInput");
+  const ayahJumpButton = document.getElementById("ayahJumpButton");
+
+  function jumpToAyah() {
+    const requested = Number(ayahNumberInput.value);
+    if (!Number.isInteger(requested) || requested < 1) {
+      status.textContent = "সঠিক আয়াত নম্বর লিখুন।";
+      ayahNumberInput.focus();
+      return;
+    }
+    const target = document.getElementById("ayah-" + requested);
+    if (!target) {
+      status.textContent = "এই সূরায় " + requested + " নম্বর আয়াত নেই।";
+      ayahNumberInput.focus();
+      return;
+    }
+    target.scrollIntoView({behavior:"smooth", block:"center"});
+    target.setAttribute("tabindex","-1");
+    target.focus({preventScroll:true});
+    status.textContent = "আয়াত " + requested + " দেখানো হচ্ছে।";
+  }
+
+  ayahJumpButton.addEventListener("click", jumpToAyah);
+  ayahNumberInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") jumpToAyah();
+  });
 
   function updateTafsirLink(surahId) {
     const id = Math.min(114, Math.max(1, Number(surahId) || 1));
@@ -854,6 +896,7 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
         const verseId = Number(verse.id || index + 1);
         const card = document.createElement("article");
         card.className = "ayah-card";
+        card.id = "ayah-" + verseId;
         const number = document.createElement("div");
         number.className = "ayah-number";
         number.textContent = "আয়াত " + verseId;
