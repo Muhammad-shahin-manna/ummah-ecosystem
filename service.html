@@ -255,7 +255,7 @@ if(key==="qibla"){
   };
   const updateArrow=()=>{
     if(bearing===null)return;
-    $("qiblaArrow").style.transform="rotate("+(heading===null?bearing:bearing-heading)+"deg)";
+    $("qiblaArrow").style.transform="translateX(-50%) rotate("+(heading===null?bearing:bearing-heading)+"deg)";
   };
   const screenAngle=()=>((screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(typeof window.orientation==="number"?window.orientation:0));
   const onOrientation=(e,absoluteEvent=false)=>{
