@@ -816,8 +816,11 @@ footer {background:#0b472d !important;color:#e9f4ec !important;border-top:1px so
   background:#f7fbf8;color:#285943;font-size:13px
 }
 .prayer-time-card b {font-size:14px;color:#14583d}
-.prayer-time-card strong {font-size:15px;color:#0b5a37}
+.prayer-time-card strong {display:flex;flex-direction:column;gap:3px;font-size:16px;line-height:1.35;color:#0b5a37}
+.prayer-time-card .bd-time {font-size:16px;font-weight:700;color:#0b5a37}
+.prayer-time-card .intl-time {display:block;font-size:10px;line-height:1.3;font-weight:400;color:#78877e}
 .prayer-time-card span {font-size:11px;color:#687d70}
+.prayer-time-card span .intl-time {margin-top:2px}
 .prayer-notify-controls {margin:16px 0 8px;text-align:center}
 .prayer-notify-btn {padding:11px 18px;border:0;border-radius:10px;background:#176344;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 .prayer-notify-btn:disabled {opacity:.6;cursor:not-allowed}
@@ -1230,9 +1233,13 @@ changeLanguage(currentLanguage);
         const nextLabel = document.documentElement.lang === "en" ? nextLabelsEn[endKey] : (endKey === "Sunrise" ? "সূর্যোদয়" : "পরবর্তী: " + nextLabels[endKey]);
         const startLabel = document.documentElement.lang === "en" ? "Starts " : "শুরু ";
         const startTime=cleanTime(todayTimes[key]), startBoth=formatBoth(startTime), endBoth=formatBoth(endTime);
-        const startHtml=document.documentElement.lang==="en"?startLabel+startBoth.english+'<small>24-hour: '+startTime+'</small>':startLabel+startBoth.bangla+'<small>২৪ ঘণ্টা: '+startTime+'</small>';
-        const endHtml=document.documentElement.lang==="en"?nextLabel+' '+endBoth.english+'<small>24-hour: '+endTime+'</small>':nextLabel+' '+endBoth.bangla+'<small>২৪ ঘণ্টা: '+endTime+'</small>';
-        return '<div class="prayer-time-card"><b>'+prayerName+'</b><strong>'+startHtml+'</strong><span>'+endHtml+'</span></div>';
+        const startHtml=document.documentElement.lang==="en"
+          ? '<span class="bd-time">Bangladesh: '+startBoth.english+'</span><small class="intl-time">International (24h): '+startTime+'</small>'
+          : '<span class="bd-time">বাংলাদেশি সময়: '+startBoth.bangla+'</span><small class="intl-time">International (24h): '+startTime+'</small>';
+        const endHtml=document.documentElement.lang==="en"
+          ? '<span>'+nextLabel+' '+endBoth.english+'<small class="intl-time">International (24h): '+endTime+'</small></span>'
+          : '<span>'+nextLabel+' '+endBoth.bangla+'<small class="intl-time">International (24h): '+endTime+'</small></span>';
+        return '<div class="prayer-time-card"><b>'+prayerName+'</b><strong>'+startHtml+'</strong>'+endHtml+'</div>';
       }).join("");
       const g = json.data.date?.gregorian?.date || "";
       const h = json.data.date?.hijri?.date || "";
