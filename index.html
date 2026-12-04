@@ -1082,7 +1082,7 @@ changeLanguage(currentLanguage);
     const hours = String(Math.floor(ms/3600000)).padStart(2,"0");
     const mins = String(Math.floor(ms%3600000/60000)).padStart(2,"0");
     const secs = String(Math.floor(ms%60000/1000)).padStart(2,"0");
-    document.getElementById("nextPrayerName").textContent = names[upcoming.key] + " (" + englishNames[upcoming.key] + ")";
+    document.getElementById("nextPrayerName").textContent = document.documentElement.lang === "en" ? englishNames[upcoming.key] : names[upcoming.key];
     document.getElementById("prayerCountdown").textContent = hours+":"+mins+":"+secs;
   }
   async function loadTimes() {
@@ -1101,7 +1101,12 @@ changeLanguage(currentLanguage);
       ];
       grid.innerHTML = prayerRows.map(([key,endKey],index) => {
         const endTime = cleanTime(todayTimes[endKey]);
-        return '<div class="prayer-time-card"><b>'+names[key]+'</b><strong>শুরু '+cleanTime(todayTimes[key])+'</strong><span>শেষ '+endTime+(key==="Isha" ? " (পরদিন)" : "")+'</span></div>';
+        const nextLabels = {Sunrise:"সূর্যোদয়",Asr:"আসর",Maghrib:"মাগরিব",Isha:"এশা",Fajr:"ফজর (পরদিন)"};
+        const nextLabelsEn = {Sunrise:"Sunrise",Asr:"Next: Asr",Maghrib:"Next: Maghrib",Isha:"Next: Isha",Fajr:"Next: Fajr (tomorrow)"};
+        const prayerName = document.documentElement.lang === "en" ? englishNames[key] : names[key];
+        const nextLabel = document.documentElement.lang === "en" ? nextLabelsEn[endKey] : (endKey === "Sunrise" ? "সূর্যোদয়" : "পরবর্তী: " + nextLabels[endKey]);
+        const startLabel = document.documentElement.lang === "en" ? "Starts " : "শুরু ";
+        return '<div class="prayer-time-card"><b>'+prayerName+'</b><strong>'+startLabel+cleanTime(todayTimes[key])+'</strong><span>'+nextLabel+' '+endTime+'</span></div>';
       }).join("");
       const g = json.data.date?.gregorian?.date || "";
       const h = json.data.date?.hijri?.date || "";
