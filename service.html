@@ -203,55 +203,81 @@ if(key==="hadith"){
 if(key==="qibla"){
   $("status").textContent=language==="bn"?"কিবলার দিক নির্ণয় করুন":"Find the Qibla direction";
   $("qiblaArea").innerHTML='<div class="qibla-app"><div class="qibla-box"><p class="qibla-status" id="qiblaStatus">'+(language==="bn"?"কিবলার দিক জানতে আপনার অবস্থানের অনুমতি দিন।":"Allow location access to calculate the Qibla direction.")+'</p><div class="qibla-compass" aria-label="Qibla compass"><div class="qibla-arrow" id="qiblaArrow">↑</div><div class="qibla-kaaba">🕋</div></div><div class="qibla-degree" id="qiblaDegree">—°</div><p class="qibla-status" id="qiblaBearing"></p><button class="qibla-button" id="qiblaStart" type="button">'+(language==="bn"?"কিবলার দিক বের করুন":"Find Qibla")+'</button><p class="qibla-note" id="qiblaNote">'+(language==="bn"?"আপনার অবস্থান শুধু এই ব্রাউজারেই হিসাবের জন্য ব্যবহৃত হবে; এই ফিচার অবস্থান সংরক্ষণ করে না। কম্পাস কাজ না করলে ডিগ্রি দেখে সাধারণ কম্পাসে উত্তর দিক থেকে ঘড়ির কাঁটার দিকে মিলিয়ে নিন।":"Your location is used in this browser to calculate the direction and is not saved by this feature. If the compass is unavailable, use the degree value with a physical compass, measured clockwise from north.")+'</p></div></div>';
-  let bearing=null,heading=null,orientationActive=false;
+  let bearing=null,heading=null,orientationActive=false,compassStarted=false,compassTimer=null;
   const setStatus=(bn,en)=>$("qiblaStatus").textContent=language==="bn"?bn:en;
   const setBearing=(lat,lon)=>{
     const phi1=lat*Math.PI/180,phi2=21.4225*Math.PI/180,dl=(39.8262-lon)*Math.PI/180;
     const y=Math.sin(dl)*Math.cos(phi2);
     const x=Math.cos(phi1)*Math.sin(phi2)-Math.sin(phi1)*Math.cos(phi2)*Math.cos(dl);
     bearing=(Math.atan2(y,x)*180/Math.PI+360)%360;
-    $("qiblaDegree").textContent=(language==="bn"?String(Math.round(bearing)).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]):Math.round(bearing))+"°";
-    $("qiblaBearing").textContent=language==="bn"?"উত্তর দিক থেকে ঘড়ির কাঁটার দিকে "+Math.round(bearing)+"°":"Clockwise from true north: "+Math.round(bearing)+"°";
+    const rounded=Math.round(bearing);
+    $("qiblaDegree").textContent=(language==="bn"?String(rounded).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]):rounded)+"°";
+    $("qiblaBearing").textContent=language==="bn"?"উত্তর দিক থেকে ঘড়ির কাঁটার দিকে "+rounded+"°":"Clockwise from true north: "+rounded+"°";
     updateArrow();
   };
   const updateArrow=()=>{
     if(bearing===null)return;
-    if(heading===null){$("qiblaArrow").style.transform="rotate("+bearing+"deg)";return;}
-    $("qiblaArrow").style.transform="rotate("+(bearing-heading)+"deg)";
+    $("qiblaArrow").style.transform="rotate("+(heading===null?bearing:bearing-heading)+"deg)";
   };
-  const onOrientation=e=>{
+  const screenAngle=()=>((screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:(typeof window.orientation==="number"?window.orientation:0));
+  const onOrientation=(e,absoluteEvent=false)=>{
     let h=null;
-    if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;
-    else if(e.absolute===true&&typeof e.alpha==="number")h=(360-e.alpha+(screen.orientation&&screen.orientation.angle||0))%360;
-    if(h!==null){heading=h;orientationActive=true;updateArrow();setStatus(language==="bn"?"কম্পাস সক্রিয়। ফোনটি সমতল রেখে ধীরে ঘোরান।":"Compass active. Hold the phone flat and rotate slowly.");}
+    if(typeof e.webkitCompassHeading==="number"){
+      h=e.webkitCompassHeading;
+    }else if((absoluteEvent||e.absolute===true)&&typeof e.alpha==="number"){
+      h=(360-e.alpha+screenAngle()+360)%360;
+    }
+    if(h!==null&&Number.isFinite(h)){
+      heading=(h+360)%360;orientationActive=true;updateArrow();
+      setStatus(language==="bn"?"কম্পাস সক্রিয়। ফোনটি সমতল রেখে ধীরে ঘোরান।":"Compass active. Hold the phone flat and rotate slowly.");
+    }
   };
+  const onAbsoluteOrientation=e=>onOrientation(e,true);
   const startCompass=async()=>{
+    if(compassStarted)return;
+    compassStarted=true;
     try{
-      if(typeof DeviceOrientationEvent==="undefined"){setStatus("এই ডিভাইসে কম্পাস সুবিধা পাওয়া যাচ্ছে না। ডিগ্রি ব্যবহার করুন।","Compass is unavailable on this device. Use the degree value.");return;}
+      if(typeof DeviceOrientationEvent==="undefined"){
+        setStatus("এই ডিভাইস/ব্রাউজারে কম্পাস সুবিধা পাওয়া যাচ্ছে না। ডিগ্রি ব্যবহার করুন।","Compass is unavailable in this device or browser. Use the degree value.");return;
+      }
+      // iOS Safari requires this permission request directly inside the button tap.
       if(typeof DeviceOrientationEvent.requestPermission==="function"){
         const permission=await DeviceOrientationEvent.requestPermission();
-        if(permission!=="granted"){setStatus("কম্পাস অনুমতি দেওয়া হয়নি। ডিগ্রি দেখে দিক মিলিয়ে নিন।","Compass permission was not granted. Use the degree value.");return;}
+        if(permission!=="granted"){
+          setStatus("কম্পাস অনুমতি দেওয়া হয়নি। ডিগ্রি দেখে দিক মিলিয়ে নিন।","Compass permission was not granted. Use the degree value.");return;
+        }
       }
       window.addEventListener("deviceorientation",onOrientation,true);
-      window.addEventListener("deviceorientationabsolute",onOrientation,true);
-      setTimeout(()=>{if(!orientationActive)setStatus("কম্পাস সেন্সর পাওয়া যায়নি। ডিগ্রি দেখে সাধারণ কম্পাস ব্যবহার করুন।","No compass sensor reading detected. Use the degree value with a physical compass.");},3500);
-    }catch(err){setStatus("কম্পাস চালু করা যায়নি। ডিগ্রি দেখে দিক মিলিয়ে নিন।","Could not start the compass. Use the degree value.");}
+      window.addEventListener("deviceorientationabsolute",onAbsoluteOrientation,true);
+      if(compassTimer)clearTimeout(compassTimer);
+      compassTimer=setTimeout(()=>{
+        if(!orientationActive)setStatus("কম্পাস সেন্সর থেকে তথ্য পাওয়া যায়নি। ডিগ্রি দেখে সাধারণ কম্পাস ব্যবহার করুন।","No compass sensor reading was received. Use the degree value with a physical compass.");
+      },5000);
+    }catch(err){
+      setStatus("কম্পাস চালু করা যায়নি। ডিগ্রি দেখে দিক মিলিয়ে নিন।","Could not start the compass. Use the degree value.");
+    }
   };
   $("qiblaStart").addEventListener("click",()=>{
+    // Request motion permission before the asynchronous location callback, preserving iOS user activation.
+    startCompass();
     if(!navigator.geolocation){setStatus("এই ব্রাউজারে লোকেশন সুবিধা নেই।","Geolocation is unavailable in this browser.");return;}
     setStatus("আপনার অবস্থান নেওয়া হচ্ছে…","Getting your location…");
-    navigator.geolocation.getCurrentPosition(async pos=>{
+    navigator.geolocation.getCurrentPosition(pos=>{
       setBearing(pos.coords.latitude,pos.coords.longitude);
-      await startCompass();
+      if(!compassStarted)setStatus("কিবলার দিক হিসাব হয়েছে।","Qibla direction calculated.");
     },err=>{
-      setStatus(err.code===1?"লোকেশন অনুমতি দেওয়া হয়নি। ব্রাউজারের Settings থেকে অনুমতি দিন।":"লোকেশন পাওয়া যায়নি। ইন্টারনেট ও Location চালু আছে কি না দেখুন।",err.code===1?"Location permission was denied. Allow it in browser settings.":"Could not get location. Check internet and location settings.");
+      setStatus(err.code===1?"লোকেশন অনুমতি দেওয়া হয়নি। ব্রাউজারের Settings থেকে অনুমতি দিন।":"লোকেশন পাওয়া যায়নি। ইন্টারনেট ও Location চালু আছে কি না দেখুন.",err.code===1?"Location permission was denied. Allow it in browser settings.":"Could not get location. Check internet and location settings.");
     },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
   });
   $("lang").addEventListener("click",()=>{
     $("status").textContent=language==="bn"?"কিবলার দিক নির্ণয় করুন":"Find the Qibla direction";
     $("qiblaStart").textContent=language==="bn"?"কিবলার দিক বের করুন":"Find Qibla";
     $("qiblaNote").textContent=language==="bn"?"আপনার অবস্থান শুধু এই ব্রাউজারেই হিসাবের জন্য ব্যবহৃত হবে; এই ফিচার অবস্থান সংরক্ষণ করে না। কম্পাস কাজ না করলে ডিগ্রি দেখে সাধারণ কম্পাসে উত্তর দিক থেকে ঘড়ির কাঁটার দিকে মিলিয়ে নিন।":"Your location is used in this browser to calculate the direction and is not saved by this feature. If the compass is unavailable, use the degree value with a physical compass, measured clockwise from north.";
-    if(bearing!==null){$("qiblaBearing").textContent=language==="bn"?"উত্তর দিক থেকে ঘড়ির কাঁটার দিকে "+Math.round(bearing)+"°":"Clockwise from true north: "+Math.round(bearing)+"°";}
+    if(bearing!==null){
+      const rounded=Math.round(bearing);
+      $("qiblaBearing").textContent=language==="bn"?"উত্তর দিক থেকে ঘড়ির কাঁটার দিকে "+rounded+"°":"Clockwise from true north: "+rounded+"°";
+      $("qiblaDegree").textContent=(language==="bn"?String(rounded).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]):rounded)+"°";
+    }
   });
 }
 
