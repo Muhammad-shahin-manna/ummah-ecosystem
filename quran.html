@@ -772,7 +772,7 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
   <a class="quran-back" href="index.html" style="text-decoration:none">← হোমে ফিরে যান</a>
   <div class="quran-reader-box">
     <label for="surahSearchInput">সূরার নাম বা নম্বর খুঁজুন</label>
-    <input id="surahSearchInput" type="search" inputmode="search" placeholder="যেমন: Al-Baqarah / 2" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #dce1e9;border-radius:10px;margin:0 0 12px;background:#fff;color:#17243b">
+    <input id="surahSearchInput" type="search" inputmode="search" placeholder="যেমন: Al-Baqarah / আল-বাকারা / ২" autocomplete="off" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #dce1e9;border-radius:10px;margin:0 0 12px;background:#fff;color:#17243b">
     <label for="surahSelect" data-bn="সূরা নির্বাচন করুন" data-en="Select Surah">সূরা নির্বাচন করুন</label>
     <select id="surahSelect"><option value="">সূরার তালিকা লোড হচ্ছে...</option></select>
     <div class="ayah-jump">
@@ -860,6 +860,22 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
     return response.json();
   }
 
+  // বাংলা উচ্চারণে সূরার নাম; ইংরেজি নামের পাশেই দেখানো হবে।
+  const banglaSurahNames = [
+    "আল-ফাতিহা","আল-বাকারা","আলে ইমরান","আন-নিসা","আল-মায়িদা","আল-আনআম","আল-আরাফ","আল-আনফাল","আত-তাওবা","ইউনুস",
+    "হুদ","ইউসুফ","আর-রাদ","ইবরাহিম","আল-হিজর","আন-নাহল","আল-ইসরা","আল-কাহফ","মারইয়াম","ত্বা-হা",
+    "আল-আম্বিয়া","আল-হজ","আল-মুমিনুন","আন-নূর","আল-ফুরকান","আশ-শুআরা","আন-নামল","আল-কাসাস","আল-আনকাবুত","আর-রূম",
+    "লুকমান","আস-সাজদা","আল-আহযাব","সাবা","ফাতির","ইয়াসিন","আস-সাফফাত","সাদ","আয-যুমার","গাফির",
+    "ফুসসিলাত","আশ-শূরা","আয-যুখরুফ","আদ-দুখান","আল-জাসিয়া","আল-আহকাফ","মুহাম্মদ","আল-ফাতহ","আল-হুজুরাত","কাফ",
+    "আয-যারিয়াত","আত-তূর","আন-নাজম","আল-কামার","আর-রহমান","আল-ওয়াকিয়া","আল-হাদিদ","আল-মুজাদিলা","আল-হাশর","আল-মুমতাহিনা",
+    "আস-সাফ","আল-জুমুআ","আল-মুনাফিকুন","আত-তাগাবুন","আত-তালাক","আত-তাহরিম","আল-মুলক","আল-কলম","আল-হাক্কাহ","আল-মাআরিজ",
+    "নূহ","আল-জিন","আল-মুযযাম্মিল","আল-মুদ্দাসসির","আল-কিয়ামাহ","আল-ইনসান","আল-মুরসালাত","আন-নাবা","আন-নাযিআত","আবাসা",
+    "আত-তাকভির","আল-ইনফিতার","আল-মুতাফফিফিন","আল-ইনশিকাক","আল-বুরুজ","আত-তারিক","আল-আলা","আল-গাশিয়াহ","আল-ফজর","আল-বালাদ",
+    "আশ-শামস","আল-লাইল","আদ-দুহা","আশ-শারহ","আত-তিন","আল-আলাক","আল-কদর","আল-বাইয়্যিনাহ","আয-যিলযাল","আল-আদিয়াত",
+    "আল-কারিআহ","আত-তাকাসুর","আল-আসর","আল-হুমাযাহ","আল-ফিল","কুরাইশ","আল-মাউন","আল-কাওসার","আল-কাফিরুন","আন-নাসর",
+    "আল-মাসাদ","আল-ইখলাস","আল-ফালাক","আন-নাস"
+  ];
+
   async function loadSurahs() {
     status.textContent = "সূরার তালিকা লোড হচ্ছে...";
     try {
@@ -870,22 +886,26 @@ body{background:#f3f8f4!important;background-image:radial-gradient(ellipse at 50
       }
       surahSelect.innerHTML = "";
       chapters.forEach((surah) => {
+        const id = Number(surah.id);
+        const englishName = surah.transliteration || surah.name_simple || surah.name || ("Surah " + id);
+        const banglaName = banglaSurahNames[id - 1] || ("সূরা " + id);
         const option = document.createElement("option");
-        option.value = surah.id;
-        option.textContent = surah.id + ". " +
-          (surah.transliteration || surah.name_simple || surah.name || "Surah");
+        option.value = id;
+        option.textContent = id + ". " + englishName + " — " + banglaName;
         surahSelect.appendChild(option);
       });
+      filterSurahs();
       await loadSurah(1);
     } catch (error) {
-      // Even if chapter metadata is unavailable, allow selecting any of the 114 surahs.
+      // Chapter metadata না এলেও ১১৪টি সূরা বেছে নেওয়া যাবে।
       surahSelect.innerHTML = "";
       for (let id=1; id<=114; id++) {
         const option=document.createElement("option");
         option.value=id;
-        option.textContent="সূরা " + id;
+        option.textContent="Surah " + id + " — " + (banglaSurahNames[id - 1] || ("সূরা " + id));
         surahSelect.appendChild(option);
       }
+      filterSurahs();
       status.textContent = "সূরার তালিকা পাওয়া যায়নি; নম্বর দিয়ে সূরা বেছে নিন।";
       console.error("Quran chapters:", error);
       await loadSurah(1);
