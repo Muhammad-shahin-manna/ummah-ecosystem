@@ -235,28 +235,14 @@ if(key==="calendar"){
 }
 
 if(key==="hadith"){
-  $("status").textContent=language==="bn"?"হাদিসের কিতাবসমূহ":"Hadith collections";
-  $("hadithArea").innerHTML='<div class="hadith-app"><div class="hadith-card"><h2 style="margin-top:0;color:#07543d" id="hadithHeading">হাদিসের কিতাবসমূহ</h2><p class="hadith-bn" id="hadithIntro">এখানে আপাতত কেবল মূল উৎসের লিংক দেওয়া হচ্ছে। কোনো হাদিসের পূর্ণ পাঠ আমাদের সার্ভারে কপি বা পুনঃপ্রকাশ করা হচ্ছে না। প্রতিটি উৎসের নির্দিষ্ট সংস্করণ, পাঠের নির্ভুলতা ও পুনঃপ্রকাশের অনুমতি যাচাই না হওয়া পর্যন্ত পূর্ণাঙ্গ অনলাইন পাঠক চালু হবে না।</p><div class="hadith-list" id="hadithBooks"></div><p class="hadith-source" id="hadithCredit">বাহ্যিক উৎসের পৃষ্ঠায় থাকা লাইসেন্স ও অবদানকারীর তথ্য সেই নির্দিষ্ট পৃষ্ঠা অনুযায়ী প্রযোজ্য; এই ওয়েবসাইট কোনো সামগ্রিক পুনঃপ্রকাশ-অনুমতি দাবি করছে না। <a href="https://www.halalcalculator.com/hadith/" target="_blank" rel="noopener">উৎস ও সংস্করণ-সংক্রান্ত নোট</a>।</p><p class="hadith-source" id="hadithCaution">সতর্কতা: Wikisource-এর এই সংস্করণ স্বাধীনভাবে সম্পূর্ণ যাচাই করা হয়নি; অধ্যায়সূচি অসম্পূর্ণ হতে পারে এবং সংস্করণভেদে নম্বর আলাদা হতে পারে। তাই এটিকে এখনো পূর্ণাঙ্গ বা আলেম-যাচাইকৃত ডেটাসেট বলা হচ্ছে না।</p></div></div>';
-  const books=[
-    {name:"সহিহ বুখারি",en:"Sahih al-Bukhari",links:[{bn:"ওহির সূচনা অধ্যায় — Wikisource",en:"Beginning of Revelation — Wikisource",url:"https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_بدء_الوحي"},{bn:"ঈমান অধ্যায় — Wikisource",en:"Book of Belief — Wikisource",url:"https://ar.wikisource.org/wiki/صحيح_البخاري/كتاب_الإيمان"}]},
-    {name:"সহিহ মুসলিম",en:"Sahih Muslim",links:[{bn:"আরবি মূল পাঠ — Rosetta (Wikisource উৎস)",en:"Arabic original — Rosetta (Wikisource source)",url:"https://rosettalibrary.com/works/sahih-muslim"}]},
-    {name:"সুনান আবু দাউদ",en:"Sunan Abi Dawud",links:[{bn:"আরবি স্ক্যান — প্রথম খণ্ড (১৮৪৭)",en:"Arabic scan — Volume I (1847)",url:"https://archive.org/download/in.ernet.dli.2015.296964/2015.296964.Sunan-Abu.pdf"},{bn:"আরবি স্ক্যান — দ্বিতীয় খণ্ড (১৮৪৭)",en:"Arabic scan — Volume II (1847)",url:"https://archive.org/download/in.ernet.dli.2015.296966/2015.296966.Sunan-Abu.pdf"}]},
-    {name:"জামে আত-তিরমিজি",en:"Jami' at-Tirmidhi",links:[{bn:"আরবি স্ক্যান — ১২৭০ হিজরি (Wikisource)",en:"Arabic scan — 1270 AH (Wikisource)",url:"https://ar.wikisource.org/wiki/ملف:جامع_الترمذي.pdf"}]},
-    {name:"সুনান আন-নাসায়ি",en:"Sunan an-Nasa'i"},
-    {name:"সুনান ইবনে মাজাহ",en:"Sunan Ibn Majah",links:[{bn:"আরবি মূল পাঠ — Rosetta (Wikisource উৎস)",en:"Arabic original — Rosetta (Wikisource source)",url:"https://rosettalibrary.com/works/sunan-ibn-majah"}]}
-  ];
-  function renderHadithBooks(){
-    $("hadithHeading").textContent=language==="bn"?"হাদিসের কিতাবসমূহ":"Hadith collections";
-    $("hadithIntro").textContent=language==="bn"?"প্রথমে নির্ভরযোগ্য মূল উৎসের সঙ্গে সংযুক্ত পাঠক দেওয়া হচ্ছে। এই পাইলটে হাদিসের লেখা আমাদের সার্ভারে কপি করা হচ্ছে না; মূল পাঠ Wikisource-এ দেখা যাবে।":"Only links to external source pages are provided for now. No full hadith text is copied or republished on our server. A complete reader will be enabled only after the exact edition, text accuracy and redistribution rights have been verified.";
-    $("hadithBooks").innerHTML=books.map((book,index)=>{
-      const links=book.links?book.links.map(link=>'<div class="hadith-source"><a href="'+link.url+'" target="_blank" rel="noopener">'+(language==="bn"?link.bn:link.en)+' ↗</a></div>').join(""):'<div class="hadith-source">'+(language==="bn"?"নির্ভরযোগ্য উৎস ও লাইসেন্স যাচাই চলছে":"Source and licence review pending")+'</div>';
-      return '<article class="hadith-card"><div class="hadith-ref">'+(language==="bn"?"কিতাব ":"Collection ")+(index+1)+'</div><h3 style="margin:4px 0;color:#07543d">'+(language==="bn"?book.name:book.en)+'</h3>'+links+'</article>';
-    }).join("");
-    $("hadithCredit").innerHTML=(language==="bn"?"বাহ্যিক উৎসের লাইসেন্স ও অবদানকারীর শর্ত নির্দিষ্ট পৃষ্ঠা অনুযায়ী প্রযোজ্য; এখানে কোনো সামগ্রিক পুনঃপ্রকাশ-অনুমতি দাবি করা হচ্ছে না। ":"Licensing and contributor terms apply as stated on each external page; no blanket republication permission is claimed here. ")+'<a href="https://www.halalcalculator.com/hadith/" target="_blank" rel="noopener">'+(language==="bn"?"উৎস ও সংস্করণ-সংক্রান্ত নোট":"Source and edition notes")+'</a>.';
-    $("hadithCaution").textContent=language==="bn"?"সতর্কতা: লিংক করা উৎসের পাঠ, সম্পূর্ণতা, সংস্করণ ও হাদিস নম্বর স্বাধীনভাবে পুরোপুরি যাচাই করা হয়নি। তাই এগুলোকে পূর্ণাঙ্গ বা আলেম-যাচাইকৃত ডেটাসেট বলা হচ্ছে না; উৎসে পড়ার জন্যই লিংক দেওয়া হয়েছে।":"Caution: The linked source text, completeness, edition and hadith numbering have not been fully independently verified. These links are provided for reading at the source only, not as a complete or scholar-certified dataset.";
-  }
-  renderHadithBooks();
-  $("lang").addEventListener("click",renderHadithBooks);
+  $("status").textContent=language==="bn"?"শীঘ্রই আসছে":"Coming Soon";
+  $("hadithArea").innerHTML='<div class="hadith-card" style="margin-top:22px;text-align:center;padding:28px 18px"><div style="font-size:38px;margin-bottom:10px">📚</div><h2 id="hadithComingTitle" style="margin:0 0 10px;color:#07543d">'+(language==="bn"?"হাদিস বিভাগ":"Hadith Section")+'</h2><p id="hadithComingText" class="hadith-bn" style="text-align:center">'+(language==="bn"?"হাদিসের কিতাবসমূহ ও পাঠক নির্ভরযোগ্য উৎস, নির্ভুলতা এবং ব্যবহারের অনুমতি যাচাই করে প্রস্তুত করা হচ্ছে। ইনশাআল্লাহ, প্রস্তুত হলে এখানে চালু করা হবে।":"Hadith collections and the reader are being prepared after checking reliable sources, accuracy and usage permissions. InshaAllah, this section will be available when ready.")+'</p><span class="status">'+(language==="bn"?"শীঘ্রই আসছে":"Coming Soon")+'</span></div>';
+  $("lang").addEventListener("click",()=>{
+    $("status").textContent=language==="bn"?"শীঘ্রই আসছে":"Coming Soon";
+    $("hadithComingTitle").textContent=language==="bn"?"হাদিস বিভাগ":"Hadith Section";
+    $("hadithComingText").textContent=language==="bn"?"হাদিসের কিতাবসমূহ ও পাঠক নির্ভরযোগ্য উৎস, নির্ভুলতা এবং ব্যবহারের অনুমতি যাচাই করে প্রস্তুত করা হচ্ছে। ইনশাআল্লাহ, প্রস্তুত হলে এখানে চালু করা হবে।":"Hadith collections and the reader are being prepared after checking reliable sources, accuracy and usage permissions. InshaAllah, this section will be available when ready.";
+    $("hadithArea").querySelector(".status").textContent=language==="bn"?"শীঘ্রই আসছে":"Coming Soon";
+  });
 }
 
 
