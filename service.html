@@ -432,7 +432,7 @@ if(key==="dua"){
     if(!duaCatalogue)return;
     const chapters=duaCatalogue.chapters||[];
     let entries=(duaCatalogue.entries||[]).filter(e=>!excludedChapters.has(e.chapterId));
-    if(selectedChapter)entries=entries.filter(e=>e.chapterId===selectedChapter);
+    if(selectedChapter&&!searchTerm)entries=entries.filter(e=>e.chapterId===selectedChapter);
     if(searchTerm){
       const q=searchTerm.toLocaleLowerCase();
       entries=entries.filter(e=>{
@@ -469,7 +469,7 @@ if(key==="dua"){
   fetch(catalogueUrl).then(res=>{if(!res.ok)throw new Error("Catalogue unavailable");return res.json();}).then(data=>{
     if(!data||!Array.isArray(data.chapters)||!Array.isArray(data.entries))throw new Error("Invalid catalogue");
     duaCatalogue=data;
-    $("duaCount").textContent=(language==="bn"?"মোট ":"Total ")+(data.counts?.entries||data.entries.length)+"টি এন্ট্রি · "+(data.counts?.chapters||data.chapters.length)+"টি অধ্যায়";
+    $("duaCount").textContent=language==="bn"?("মোট "+(data.counts?.entries||data.entries.length)+"টি এন্ট্রি · "+(data.counts?.chapters||data.chapters.length)+"টি অধ্যায়"):((data.counts?.entries||data.entries.length)+" entries · "+(data.counts?.chapters||data.chapters.length)+" chapters");
     fillChapters();
     selectedChapter="chapter-000001";
     $("duaChapter").value=selectedChapter;
