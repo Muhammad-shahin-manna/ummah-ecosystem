@@ -92,9 +92,15 @@ history:{icon:"🏛",bn:"ইসলামের ইতিহাস",en:"Islamic H
 const key=new URLSearchParams(location.search).get("service")||"hadith";
 const item=services[key]||services.hadith;let language="bn";
 const $=id=>document.getElementById(id);
-function render(){ $("icon").textContent=item.icon;$("title").textContent=language==="bn"?item.bn:item.en;$("desc").textContent=language==="bn"?item.db:item.de;$("status").textContent=key==="tasbih"?(language==="bn"?"যিকির গণনা করুন":"Count Dhikr"):(language==="bn"?"শীঘ্রই আসছে":"Coming Soon");$("back").textContent=language==="bn"?"← হোমে ফিরে যান":"← Back to Home";$("lang").textContent=language==="bn"?"English":"বাংলা";}
+function render(){ $("icon").textContent=item.icon;$("title").textContent=language==="bn"?item.bn:item.en;$("desc").textContent=language==="bn"?item.db:item.de;$("status").textContent=key==="tasbih"?(language==="bn"?"যিকির গণনা করুন":"Count Dhikr"):key==="prayer"?(language==="bn"?"আজকের নামাজের সময় দেখুন":"View today’s prayer times"):(language==="bn"?"শীঘ্রই আসছে":"Coming Soon");$("back").textContent=language==="bn"?"← হোমে ফিরে যান":"← Back to Home";$("lang").textContent=language==="bn"?"English":"বাংলা";}
 $("lang").addEventListener("click",()=>{language=language==="bn"?"en":"bn";render();});
 render();
+if(key==="prayer"){
+  $("tasbihArea").innerHTML = '<a id="prayerLink" class="prayer-link" href="index.html#prayer-dashboard">আজকের নামাজের সময় দেখুন →</a>';
+  const prayerStyle = document.createElement("style");
+  prayerStyle.textContent = ".prayer-link{display:inline-block;margin-top:22px;padding:13px 20px;border-radius:13px;background:#07543d;color:#fff;text-decoration:none;font-weight:600;border:1px solid #07543d}.prayer-link:focus-visible{outline:3px solid #bd9850;outline-offset:3px}";
+  document.head.appendChild(prayerStyle);
+}
 if(key==="calendar"){
   $("status").textContent=language==="bn"?"আজকের ইসলামিক তারিখ":"Today’s Islamic Date";
   $("calendarArea").innerHTML='<div class="calendar-wrap"><div class="today-card"><div id="todayLabel">আজকের হিজরি তারিখ</div><div class="hijri" id="hijriToday">লোড হচ্ছে...</div><div class="greg" id="gregToday"></div></div><div class="calendar-controls"><button type="button" id="prevMonth" aria-label="Previous month">‹</button><div class="calendar-month" id="calendarMonth"></div><button type="button" id="nextMonth" aria-label="Next month">›</button></div><div class="calendar-grid" id="calendarWeekdays"></div><div class="calendar-grid" id="calendarDays"></div><div class="calendar-legend" id="calendarLegend">বড় সংখ্যা: ইংরেজি তারিখ · ছোট সংখ্যা: হিজরি তারিখ · বিন্দু: বিশেষ ইসলামি দিবস</div><h2 class="event-title" id="eventTitle">আসন্ন গুরুত্বপূর্ণ ইসলামি দিবস</h2><div class="event-list" id="eventList"></div><p class="calendar-note" id="calendarNote">তারিখগুলো বাংলাদেশে চাঁদ দেখার ওপর নির্ভরশীল। এখানে দেখানো ইংরেজি তারিখগুলো সম্ভাব্য; ইসলামিক ফাউন্ডেশন/জাতীয় চাঁদ দেখা কমিটির ঘোষণাই চূড়ান্ত।</p></div>';
