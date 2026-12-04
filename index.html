@@ -1318,13 +1318,20 @@ changeLanguage(currentLanguage);
       const bnDigits = value => String(value).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[Number(d)]);
       monthlyRows.innerHTML = json.data.map(day => {
         const t = day.timings;
-        const date = day.date?.gregorian?.day || "";
+        const gregorian = day.date?.gregorian || {};
+        const dayNumber = gregorian.day || "";
+        const monthNumber = Number(gregorian.month?.number || month);
+        const yearNumber = gregorian.year || year;
+        const banglaMonths = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+        const englishMonth = gregorian.month?.en || "";
         const vals = ["Fajr","Dhuhr","Asr","Maghrib","Isha"].map(k => {
           const raw = cleanTime(t[k]);
           const both = formatBoth(raw);
           return document.documentElement.lang === "en" ? both.english : both.bangla;
         });
-        const shownDate = document.documentElement.lang === "en" ? date : bnDigits(date);
+        const shownDate = document.documentElement.lang === "en"
+          ? String(dayNumber).padStart(2,"0") + " " + englishMonth + " " + yearNumber
+          : bnDigits(String(dayNumber).padStart(2,"0")) + " " + (banglaMonths[monthNumber-1] || "") + " " + bnDigits(yearNumber);
         return "<tr><td>" + shownDate + "</td>" + vals.map(v => "<td>" + v + "</td>").join("") + "</tr>";
       }).join("");
       monthlyStatus.textContent = notifyText("মাসিক সময়সূচি দেখানো হচ্ছে।","Monthly timetable is displayed.");
