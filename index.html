@@ -817,6 +817,10 @@ footer {background:#0b472d !important;color:#e9f4ec !important;border-top:1px so
 .prayer-time-card b {font-size:14px;color:#14583d}
 .prayer-time-card strong {font-size:15px;color:#0b5a37}
 .prayer-time-card span {font-size:11px;color:#687d70}
+.prayer-notify-controls {margin:16px 0 8px;text-align:center}
+.prayer-notify-btn {padding:11px 18px;border:0;border-radius:10px;background:#176344;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.prayer-notify-btn:disabled {opacity:.6;cursor:not-allowed}
+.prayer-notify-controls .prayer-source {margin-top:8px}
 .prayer-source,.prayer-error {font-size:11px;color:#738579;text-align:center;margin-top:12px}
 .prayer-error {color:#a33;min-height:18px}
 .prayer-rakats h3 {color:#14583d;font-size:19px;margin-bottom:12px}
@@ -904,6 +908,10 @@ footer{background:#073f2e!important}
   <div class="prayer-panel">
     <label for="prayerDistrict" data-bn="আপনার জেলা" data-en="Your district">আপনার জেলা</label>
     <select id="prayerDistrict"><option value="23.8103,90.4125">ঢাকা</option></select>
+    <div class="prayer-notify-controls">
+      <button id="prayerNotifyBtn" type="button" class="prayer-notify-btn" data-bn="🔔 নামাজের নোটিফিকেশন চালু করুন" data-en="🔔 Enable prayer notifications">🔔 নামাজের নোটিফিকেশন চালু করুন</button>
+      <p id="prayerNotifyStatus" class="prayer-source" role="status">নোটিফিকেশন পেতে অনুমতি দিন। ওয়েবসাইট খোলা থাকতে হবে।</p>
+    </div>
     <p id="prayerDate" class="prayer-date">সময়সূচি লোড হচ্ছে…</p>
     <div class="prayer-next">
       <span data-bn="পরবর্তী নামাজ" data-en="Next prayer">পরবর্তী নামাজ</span>
@@ -1063,6 +1071,75 @@ changeLanguage(currentLanguage);
   const grid = document.getElementById("prayerTimesGrid");
   const dateEl = document.getElementById("prayerDate");
   const errorEl = document.getElementById("prayerError");
+  const notifyBtn = document.getElementById("prayerNotifyBtn");
+  const notifyStatus = document.getElementById("prayerNotifyStatus");
+  let notifyTimer = null;
+  let notifyRegistration = null;
+  let notificationsEnabled = localStorage.getItem("ummahPrayerNotifications") === "on";
+  function notifyText(bn,en) { return document.documentElement.lang === "en" ? en : bn; }
+  async function registerPrayerWorker() {
+    if (!("serviceWorker" in navigator)) throw new Error("Service workers are not supported");
+    notifyRegistration = await navigator.serviceWorker.register("./sw.js");
+    return notifyRegistration;
+  }
+  function schedulePrayerNotification() {
+    clearTimeout(notifyTimer);
+    if (!notificationsEnabled || !todayTimes || !("Notification" in window) || Notification.permission !== "granted") return;
+    const order = ["Fajr","Dhuhr","Asr","Maghrib","Isha"];
+    const now = new Date();
+    let next = null;
+    for (const key of order) {
+      const at = makeDate(cleanTime(todayTimes[key]),0);
+      if (at > now) { next = {key,at}; break; }
+    }
+    if (!next) next = {key:"Fajr",at:makeDate(cleanTime(todayTimes.Fajr),1)};
+    notifyTimer = setTimeout(async () => {
+      try {
+        const reg = notifyRegistration || await registerPrayerWorker();
+        const prayerName = notifyText(names[next.key],englishNames[next.key]);
+        await reg.showNotification(notifyText("নামাজের সময় হয়েছে","Prayer time"), {
+          body: notifyText(prayerName + " নামাজের সময় হয়েছে।","It is time for " + prayerName + "."),
+          tag: "ummah-prayer-" + next.key
+        });
+      } catch (e) {
+        notifyStatus.textContent = notifyText("নোটিফিকেশন দেখানো যায়নি। Home Screen থেকে সাইটটি খুলে চেষ্টা করুন।","Could not show notification. Try opening the site from your Home Screen.");
+      }
+      schedulePrayerNotification();
+    },Math.max(1000,next.at.getTime()-now.getTime()));
+  }
+  async function enablePrayerNotifications() {
+    if (!("Notification" in window)) {
+      notifyStatus.textContent = notifyText("এই ব্রাউজারে নোটিফিকেশন সমর্থিত নয়।","Notifications are not supported in this browser.");
+      return;
+    }
+    if (Notification.permission === "denied") {
+      notifyStatus.textContent = notifyText("ব্রাউজার সেটিংস থেকে এই সাইটের Notification অনুমতি চালু করুন।","Allow notifications for this site in browser settings.");
+      return;
+    }
+    try {
+      await registerPrayerWorker();
+      const permission = Notification.permission === "granted" ? "granted" : await Notification.requestPermission();
+      if (permission !== "granted") {
+        notifyStatus.textContent = notifyText("নোটিফিকেশনের অনুমতি দেওয়া হয়নি।","Notification permission was not granted.");
+        return;
+      }
+      notificationsEnabled = true;
+      localStorage.setItem("ummahPrayerNotifications","on");
+      notifyBtn.textContent = notifyText("🔔 নোটিফিকেশন চালু আছে","🔔 Notifications enabled");
+      notifyStatus.textContent = notifyText("চালু হয়েছে। সময়মতো নোটিফিকেশন পেতে ওয়েবসাইট খোলা রাখুন।","Enabled. Keep the website open to receive reminders on time.");
+      schedulePrayerNotification();
+    } catch (e) {
+      notifyStatus.textContent = notifyText("চালু করা যায়নি। iPhone হলে ওয়েবসাইটটি Home Screen-এ যোগ করে সেখান থেকে খুলুন।","Could not enable. On iPhone, add this website to your Home Screen and open it from there.");
+    }
+  }
+  notifyBtn.addEventListener("click",enablePrayerNotifications);
+  if (notificationsEnabled && "Notification" in window && Notification.permission === "granted") {
+    registerPrayerWorker().then(() => {
+      notifyBtn.textContent = notifyText("🔔 নোটিফিকেশন চালু আছে","🔔 Notifications enabled");
+      notifyStatus.textContent = notifyText("চালু আছে। ওয়েবসাইট খোলা রাখুন।","Enabled. Keep the website open.");
+      schedulePrayerNotification();
+    }).catch(() => {});
+  }
   function cleanTime(v) { return String(v || "").split(" ")[0].slice(0,5); }
   function makeDate(hhmm, dayOffset) {
     const [h,m] = hhmm.split(":").map(Number);
@@ -1112,6 +1189,7 @@ changeLanguage(currentLanguage);
       const h = json.data.date?.hijri?.date || "";
       dateEl.textContent = (g ? "তারিখ: "+g : "") + (h ? "  ·  হিজরি: "+h : "");
       tick();
+      schedulePrayerNotification();
     } catch (e) {
       todayTimes = null;
       errorEl.textContent = "সময় লোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার জেলা নির্বাচন করুন।";
