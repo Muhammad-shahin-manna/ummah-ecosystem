@@ -1109,12 +1109,18 @@ changeLanguage(currentLanguage);
   }
   async function enablePrayerNotifications() {
     const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const isAndroid = /android/i.test(navigator.userAgent);
     const isHomeScreenApp = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
-    if (isIOS && !isHomeScreenApp) {
-      notifyStatus.textContent = notifyText(
-        "iPhone-এ নোটিফিকেশন পেতে আগে Share → Add to Home Screen করুন। তারপর Home Screen-এর Ummah Ecosystem আইকন থেকে খুলে আবার এই বাটনে চাপুন।",
-        "On iPhone, first tap Share → Add to Home Screen. Then open Ummah Ecosystem from its Home Screen icon and tap this button again."
-      );
+    if ((isIOS || isAndroid) && !isHomeScreenApp) {
+      notifyStatus.textContent = isIOS
+        ? notifyText(
+            "iPhone-এ নোটিফিকেশন পেতে আগে Share → Add to Home Screen করুন। তারপর Home Screen-এর Ummah Ecosystem আইকন থেকে খুলে আবার এই বাটনে চাপুন।",
+            "On iPhone, first tap Share → Add to Home Screen. Then open Ummah Ecosystem from its Home Screen icon and tap this button again."
+          )
+        : notifyText(
+            "Android-এ নোটিফিকেশনের জন্য Chrome-এর ⋮ মেনু থেকে Install app অথবা Add to Home screen নির্বাচন করুন। তারপর Home Screen-এর Ummah Ecosystem আইকন থেকে খুলে আবার এই বাটনে চাপুন।",
+            "On Android, open Chrome's ⋮ menu and choose Install app or Add to Home screen. Then open Ummah Ecosystem from its Home Screen icon and tap this button again."
+          );
       return;
     }
     if (!("Notification" in window)) {
