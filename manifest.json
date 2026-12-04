@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Ummah Ecosystem",
+  "short_name": "Ummah",
+  "description": "A bilingual Islamic digital ecosystem",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071b17",
+  "theme_color": "#071b17",
+  "icons": [
+    {
+      "src": "./icons/ummah-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
