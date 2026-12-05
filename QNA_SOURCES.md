@@ -411,3 +411,13 @@ The following sources were rechecked during the latest permission audit. None is
 - **Ummah Ecosystem decision:** Conditionally suitable for a separate academic research/reference section only. The journal publishes research articles and book reviews, not a general-purpose archive of practical mufti answers. Do not present its research as an individual fatwa or as a ruling issued by Ummah Ecosystem.
 - **Additional caution:** The journal's publication-fee information appears inconsistent across its policy pages; this does not change the stated reader reuse licence, but it is a reason to verify journal metadata and article provenance carefully.
 - **Checked:** 6 December 2026.
+
+
+## 49. Journal of Islamic Shariah and Research Applications (JISHRA) — CC BY 4.0 academic research only
+
+- **Journal page:** https://e-journal.iaialkhoziny.ac.id/jishra
+- The journal describes itself as a peer-reviewed scientific journal published by the Sharia Faculty of IAI Al-Khoziny, covering Islamic law and Islamic economics, including worship, family law, civil matters and Islamic finance.
+- Its Open Access and Licensing statement says that all published articles are under Creative Commons Attribution 4.0 International (CC BY 4.0), allowing access, sharing and citation with acknowledgement. CC BY 4.0 also permits adaptation and commercial reuse when its attribution, licence-link and change-notice conditions are followed.
+- **Verification limit:** The journal landing page is the policy evidence located in this review. Before reusing any particular paper, inspect its article page and PDF for the exact licence and any third-party images, tables, quotations or other exclusions. Do not assume the licence covers material credited to someone else.
+- **Ummah Ecosystem decision:** Conditionally suitable for a separate academic Islamic-law/research reference section only. It is not a practical fatwa Q&A archive and must not be presented as an individual mufti's ruling or as an Ummah Ecosystem fatwa.
+- **Checked:** 6 December 2026.
