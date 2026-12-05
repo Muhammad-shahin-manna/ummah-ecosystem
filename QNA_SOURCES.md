@@ -4,25 +4,31 @@ Last reviewed: 2026-12-05
 
 ## Project rule
 
-Ummah Ecosystem will publish third-party fatwas and scholar answers only when the right to republish them on this website is clear. Publicly readable, free-to-view, or shareable-by-link does not automatically mean permission to copy the full answer. Do not rewrite, translate, shorten, scrape, bulk-import, or commercially reuse a source unless the relevant rights holder has clearly allowed that use.
+Ummah Ecosystem will publish third-party fatwas and scholar answers only when the right to republish them on this website is clear. Publicly readable, free-to-view, or shareable-by-link does not automatically mean permission to copy the full answer.
 
-The project owner has explicitly chosen not to create original fatwa answers. If reuse permission is not clear, link to the original answer instead of copying it. Do not present an answer as an Ummah Ecosystem fatwa.
+The project owner has chosen not to create original fatwa answers. If reuse permission is not clear, link to the original answer instead of copying it. Do not present an answer as an Ummah Ecosystem fatwa.
+
+## Current result
+
+**No reviewed source is currently approved for copying a collection of answers into Ummah Ecosystem with possible future commercial use.** Do not import or reproduce any Q&A answers yet.
 
 ## Source review
 
-| Source | What its published terms/answer say | Status for copying into Ummah Ecosystem |
+| Source | What the published terms/permission say | Status |
 |---|---|---|
-| iFatwa.info (Islamic Online Madrasah / IOM) | A 16 April 2022 answer by Mufti Mujibur Rahman says answers may be promoted externally, subject to avoiding fitnah. This is a scholar's answer to a specific question; it is not a clear site-wide licence for bulk republication, translations, edits, or commercial use. | **Clarification required.** Do not bulk-copy or import. Ask IOM/site administration for written permission covering website republication, exact/edited use, translation, attribution, and any future commercial use. Until then, link to original pages only. |
-| Darul Fiqh | Its Terms of Use allow reading, quoting and linking for personal, educational and non-commercial purposes with attribution and without meaning-changing edits. Prior written permission is required for substantial republication or collections of answers on a website, translation, or commercial use. | **Written permission required** for the planned Q&A collection. Linking to individual answers is the safe current option. |
-| IslamQA.info | Its terms restrict content to personal/non-commercial use and prohibit redistribution, repurposing, or reproduction without prior consent. | **Do not copy** unless prior written permission is obtained. Linking to the original page is preferred. |
-| Masael24.com | Its Terms of Use prohibit copying/republication of full or substantial portions, including on another website or app, without prior permission; commercial use, translation, and edited/shortened reuse also require permission. | **Written permission required.** Until granted, link to original pages only. |
-| The Islamic Fatwa Council (fatwacouncil.org) | Its terms prohibit republishing, selling, reproducing, copying, or redistributing site material. | **Do not copy** unless explicit written permission is obtained. |
+| iFatwa.info (IOM) | A specific answer by Mufti Mujibur Rahman discusses promoting answers elsewhere, but it does not clearly grant a site-wide licence for copying answer text, translation, editing, bulk reuse, or future commercial use. | **Not approved for copying.** Ask IOM for written permission covering all intended uses. Linking to the original answer is okay. |
+| Askimam.org / IslamQA.org archive | A specific archived answer by Mufti Ebrahim Desai says articles on their websites may be used if acknowledged and not edited. However, Askimam's current disclaimer says its content is protected and use without permission is prohibited. The archive Fatwa Explorer says its full archive is republished with Askimam's permission, but its own terms invite readers to read, search, cite and link; that does not grant readers permission to republish the archive. | **Not approved yet.** Obtain current written confirmation directly from the rights holder for Ummah Ecosystem, especially for future commercial use. Do not copy based only on the older answer. |
+| Darul Fiqh | Reading, quoting and linking is allowed for personal, educational and non-commercial purposes with attribution and without meaning-changing edits. Prior written permission is required for substantial republication or collections of answers on a website, translation, or commercial use. | **Not approved for copying.** Link to original answers; request written permission for republication. |
+| IslamQA.info | Its terms restrict content to personal/non-commercial use and prohibit redistribution, repurposing, or reproduction without prior consent. | **Not approved for copying.** Link to original pages only unless prior written permission is obtained. |
+| Masael24.com | Its terms require prior permission for copying/republication of full or substantial portions, translation, edits, or commercial use. | **Not approved for copying.** Link to original pages only unless written permission is obtained. |
+| The Islamic Fatwa Council | Its terms prohibit republishing, selling, reproducing, copying, or redistributing site material unless permission is obtained. | **Not approved for copying.** Link to original pages only unless explicit permission is obtained. |
+| ILMHUB.org | Its own educational material is CC BY-NC-SA 4.0: attribution and ShareAlike are required, and commercial use is not allowed. The licence excludes third-party content such as translations and other datasets. It is not a general fatwa-answer archive. | **Not suitable for a service that may later be monetized.** Do not copy into monetized or potentially commercial sections. |
 
 ## Permission checklist
 
 Before adding any answer, record:
 
-1. Exact source page URL and the named scholar/author.
+1. Exact source page URL and named scholar/author.
 2. Who owns the copyright or controls reuse permission.
 3. Written permission or licence evidence, stored with the project records.
 4. Whether website republication is allowed.
@@ -33,19 +39,24 @@ Before adding any answer, record:
 
 ## Publication rules
 
-- No permission evidence = no copied answer.
+- No clear permission evidence = no copied answer.
 - A share button, public URL, free access, search-engine indexing, or a scholar's general encouragement to spread knowledge is not by itself proof of a website-wide republication licence.
 - Do not scrape or bulk-download Q&A archives.
 - Keep the original question's context and the scholar's name; do not detach a ruling from its question.
 - Do not alter or translate a fatwa unless the permission explicitly allows it.
 - If permission is limited to non-commercial use, do not use it in any area that may later carry ads, sponsorships, subscriptions, or other revenue unless the rights holder separately approves.
 - If the permission terms are unclear, link to the original page and request written clarification.
-- These are project-level rights checks, not legal advice. Recheck the terms before publication because website policies can change.
+- Recheck terms before publication because policies can change.
 
 ## Sources checked
 
-- iFatwa question asking whether its answers may be posted elsewhere: https://ifatwa.info/42345/
+- iFatwa answer: https://ifatwa.info/42345/
+- Askimam answer on reuse: https://islamqa.org/hanafi/askimam/18788/
+- Askimam disclaimer: https://askimam.co.za/disclaimer
+- Fatwa Explorer terms: https://fatwaexplorer.com/terms
+- Fatwa Explorer about and permission statement: https://fatwaexplorer.com/about
 - Darul Fiqh Terms of Use: https://darulfiqh.com/about/terms-of-use/
 - IslamQA.info Terms: https://islamqa.info/en/terms
 - Masael24 Terms of Use: https://www.masael24.com/terms
 - The Islamic Fatwa Council Terms: https://ar.fatwacouncil.org/terms-and-condition/
+- ILMHUB licence: https://www.ilmhub.org/licence/
