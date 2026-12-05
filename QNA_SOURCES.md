@@ -389,3 +389,12 @@ The following sources were rechecked during the latest permission audit. None is
 - **Important condition:** The ShareAlike requirement means a translated or adapted version must also be offered under CC BY-SA 4.0. Check each article for third-party material or a different article-specific notice before reuse.
 - **Ummah Ecosystem decision:** Conditionally suitable for a separate academic Islamic-studies research/reference section only. Do not present academic papers as practical fatwa answers or as rulings issued by Ummah Ecosystem.
 - **Checked:** 5 December 2026.
+
+
+## 47. Al-Wajih: The Journal of Islamic Studies — CC BY 4.0 academic research only
+
+- **Open-access/licensing policy:** https://jurnal.stit-buntetpesantren.ac.id/index.php/alwajih/openaccesspolicy
+- The journal's policy states that its articles are published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). It permits copying, distribution and reproduction in any medium, provided the original author and source are properly credited.
+- CC BY 4.0 also permits adaptations and commercial reuse, subject to attribution, a licence link and indication of changes. Verify the exact article page/PDF and any third-party material before reuse; material excluded from the article licence needs separate permission.
+- **Ummah Ecosystem decision:** Conditionally suitable for a separate academic Islamic education/research reference section only. This is not a practical fatwa Q&A archive licence and must not be represented as a mufti's answer or an Ummah Ecosystem ruling.
+- **Checked:** 6 December 2026.
