@@ -255,3 +255,30 @@ The following sources were rechecked during the latest permission audit. None is
 - Permission granted to an archive operator is project-specific unless the rights holder expressly grants onward/public reuse rights.
 - A platform's list of Quran, hadith or other data sources does not automatically license its editorial content or the source materials.
 - For now, use links to original pages and preserve clear source attribution; do not copy answer text without a material-specific open licence or written permission.
+
+
+## New discovery leads — 5 December 2026
+
+30. **Right Deen**
+   - Its FAQ describes a curated library of approved books, hadith, fatawa and recorded lectures, mainly from Dawat-e-Islami publications and Darul Ifta Ahle Sunnat. It says answers cite and link to the underlying sources and warns users to consult qualified scholars where needed.
+   - The FAQ does not grant Ummah Ecosystem rights to reproduce the platform's answers, source books, fatwas or recordings. No clear public licence for Bangla translation, editing or commercial reuse was identified in the reviewed FAQ.
+   - Discovery/research lead only; do not copy. Use citations to trace the original source and verify that source's own rights separately.
+   - FAQ: https://www.rightdeen.com/faq
+
+31. **Kawn Ad-Din**
+   - Its About page describes a searchable Islamic knowledge platform with Hanafi/Deobandi methodology, fatwas from named scholarly collections and contemporary dar al-iftas, and a facility to submit questions to a mufti.
+   - The About page does not state a public reuse licence for the platform's compiled fatwa records, translations, editorial work or database. No permission for republication, Bangla translation, editing or commercial use was established in this review.
+   - Scholarly discovery/linking lead only; not approved for copying. Check rights for each underlying book/fatwa separately.
+   - About: https://kawnaddin.com/about
+
+32. **AmalKit — directory of Q&A services**
+   - The directory lists 48 Q&A and fatwa services grouped by madhhab and provides useful discovery information about who answers, language, and whether a service accepts questions.
+   - This is a directory, not a fatwa archive licence. Its list does not grant permission to copy any listed institution's answers. Each original publisher's terms must be audited separately.
+   - Use only as a discovery index; do not copy directory descriptions or underlying fatwa content into Ummah Ecosystem without permission.
+   - Directory: https://amalkit.com/qa/sources
+
+### Decision from this review
+- Right Deen and Kawn Ad-Din may be useful for finding traceable scholarly references, but neither is approved as a content-republication source.
+- AmalKit is useful only to discover additional scholar-led Q&A services. It does not confer reuse rights.
+- No new source in this batch meets the project's requirement for explicit permission covering website/app republication, Bangla translation, editing and possible future commercial use.
+- Keep linking to original answers until a clear material-specific licence or written permission is confirmed.
