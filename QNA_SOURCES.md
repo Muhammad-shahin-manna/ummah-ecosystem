@@ -160,3 +160,32 @@ The following sources were rechecked during the latest permission audit. None is
 - A general scholarly statement about sharing, a public webpage, a free download, or permission granted to a separate archive does not automatically grant Ummah Ecosystem reuse rights.
 - Continue to request written permission that explicitly covers: website and app publication; Bangla translation; editing/shortening; attribution format; commercial and non-commercial use; and whether permission applies to the complete archive or only named answers.
 - Until permission is clear, provide a link to the original answer rather than copying its text.
+
+
+## Further source discovery — 5 December 2026
+
+17. **Islamic Internet Archives — permissions framework (not a fatwa Q&A source)**
+   - The archive labels each work as public domain, published with written permission, or linked to a free copy. It states that translations have separate copyright and are hosted only when public domain or used with permission.
+   - This is a useful model for how Ummah Ecosystem should record provenance and rights status. It does not itself grant Ummah Ecosystem permission to copy any archive item, and it is not an approved source of fatwa answers.
+   - Permission policy: https://islamicarchives.org/permissions/
+
+18. **IOM / iFatwa — copyright-related answer**
+   - A published answer on iFatwa discusses copying educational question-answer material and distinguishes exact copying from rewriting in one's own words. This is a scholar's answer to a specific question, not a licence from the website or rights holder for Ummah Ecosystem to reproduce iFatwa's own archive.
+   - Do not treat this answer as blanket republication permission. Link to the original or request written permission from the relevant rights holder.
+   - Answer: https://ifatwa.info/80578/
+
+19. **IslamQA.info — old individual answer vs current site terms**
+   - An old answer discusses sharing certain freely available clips, subject to the copyright status and conditions stated by the source. It does not grant general permission to reproduce the IslamQA.info fatwa archive.
+   - Current site terms remain controlling for use of IslamQA.info's own content; no archive copying approved.
+   - Example answer: https://islamqa.info/en/answers/174427/
+   - Current terms: https://islamqa.info/en/terms
+
+20. **IslamQA.org / Mahmoodiyah — old answer indexed from a site that no longer exists**
+   - A 2005 answer says exact articles from freely accessible websites may be printed with references in the scenario described. The original Jameah Mahmoodiyah website is no longer available, and this old answer does not establish current permission from the present rights holder for web/app republication, translation, editing, collections or commercial use.
+   - Permission lead only; not approved.
+   - Indexed answer: https://islamqa.org/hanafi/mahmoodiyah/53960/can-i-do-this/
+
+### New decision
+- No new fatwa/Q&A archive has been verified as granting Ummah Ecosystem the full rights needed for republication, Bangla translation, editing and possible future commercial use.
+- Islamic Internet Archives is a useful permissions/provenance model, not a fatwa source or reuse licence for our project.
+- Continue to link to original answers unless written permission or a clear licence from the actual rights holder covers the intended use.
