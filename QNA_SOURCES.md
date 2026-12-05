@@ -448,3 +448,13 @@ The following sources were rechecked during the latest permission audit. None is
 - **Verification limit:** The terms page was discoverable in search, but could not be opened for a fuller review in this check. No separate open licence or permission for third-party republication, Bangla translation, editing, answer collections or commercial reuse was verified.
 - **Ummah Ecosystem decision:** Not approved for copying, hosting, translation, editing or commercial reuse. Until direct written permission or a clear licence is verified, link to the original page only.
 - **Checked:** 6 December 2026.
+
+
+## 53. Jamia Mahmoodia Dar-ul-Ifta — approved public fatwa archive, but no republication licence verified
+
+- **Dar-ul-Ifta archive:** https://jamiamahmoodia.com/dar-ul-ifta/?jm_lang=en
+- **Terms & Conditions:** https://jamiamahmoodia.com/terms-conditions/
+- The current Dar-ul-Ifta page describes a scholarly workflow: answers are eligible for public release only after research and approval by an authorized Mufti. The archive page currently displays no matching approved fatwa entries in its featured collection.
+- The site's Terms & Conditions say Dar-ul-Ifta answers may not be altered or represented outside their stated context. The page does not grant a clear licence for copying full answers, systematic republication, Bangla translation, adaptation, or commercial use.
+- **Ummah Ecosystem decision:** The archive may be useful for reading and linking to individually approved public fatwas. It is **not approved** for copying or importing answers into Ummah Ecosystem unless Jamia Mahmoodia gives explicit written permission covering the intended use.
+- **Checked:** 6 December 2026.
