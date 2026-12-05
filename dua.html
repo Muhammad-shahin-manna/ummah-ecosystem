@@ -477,6 +477,20 @@ if(key==="dua"){
         return values.filter(Boolean).join(" ").toLocaleLowerCase().includes(q);
       });
     }
+    // Keep only the first supplication for each purpose/chapter by default.
+    // Search results remain able to find another entry within that same chapter.
+    if(!searchTerm){
+      const seenPurposes=new Set();
+      entries=entries.filter(entry=>{
+        if(seenPurposes.has(entry.chapterId))return false;
+        const hasDua=entrySteps(entry).some(variation=>(variation.steps||[]).some(step=>
+          step.type==="recitation"&&(step.items||[]).some(item=>item.dua&&item.dua.arabic)
+        ));
+        if(!hasDua)return false;
+        seenPurposes.add(entry.chapterId);
+        return true;
+      });
+    }
     const list=entries.flatMap(renderDuaEntry);
     $("duaList").innerHTML=list.length?list.join(""):'<div class="dua-empty">এই অনুসন্ধানে কোনো দোয়া পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>';
     $("duaResultCount").textContent="দোয়া: "+list.length;
