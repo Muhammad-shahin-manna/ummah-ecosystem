@@ -189,3 +189,37 @@ The following sources were rechecked during the latest permission audit. None is
 - No new fatwa/Q&A archive has been verified as granting Ummah Ecosystem the full rights needed for republication, Bangla translation, editing and possible future commercial use.
 - Islamic Internet Archives is a useful permissions/provenance model, not a fatwa source or reuse licence for our project.
 - Continue to link to original answers unless written permission or a clear licence from the actual rights holder covers the intended use.
+
+
+## Pre-licensed source search — 5 December 2026
+
+21. **Journal of Contemporary Islamic Law (UKM)**
+   - The journal's articles are licensed CC BY-NC 4.0. This allows copying, redistribution and adaptation with attribution for non-commercial purposes, but not commercial reuse or commercial translation/adaptation without additional permission.
+   - Not suitable for Ummah Ecosystem's possible future commercial use. Also, journal articles are academic research, not a general archive of practical mufti Q&A.
+   - Licence: https://www.ukm.my/jcil/licencing-terms/
+
+22. **Al-Tafaqquh: Journal of Islamic Law**
+   - Published material is available under a non-commercial Creative Commons licence with attribution and ShareAlike conditions. Translation and adaptation are allowed only within those licence conditions.
+   - Not suitable for possible future commercial reuse. Treat individual article and third-party material notices as controlling.
+   - Rights page: https://jurnal.fai.umi.ac.id/index.php/tafaqquh/en/about/privacy
+
+23. **OpenDua**
+   - Its own editorial English translation, transliteration, metadata and dataset structure are CC BY 4.0, permitting commercial reuse with the specified attribution. The underlying Quranic, hadith and supplication texts are explicitly excluded from the licence; OpenDua grants no rights in those underlying texts.
+   - This is a potential source for the Dua & Dhikr service's licensed editorial/data layer only, after checking each field and its underlying text/translation rights. It is not a fatwa/Q&A source and must not be listed as one.
+   - Licence: https://opendua.org/licence/data
+
+24. **AuthIslam**
+   - The site describes its answers as source-grounded and free/non-commercial, and identifies its Quran and hadith sources. No clear public licence granting third-party republication, Bangla translation, editing or commercial use was found in the reviewed page.
+   - Not approved for copying. Link to the original only unless a clear licence from the rights holder is found.
+   - Site: https://authislam.org/
+
+25. **Al-Islam — source and reuse guidance**
+   - The site explains that content and translations remain with their rights holders and that attribution alone is not an open licence. Reuse requires documented open-licence terms or permission for the particular material.
+   - Useful as a rights-verification practice, not a general licence for Ummah Ecosystem and not a blanket approval to copy its materials.
+   - Sources and rights guidance: https://al-islam.com/en/sources
+
+### Result of this search
+- No newly reviewed general-purpose fatwa/Q&A archive is approved for copying, translation, editing and future commercial use.
+- The two journal licences above are non-commercial and therefore excluded from the project's intended reuse pool.
+- OpenDua's CC BY 4.0 grant applies only to the expressly listed OpenDua-created editorial/data components, not the underlying religious texts or third-party translations. Keep this separate from the Q&A/fatwa source register.
+- Continue using original-page links for third-party fatwas unless a material-specific licence or written permission covers all intended uses.
