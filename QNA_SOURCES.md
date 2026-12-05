@@ -369,3 +369,13 @@ The following sources were rechecked during the latest permission audit. None is
 - **Rights boundary:** This is an academic journal licence, not a general licence for unrelated fatwa websites or third-party material included in an article. Check the exact article page, author/source credit, third-party figures/tables, and any article-specific exception before reuse.
 - **Ummah Ecosystem decision:** **Conditionally suitable for a separate Islamic research/reference section only.** Do not present research papers as practical fatwa answers, and do not imply that the journal has endorsed Ummah Ecosystem. For translations/adaptations, retain attribution, link the CC BY 4.0 licence, and clearly mark changes.
 - **Source:** Journal licensing policy (checked 5 December 2026): https://iil.geminilittera.com/index.php/iil/licensingpolicy
+
+
+## 45. Jurnal Kajian Islam (Islamic Studies Journal) — CC BY 4.0 academic research only
+
+- **Open-access/licensing policy:** https://journals.balaipublikasi.id/index.php/jki/policy/openAccessPolicy
+- **Copyright notice:** https://journals.balaipublikasi.id/index.php/jki/policy/copyrightNotice
+- The journal states that its published articles are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). The policy expressly permits copying, redistribution, adaptation and commercial reuse with appropriate author/source credit, a link to the licence, and an indication of changes.
+- Third-party material excluded from an article's licence may require separate permission. Check the individual article page and PDF before reuse.
+- **Ummah Ecosystem decision:** Conditionally suitable for a separate academic Islamic-studies research/reference section. It is not a practical fatwa Q&A permission and must not be presented as an individual mufti's answer. Do not imply endorsement by the authors or journal.
+- **Checked:** 5 December 2026.
