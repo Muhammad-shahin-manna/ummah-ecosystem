@@ -75,6 +75,15 @@ The request should ask separately about:
 
 Do not treat silence, an informal verbal statement, or permission to share links as permission to copy. Store the written reply and the exact terms before publishing anything. The project owner must send the request from an account they control; no email or message has been sent by the assistant.
 
+## New findings from this review
+
+| Source | Evidence found | Status |
+|---|---|---|
+| Islamweb | One individual answer says copying a fatwa unchanged with attribution and a link to the original may be acceptable. However, this is an answer about religious permissibility, not a clear copyright licence issued by the rights holder to Ummah Ecosystem. The site's copyright terms still need to be checked directly. | **Not approved for copying.** Obtain explicit written permission/licence from the rights holder covering website republication, Bangla translation and future commercial use. |
+| IslamQA.info / older IslamQA.com correspondence | A 2013 email reply reproduced in an academic thesis says permission was granted to take material if attributed and reproduced faithfully without alteration. Current IslamQA.info terms, however, restrict use and prohibit commercial exploitation and repurposing without prior consent. | **Not approved for copying.** The old correspondence is not a current general licence for Ummah Ecosystem and conflicts with current site terms. Request fresh written permission. |
+| Islamic Internet Archives | Its permissions policy labels works individually as public domain, published with written permission, or link-only. It is a non-commercial archive, not a general fatwa Q&A service. | **Potential source for individual public-domain works only**, after checking the exact work's status and the separate copyright of any translation. Not an approved source for fatwa answers. |
+| Islam Insights | Its reuse policy welcomes links but requires written permission for republication of complete original articles, translation, or adaptation unless a separate licence applies. | **Not approved for copying** absent a separate licence or written permission. Linking is allowed. |
+
 ## Permission checklist
 
 Before adding any answer, record:
