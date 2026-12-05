@@ -405,7 +405,7 @@ if(key==="dua"){
     try{
       const pages=await Promise.all([1,2,3,4].map(page=>fetch("https://dua-api.hisnul.workers.dev/api/books/1/duas?page="+page+"&limit=100").then(res=>{if(!res.ok)throw new Error("Bengali source unavailable");return res.json();})));
       pages.forEach(payload=>(payload.data||[]).forEach(dua=>(dua.segments||[]).forEach(segment=>{
-        if(segment.arabic&&segment.translations)duaBangla.set(normalizeArabic(segment.arabic),segment.translations);
+        if(segment.arabic&&(segment.translations||segment.transliteration))duaBangla.set(normalizeArabic(segment.arabic),{meaning:segment.translations||"",pronunciation:segment.transliteration||""});
       })));
       if(duaCatalogue)drawDuaList();
     }catch(error){console.warn("Bengali dua translations could not be loaded",error);}
@@ -432,8 +432,9 @@ if(key==="dua"){
             const d=item.dua;if(!d)return;
             body+='<div class="dua-ar" lang="ar" dir="rtl">'+safeText(d.arabic)+'</div>';
             
-            const bnMeaning=duaBangla.get(normalizeArabic(d.arabic));
-            if(bnMeaning)body+='<div class="dua-label">বাংলা অর্থ</div><div class="dua-meaning">'+safeText(bnMeaning)+'</div>';
+            const bnData=duaBangla.get(normalizeArabic(d.arabic));
+            if(bnData?.pronunciation)body+='<div class="dua-label">বাংলা উচ্চারণ</div><div class="dua-translit">'+safeText(bnData.pronunciation)+'</div>';
+            if(bnData?.meaning)body+='<div class="dua-label">বাংলা অর্থ</div><div class="dua-meaning">'+safeText(bnData.meaning)+'</div>';
           });
         }
       });
