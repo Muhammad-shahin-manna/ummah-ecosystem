@@ -430,3 +430,12 @@ The following sources were rechecked during the latest permission audit. None is
 - **Rights limitations:** This is a historical email reproduced second-hand in a thesis, not a current licence page or a permission issued directly to Ummah Ecosystem. It does not clearly establish the present rights holder's authority, permission for Bangla translation/adaptation, or commercial use. Its no-alteration condition conflicts with translation or editing.
 - **Ummah Ecosystem decision:** **Not approved for copying, translation, editing, collections or commercial reuse.** At most, treat this as a lead for possible future direct confirmation from the current rights holder. Until then, link to the original answer only.
 - **Checked:** 6 December 2026.
+
+
+## 51. Abu Khadeejah / Salafi Publications — limited sharing and precise translation only (not approved for website republication)
+
+- **Fair-use terms (site/PDF):** https://abukhadeejah.com/wp-content/uploads/2019/05/WEB-Complete-Book-Simple-Umrah-and-Supplications-2023-v9.1.pdf
+- The published terms say articles and PDFs may be shared, forwarded, translated precisely into other languages, used in classes/sermons, printed and freely distributed, subject to conditions.
+- **Restrictions:** PDFs/articles may not be sold; no changes may be made without prior consent; articles/PDFs may not be copied and uploaded to another website without permission. Short extracts may be used with precise attribution and reference to the author and original page.
+- **Ummah Ecosystem decision:** Not approved for full-answer copying, hosting, adaptation or commercial use on our website. The permission to translate is expressly limited by the no-alteration rule and does not override the separate prohibition on uploading to another website. Link to the original material; short attributed quotations only within the stated terms.
+- **Checked:** 6 December 2026.
