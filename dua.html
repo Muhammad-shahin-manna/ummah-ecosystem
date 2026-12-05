@@ -157,8 +157,7 @@ history:{icon:"🏛",bn:"ইসলামের ইতিহাস",en:"Islamic H
 const key="dua";
 const item=services[key]||services.hadith;let language="bn";
 const $=id=>document.getElementById(id);
-function render(){ $("icon").textContent=item.icon;$("title").textContent=language==="bn"?item.bn:item.en;$("desc").textContent=language==="bn"?item.db:item.de;$("status").textContent=key==="tasbih"?(language==="bn"?"যিকির গণনা করুন":"Count Dhikr"):key==="prayer"?(language==="bn"?"আজকের নামাজের সময় দেখুন":"View today’s prayer times"):key==="dua"?(language==="bn"?"দোয়া ও যিকির পড়ুন":"Explore Duas & Dhikr"):(language==="bn"?"শীঘ্রই আসছে":"Coming Soon");$("back").textContent=language==="bn"?"← হোমে ফিরে যান":"← Back to Home";$("lang").textContent=language==="bn"?"English":"বাংলা";}
-$("lang").addEventListener("click",()=>{language=language==="bn"?"en":"bn";render();});
+function render(){ $("icon").textContent=item.icon;$("title").textContent=item.bn;$("desc").textContent=item.db;$("status").textContent=key==="tasbih"?"যিকির গণনা করুন":key==="prayer"?"আজকের নামাজের সময় দেখুন":key==="dua"?"দোয়া ও যিকির পড়ুন":"শীঘ্রই আসছে";$("back").textContent="← হোমে ফিরে যান";}
 render();
 if(key==="prayer"){
   $("tasbihArea").innerHTML = '<a id="prayerLink" class="prayer-link" href="index.html#prayer-dashboard">আজকের নামাজের সময় দেখুন →</a>';
@@ -401,16 +400,20 @@ if(key==="dua"){
   let duaCatalogue=null,selectedChapter="",searchTerm="";
   const duaBangla=new Map();
   const normalizeArabic=value=>String(value||"").normalize("NFD").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED]/g,"").replace(/\s+/g," ").trim();
-  async function loadBanglaDuas(){
+  async function loadBanglaDuas(chapterNumber){
     try{
-      const pages=await Promise.all([1,2,3,4].map(page=>fetch("https://dua-api.hisnul.workers.dev/api/books/1/duas?page="+page+"&limit=100").then(res=>{if(!res.ok)throw new Error("Bengali source unavailable");return res.json();})));
-      pages.forEach(payload=>(payload.data||[]).forEach(dua=>(dua.segments||[]).forEach(segment=>{
+      const url=chapterNumber
+        ?"https://dua-api.hisnul.workers.dev/api/books/1/chapters/"+chapterNumber+"/duas"
+        :"https://dua-api.hisnul.workers.dev/api/books/1/chapters/1/duas";
+      const response=await fetch(url);
+      if(!response.ok)throw new Error("Bengali dua source unavailable");
+      const payload=await response.json();
+      (payload.data||[]).forEach(dua=>(dua.segments||[]).forEach(segment=>{
         if(segment.arabic&&(segment.translations||segment.transliteration))duaBangla.set(normalizeArabic(segment.arabic),{meaning:segment.translations||"",pronunciation:segment.transliteration||""});
-      })));
+      }));
       if(duaCatalogue)drawDuaList();
-    }catch(error){console.warn("Bengali dua translations could not be loaded",error);}
+    }catch(error){console.warn("Bengali dua pronunciation/meaning unavailable",error);}
   }
-  loadBanglaDuas();
   const excludedChapters=new Set(["chapter-000081"]);
   function entrySteps(entry){
     if(Array.isArray(entry.variations)) return entry.variations;
@@ -469,7 +472,7 @@ if(key==="dua"){
     $("duaChapter").value=selectedChapter;
   }
   $("duaSearch").addEventListener("input",e=>{searchTerm=e.target.value.trim();drawDuaList();});
-  $("duaChapter").addEventListener("change",e=>{selectedChapter=e.target.value;drawDuaList();});
+  $("duaChapter").addEventListener("change",e=>{selectedChapter=e.target.value;drawDuaList();const chapter=chapters.find(ch=>ch.id===selectedChapter);loadBanglaDuas(chapter?.number||1);});
 
   fetch(catalogueUrl).then(res=>{if(!res.ok)throw new Error("Catalogue unavailable");return res.json();}).then(data=>{
     if(!data||!Array.isArray(data.chapters)||!Array.isArray(data.entries))throw new Error("Invalid catalogue");
@@ -479,6 +482,7 @@ if(key==="dua"){
     selectedChapter="chapter-000001";
     $("duaChapter").value=selectedChapter;
     drawDuaList();
+    loadBanglaDuas(1);
   }).catch(()=>{
     $("duaList").innerHTML='<div class="dua-empty">দোয়া ও যিকিরের তালিকা লোড করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।<br><a href="https://opendua.org/" target="_blank" rel="noopener noreferrer">OpenDua-তে সংগ্রহটি দেখুন</a></div>';
     $("duaCount").textContent=language==="bn"?"তথ্য পাওয়া যায়নি":"Catalogue unavailable";
