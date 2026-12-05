@@ -37,6 +37,17 @@ These journals provide potentially reusable scholarly research under stated Crea
 | Nurul Ummah: Jurnal Studi Islam | Its policy says articles are CC BY 4.0 unless otherwise stated, allowing commercial adaptation with attribution. | **Potential research/reference source only.** Check each article's licence and third-party content; not a Q&A archive. |
 | AHKAM: Jurnal Ilmu Syariah | Its policy says articles are CC BY-SA 4.0, allowing commercial adaptation with attribution and requiring adaptations to use the same licence. | **Potential research/reference source only.** ShareAlike applies to adaptations; not a direct fatwa Q&A archive. |
 
+## Newly reviewed: fatwa-focused open-access research
+
+| Source | Licence evidence | Status |
+|---|---|---|
+| Journal of Fatwa Management and Research (USIM) — individual research articles | Individual article pages and PDFs display CC BY 4.0. For example, a 2026 article PDF states that reuse and adaptation, including commercial use, are permitted with author/source credit, licence link and notice of changes. Older article pages also state CC BY 4.0 unless otherwise indicated. | **Approved only for the specific article(s) whose own page/PDF shows CC BY 4.0.** These are academic research articles about fatwa, not a general archive of individual mufti answers. Check third-party content and exact article licence each time. Do not convert research discussion into a fatwa answer. |
+
+## Additional source findings
+
+- IslamQA.info's current terms explicitly restrict its site content to personal/non-commercial use and prohibit redistribution or repurposing without prior consent. Do not copy answers based on general sharing language from an individual fatwa. Link to original pages instead.
+- As-Sunnah Dawah & Research Institute and Jamia Mahmoodia have searchable/published fatwa archives with answers reviewed by their research or scholarly boards, but the pages located do not themselves provide a clear reuse licence. They are **permission-request leads only**, not approved copying sources. Ask each institution for written permission covering full website republication, Bangla translation/editing, and possible future commercial use.
+
 ## Permission checklist
 
 Before adding any answer, record:
