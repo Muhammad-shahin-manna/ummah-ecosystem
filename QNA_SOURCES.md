@@ -330,3 +330,33 @@ The following sources were rechecked during the latest permission audit. None is
 - The USIM, Taiz, Wah Academia and Parewa Saraq findings are **article-specific academic research licences**, not licences for the journals' entire content archives or the underlying fatwas discussed in those articles.
 - Academic CC BY 4.0 material may be assessed separately for a research/reference section; it must not be presented as a newly issued fatwa or as an answer authored by Ummah Ecosystem.
 - Public archive access, PDF buttons, share buttons, source lists and a platform's own permission to archive material do not create onward reuse rights for Ummah Ecosystem.
+
+
+## Rights re-check — current terms reviewed 5 December 2026
+
+40. **IslamQA.info — current Terms of Use rechecked**
+   - The terms restrict the site's own content to personal, non-commercial use and state that downloaded content may not be reproduced, edited, retransmitted or repurposed without prior consent.
+   - The terms separately discuss user-generated content. That does not grant the public a general licence to reproduce the site's own fatwa archive; the public's use of UGC is also limited to personal, non-commercial viewing and prohibits editing.
+   - Not approved for Ummah Ecosystem copying, translation, editing or commercial reuse without permission from the actual rights holder.
+   - Terms: https://islamqa.info/en/terms
+
+41. **Darul Fiqh — updated Terms of Use rechecked**
+   - Terms updated 16 October 2026 permit personal, educational and non-commercial reading, sharing, quoting and linking with attribution and a link to the original. They require prior written permission for substantial republication or collections of answers in a website, app, database or other publication, whether paid or free.
+   - Not approved for systematic copying. A small quote within the stated terms is not the same as permission to republish a collection or translate/edit answers.
+   - Terms: https://darulfiqh.com/about/terms-of-use/
+
+42. **Fatwa Explorer — archive-specific permission clarified**
+   - The terms say Askimam.org rulings are republished in the archive with Askimam's permission; they remain the work and copyright of the issuing scholars/Askimam.org. Users may read, search, quote and link, with attribution and a link to the source.
+   - This is permission for Fatwa Explorer to host the archive, not an open licence or onward permission for Ummah Ecosystem to copy the rulings, translate them, modify them or build a competing collection.
+   - Not approved for copying; link to the original Askimam record.
+   - Terms: https://fatwaexplorer.com/terms
+
+43. **Islamic Internet Archives — rights-status model rechecked**
+   - Each work is labelled as public domain, published with permission, or linked to a free copy. The archive explicitly notes that translations have separate copyright and are hosted only if public domain or permission is obtained.
+   - This is a useful model for our own rights register. It does not grant Ummah Ecosystem rights in works hosted by that archive, and the archive is non-commercial.
+   - Do not copy unless the individual work's rights status and scope independently allow the intended use.
+   - Permissions: https://islamicarchives.org/permissions/
+
+### Rights conclusion
+- This re-check confirms that none of the four sources grants Ummah Ecosystem a blanket right to copy, translate, edit, compile or commercially reuse its fatwa archive.
+- Continue linking to original answers. For any future item considered for republication, record the exact rights holder, the specific item, the licence/permission URL or document, permitted translations/adaptations, commercial status, attribution requirements and any exclusions before publishing.
