@@ -394,7 +394,7 @@ $("reset").addEventListener("click",()=>{stage=0;count=0;draw();});draw();
 
 if(key==="dua"){
   $("status").textContent=language==="bn"?"দোয়া ও যিকির পড়ুন":"Explore Duas & Dhikr";
-  $("duaArea").innerHTML='<div class="dua-app"><div class="dua-hero"><div class="dua-kicker">উম্মাহ ইকোসিস্টেম · দোয়া ও যিকির</div><h2 id="duaHeroTitle">দোয়া ও যিকিরের সংগ্রহ</h2><p id="duaHeroText">দৈনন্দিন জীবনের প্রয়োজনীয় দোয়া ও যিকির অধ্যায়ভিত্তিকভাবে পড়ুন। আরবি পাঠ ও বাংলা অর্থ একসঙ্গে পড়ুন।</p><span class="dua-count" id="duaCount">লোড হচ্ছে…</span></div><div class="dua-controls"><input class="dua-search" id="duaSearch" type="search" placeholder="দোয়া বা অধ্যায় খুঁজুন…"><select class="dua-chapter" id="duaChapter"><option value="">অধ্যায় নির্বাচন করুন</option></select></div><div class="dua-toolbar"><span class="dua-result-count" id="duaResultCount"></span><span class="dua-result-count" id="duaSourceShort">হিসনুল মুসলিম সংকলন</span></div><div class="dua-list" id="duaList"><div class="dua-empty">দোয়া ও যিকিরের তথ্য লোড হচ্ছে…</div></div><div class="dua-credit"><strong>তথ্যসূত্র ও লাইসেন্স</strong><br><span id="duaCreditText">OpenDua সংস্করণ ০.০.৪ তথ্যভান্ডার, ইহসান ল্যাবস (হিউম্যান ডেভেলপমেন্ট ফান্ড)। সাঈদ ইবনে আলী ইবনে ওয়াহফ আল-কাহতানির ‘হিসনুল মুসলিম’ অবলম্বনে। সম্পাদিত উপাদান, তথ্যভান্ডারের বিন্যাস ও মুহাম্মদ জুমার তিলাওয়াত CC BY 4.0 লাইসেন্সের অধীনে। মূল ধর্মীয় পাঠের মালিকানা OpenDua দাবি করে না।</span><br><a href="https://opendua.org/" target="_blank" rel="noopener noreferrer" >উৎস</a> · <a href="https://opendua.org/licence/data" target="_blank" rel="noopener noreferrer" >ব্যবহারের লাইসেন্স</a> · <a href="https://github.com/ThelightHub/dua-api" target="_blank" rel="noopener noreferrer" >বাংলা অনুবাদের উৎস</a><br><span id="duaCaution">বাংলা অর্থ আলাদা দোয়া-তথ্যভান্ডার থেকে আরবি পাঠ মিলিয়ে দেখানো হয়। নির্ভরযোগ্য বাংলা অনুবাদ না মিললে অর্থ দেখানো হবে না।</span></div></div>';
+  $("duaArea").innerHTML='<div class="dua-app"><div class="dua-hero"><div class="dua-kicker">উম্মাহ ইকোসিস্টেম · দোয়া ও যিকির</div><h2 id="duaHeroTitle">দোয়া ও যিকিরের সংগ্রহ</h2><p id="duaHeroText">বাছাই করা প্রয়োজনীয় দৈনন্দিন দোয়া। আরবি, বাংলা উচ্চারণ, অর্থ ও তিলাওয়াত শুনুন।</p><span class="dua-count" id="duaCount">লোড হচ্ছে…</span></div><div class="dua-controls"><input class="dua-search" id="duaSearch" type="search" placeholder="দোয়া বা অধ্যায় খুঁজুন…"><select class="dua-chapter" id="duaChapter"><option value="">অধ্যায় নির্বাচন করুন</option></select></div><div class="dua-toolbar"><span class="dua-result-count" id="duaResultCount"></span><span class="dua-result-count" id="duaSourceShort">হিসনুল মুসলিম সংকলন</span></div><div class="dua-list" id="duaList"><div class="dua-empty">দোয়া ও যিকিরের তথ্য লোড হচ্ছে…</div></div><div class="dua-credit"><strong>তথ্যসূত্র ও লাইসেন্স</strong><br><span id="duaCreditText">OpenDua সংস্করণ ০.০.৪ তথ্যভান্ডার, ইহসান ল্যাবস (হিউম্যান ডেভেলপমেন্ট ফান্ড)। সাঈদ ইবনে আলী ইবনে ওয়াহফ আল-কাহতানির ‘হিসনুল মুসলিম’ অবলম্বনে। সম্পাদিত উপাদান, তথ্যভান্ডারের বিন্যাস ও মুহাম্মদ জুমার তিলাওয়াত CC BY 4.0 লাইসেন্সের অধীনে। মূল ধর্মীয় পাঠের মালিকানা OpenDua দাবি করে না।</span><br><a href="https://opendua.org/" target="_blank" rel="noopener noreferrer" >উৎস</a> · <a href="https://opendua.org/licence/data" target="_blank" rel="noopener noreferrer" >ব্যবহারের লাইসেন্স</a> · <a href="https://github.com/ThelightHub/dua-api" target="_blank" rel="noopener noreferrer" >বাংলা অনুবাদের উৎস</a><br><span id="duaCaution">অডিও: মুহাম্মদ জুমাহ-এর তিলাওয়াত। লাইসেন্স: CC BY 4.0।</span></div></div>';
   const catalogueUrl="https://opendua.org/v0.0.4/catalogue.json";
   const safeText=value=>String(value??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   let duaCatalogue=null,selectedChapter="",searchTerm="";
@@ -414,6 +414,7 @@ if(key==="dua"){
       if(duaCatalogue)drawDuaList();
     }catch(error){console.warn("Bengali dua pronunciation/meaning unavailable",error);}
   }
+  const selectedChapterNumbers=new Set([1,6,7,8,9,10,11,13,15,25,27,28,34,69,70]);
   const excludedChapters=new Set(["chapter-000081"]);
   function entrySteps(entry){
     if(Array.isArray(entry.variations)) return entry.variations;
@@ -439,6 +440,9 @@ if(key==="dua"){
           body+='<div class="dua-instruction">'+(step.text?safeText(step.text):"")+(step.arabic?'<div class="dua-ar" style="font-size:20px;margin:3px 0">'+safeText(step.arabic)+'</div>':"")+'</div>';
         }
         if(step.type==="recitation"){
+          (step.recordings||[]).forEach(recording=>{
+            if(recording.url)body+='<div class="dua-label">আরবি অডিও · মুহাম্মদ জুমাহ</div><audio controls preload="none" style="width:100%;height:42px" src="'+safeText(recording.url)+'">আপনার ব্রাউজারে অডিও চালানো যাচ্ছে না।</audio>';
+          });
           (step.items||[]).forEach(item=>{
             const d=item.dua;if(!d)return;
             body+='<div class="dua-ar" lang="ar" dir="rtl">'+safeText(d.arabic)+'</div>';
@@ -451,12 +455,12 @@ if(key==="dua"){
     });
     if(!body) return "";
     const purpose=chapterName(entry);
-    return '<article class="dua-card"><div class="dua-card-head"><div class="dua-card-title">'+safeText(purpose)+'</div><div class="dua-ref">হিসনুল মুসলিম</div></div><div class="dua-instruction"><strong>কখন/কেন পড়বেন:</strong> '+safeText(purpose)+'</div>'+body+'</article>';
+    return '<article class="dua-card"><div class="dua-card-head"><div class="dua-card-title">'+safeText(purpose)+'</div><div class="dua-ref">হিসনুল মুসলিম</div></div><div class="dua-instruction"><strong>কিসের দোয়া:</strong> '+safeText(purpose)+'</div>'+body+'</article>';
   }
   function drawDuaList(){
     if(!duaCatalogue)return;
     const chapters=duaCatalogue.chapters||[];
-    let entries=(duaCatalogue.entries||[]).filter(e=>!excludedChapters.has(e.chapterId));
+    let entries=(duaCatalogue.entries||[]).filter(e=>!excludedChapters.has(e.chapterId)&&selectedChapterNumbers.has((chapters.find(ch=>ch.id===e.chapterId)||{}).number));
     if(selectedChapter&&!searchTerm)entries=entries.filter(e=>e.chapterId===selectedChapter);
     if(searchTerm){
       const q=searchTerm.toLocaleLowerCase();
@@ -475,17 +479,17 @@ if(key==="dua"){
     $("duaResultCount").textContent="দোয়া: "+list.length;
   }
   function fillChapters(){
-    const chapters=(duaCatalogue.chapters||[]).filter(ch=>!excludedChapters.has(ch.id));
+    const chapters=(duaCatalogue.chapters||[]).filter(ch=>!excludedChapters.has(ch.id)&&selectedChapterNumbers.has(ch.number));
     $("duaChapter").innerHTML='<option value="">সব অধ্যায়</option>'+chapters.map((ch,i)=>'<option value="'+safeText(ch.id)+'">'+safeText(chapterNamesBn[ch.number]||("অধ্যায় "+(ch.number||i+1)+"-এর দোয়া"))+'</option>').join("");
     $("duaChapter").value=selectedChapter;
   }
   $("duaSearch").addEventListener("input",e=>{searchTerm=e.target.value.trim();drawDuaList();});
-  $("duaChapter").addEventListener("change",e=>{selectedChapter=e.target.value;drawDuaList();const chapter=chapters.find(ch=>ch.id===selectedChapter);loadBanglaDuas(chapter?.number||1);});
+  $("duaChapter").addEventListener("change",e=>{selectedChapter=e.target.value;drawDuaList();const chapter=(duaCatalogue?.chapters||[]).find(ch=>ch.id===selectedChapter);loadBanglaDuas(chapter?.number||1);});
 
   fetch(catalogueUrl).then(res=>{if(!res.ok)throw new Error("Catalogue unavailable");return res.json();}).then(data=>{
     if(!data||!Array.isArray(data.chapters)||!Array.isArray(data.entries))throw new Error("Invalid catalogue");
     duaCatalogue=data;
-    $("duaCount").textContent="মোট "+(data.counts?.entries||data.entries.length)+"টি দোয়া · "+(data.counts?.chapters||data.chapters.length)+"টি অধ্যায়";
+    $("duaCount").textContent="১৫টি বাছাই করা অধ্যায়";
     fillChapters();
     selectedChapter="chapter-000001";
     $("duaChapter").value=selectedChapter;
