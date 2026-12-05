@@ -1,6 +1,6 @@
 # Q&A Content Sources — Permission Audit
 
-Last reviewed: 2026-12-05
+Last reviewed: 2026-12-06
 
 ## Project rule
 
@@ -397,4 +397,17 @@ The following sources were rechecked during the latest permission audit. None is
 - The journal's policy states that its articles are published under the Creative Commons Attribution 4.0 International licence (CC BY 4.0). It permits copying, distribution and reproduction in any medium, provided the original author and source are properly credited.
 - CC BY 4.0 also permits adaptations and commercial reuse, subject to attribution, a licence link and indication of changes. Verify the exact article page/PDF and any third-party material before reuse; material excluded from the article licence needs separate permission.
 - **Ummah Ecosystem decision:** Conditionally suitable for a separate academic Islamic education/research reference section only. This is not a practical fatwa Q&A archive licence and must not be represented as a mufti's answer or an Ummah Ecosystem ruling.
+- **Checked:** 6 December 2026.
+
+
+## 48. Al-Nasr — CC BY 4.0 academic research only
+
+- **Journal overview:** https://www.alnasrjournal.com/index.php/journal
+- **Open-access and licensing policy:** https://www.alnasrjournal.com/index.php/journal/openaccess
+- **Author guidelines:** https://www.alnasrjournal.com/index.php/journal/author-guidelines
+- The journal describes itself as a quarterly, double-blind peer-reviewed open-access journal publishing research and book reviews in Islamic studies, Qur'an and Hadith studies, Sīrah, fiqh and Islamic law, theology, history and related fields.
+- Its licensing policy states that articles and book reviews are distributed under Creative Commons Attribution 4.0 International (CC BY 4.0), permitting sharing, redistribution, adaptation and commercial reuse with appropriate attribution. The author guidelines repeat this licence statement.
+- **Reuse conditions:** credit the author(s), article title, journal, issue/year, source/DOI and CC BY 4.0; link to the licence and indicate translations or other changes. Third-party images, tables, quotations or other excluded material may require separate permission. Check the exact article page/PDF for its own licence statement before using it.
+- **Ummah Ecosystem decision:** Conditionally suitable for a separate academic research/reference section only. The journal publishes research articles and book reviews, not a general-purpose archive of practical mufti answers. Do not present its research as an individual fatwa or as a ruling issued by Ummah Ecosystem.
+- **Additional caution:** The journal's publication-fee information appears inconsistent across its policy pages; this does not change the stated reader reuse licence, but it is a reason to verify journal metadata and article provenance carefully.
 - **Checked:** 6 December 2026.
