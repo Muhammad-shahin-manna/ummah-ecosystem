@@ -223,3 +223,35 @@ The following sources were rechecked during the latest permission audit. None is
 - The two journal licences above are non-commercial and therefore excluded from the project's intended reuse pool.
 - OpenDua's CC BY 4.0 grant applies only to the expressly listed OpenDua-created editorial/data components, not the underlying religious texts or third-party translations. Keep this separate from the Q&A/fatwa source register.
 - Continue using original-page links for third-party fatwas unless a material-specific licence or written permission covers all intended uses.
+
+
+## Archive and platform review — 5 December 2026
+
+26. **Fatwa Explorer (AskImam archive)**
+   - The site states that the complete Askimam.org archive is republished in full and unaltered with permission, and every ruling links to the original. Its About page identifies the archive as a republication project under Quran Explorer / Noble Education Institute.
+   - This is evidence of permission granted to Fatwa Explorer, not a sublicence or public licence for Ummah Ecosystem. Do not copy its archive or scrape it. Link to individual original Askimam answers instead, subject to the source's terms.
+   - About: https://fatwaexplorer.com/about
+   - Terms: https://fatwaexplorer.com/terms
+
+27. **SunniPath & Qibla Archive**
+   - The site describes itself as a preservation copy of the SunniPath/Qibla archive, rebuilt from the Internet Archive with permission. The permission described is for that preservation project; no public licence granting third-party copying, translation, editing or commercial reuse was found.
+   - Not approved for copying. Link to the archive page where useful and make clear it is a historical archive, not a current fatwa service.
+   - Archive: https://www.sunnipath.net/
+
+28. **Jamia Mahmoodia — current Dar-ul-Ifta**
+   - The institution says only answers approved by an authorized Mufti are eligible for public release. The reviewed page showed no approved public fatawa at the time of review and did not state third-party republication rights.
+   - Potential scholarly source for future linking, but not approved for copying. Recheck the exact answer and its permission terms if the public archive becomes populated.
+   - Dar-ul-Ifta: https://jamiamahmoodia.com/dar-ul-ifta/?jm_lang=en
+
+29. **Muslims.cc — platform terms and source register**
+   - The platform offers many Islamic services, including a “Fatwas & Scholarly Sources” section, but its terms describe the religious content as educational/informational and do not grant Ummah Ecosystem a general republication licence.
+   - Its Sources & Licenses page identifies underlying Quran text, translations, recitations and other third-party sources; a source list is not itself permission to republish the platform's own content or every underlying item.
+   - Not approved as a Q&A copying source. It may be used as a discovery/reference directory, with each original rights holder and licence checked separately.
+   - Terms: https://muslims.cc/en/terms
+   - Sources & Licenses: https://muslims.cc/en/licenses
+
+### Decision from this review
+- No new source above is approved for systematic copying, Bangla translation, editing or possible future commercial use.
+- Permission granted to an archive operator is project-specific unless the rights holder expressly grants onward/public reuse rights.
+- A platform's list of Quran, hadith or other data sources does not automatically license its editorial content or the source materials.
+- For now, use links to original pages and preserve clear source attribution; do not copy answer text without a material-specific open licence or written permission.
