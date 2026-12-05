@@ -27,6 +27,16 @@ The project owner has chosen not to create original fatwa answers. If reuse perm
 | Wah Academia Journal of Global Religions — “Fatwa in the Age of Google” | The individual 2026 article page states CC BY 4.0 and identifies the author. It is an academic article about fatwa, not a scholar's answer to a user's practical religious question. | **Potentially reusable as an academic article**, with attribution and change notice; not a fatwa answer and not approved for the Q&A answer catalogue. Verify the article page and third-party content before reuse. |
 | Islam Realitas journal | Its licensing page describes CC BY-SA 4.0 for article content, allowing commercial adaptation subject to attribution and ShareAlike. It is an academic journal, not a general fatwa Q&A archive; individual article rights and third-party items still need checking. | **Potentially reusable research material only**, not approved as Q&A answers. If adapted, ShareAlike obligations apply. |
 
+## Additional open-licensed Islamic research journals reviewed
+
+These journals provide potentially reusable scholarly research under stated Creative Commons licences. They are not approved sources for a Q&A answer catalogue or for presenting research papers as fatwas.
+
+
+| TSIQAH: Journal of Hadith and Prophetic Tradition | Its Open Access Policy states CC BY 4.0 for published articles, allowing commercial sharing and adaptation with attribution, licence link, and change notice. It is an academic journal, not a personal fatwa Q&A archive; check the individual article and excluded third-party material. | **Potential research/reference source only.** Do not present its research papers as individual scholar answers. |
+| An Nahdhoh Jurnal Kajian Islam Aswaja | Beginning with Volume 6, Issue 2 (2026), articles use CC BY 4.0. Earlier issues may use different licences, including CC BY-SA 4.0. | **Potential research/reference source only.** Check the exact article's displayed licence; not a general Q&A archive. |
+| Nurul Ummah: Jurnal Studi Islam | Its policy says articles are CC BY 4.0 unless otherwise stated, allowing commercial adaptation with attribution. | **Potential research/reference source only.** Check each article's licence and third-party content; not a Q&A archive. |
+| AHKAM: Jurnal Ilmu Syariah | Its policy says articles are CC BY-SA 4.0, allowing commercial adaptation with attribution and requiring adaptations to use the same licence. | **Potential research/reference source only.** ShareAlike applies to adaptations; not a direct fatwa Q&A archive. |
+
 ## Permission checklist
 
 Before adding any answer, record:
