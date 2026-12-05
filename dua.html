@@ -420,6 +420,14 @@ if(key==="dua"){
     if(Array.isArray(entry.steps)) return [{id:"standard",steps:entry.steps}];
     return [];
   }
+  const chapterNamesBn={
+    1:"ঘুম থেকে জাগ্রত হওয়ার দোয়া",2:"পোশাক পরার দোয়া",3:"নতুন পোশাক পরার দোয়া",4:"নতুন পোশাক পরা ব্যক্তির জন্য দোয়া",5:"পোশাক খোলার সময়ের দোয়া",6:"শৌচাগারে প্রবেশের দোয়া",7:"শৌচাগার থেকে বের হওয়ার দোয়া",8:"অজু শুরু করার আগে",9:"অজু শেষ করার পরের দোয়া",10:"বাড়ি থেকে বের হওয়ার দোয়া",11:"বাড়িতে প্রবেশের দোয়া",12:"মসজিদে যাওয়ার দোয়া",13:"মসজিদে প্রবেশের দোয়া",14:"মসজিদ থেকে বের হওয়ার দোয়া",15:"আজান শোনার পর করণীয়",16:"নামাজ শুরু করার দোয়া",17:"রুকুর দোয়া",18:"রুকু থেকে ওঠার দোয়া",19:"সিজদার দোয়া",20:"দুই সিজদার মাঝখানে পড়ার দোয়া",21:"কুরআন তিলাওয়াতের সিজদার দোয়া",22:"তাশাহহুদের দোয়া",23:"নবী ﷺ-এর ওপর দরুদ পাঠ",24:"শেষ বৈঠকে সালাম ফেরানোর আগে পড়ার দোয়া",25:"নামাজ শেষে পড়ার যিকির ও দোয়া",26:"ইস্তিখারার নামাজের দোয়া",27:"সকাল-সন্ধ্যার যিকির",28:"ঘুমানোর আগের দোয়া ও যিকির",29:"রাতে ঘুম ভেঙে গেলে পড়ার দোয়া",30:"ঘুমের ভয় বা একাকিত্বে পড়ার দোয়া",31:"খারাপ স্বপ্ন দেখলে করণীয়",32:"বিতরের কুনুতের দোয়া",33:"বিতরের নামাজের পরের দোয়া",34:"দুশ্চিন্তা ও শোকের সময়ের দোয়া",35:"কষ্ট ও বিপদের সময়ের দোয়া",41:"ঋণ পরিশোধের দোয়া",42:"নামাজে শয়তানের কুমন্ত্রণা থেকে আশ্রয় চাওয়ার দোয়া",43:"কঠিন কাজ সহজ হওয়ার দোয়া",44:"গুনাহ হয়ে গেলে পড়ার দোয়া",47:"নবজাতক ও নতুন মা-বাবার জন্য দোয়া",49:"অসুস্থ ব্যক্তিকে দেখতে গেলে পড়ার দোয়া",61:"বাতাস প্রবাহিত হলে পড়ার দোয়া",63:"বৃষ্টির জন্য দোয়া",64:"বৃষ্টি হলে পড়ার দোয়া",67:"নতুন চাঁদ দেখার দোয়া",68:"ইফতারের দোয়া",69:"খাবার শুরু করার দোয়া",70:"খাবার শেষে পড়ার দোয়া",77:"হাঁচি দিলে পড়ার দোয়া",82:"রাগের সময় পড়ার দোয়া",95:"যানবাহনে ওঠার দোয়া",96:"সফরের দোয়া",98:"বাজারে প্রবেশের দোয়া",105:"সফর থেকে ফিরে পড়ার দোয়া",108:"সালাম প্রচার ও সালামের জবাব",117:"রুকনে ইয়ামানি ও হাজরে আসওয়াদের মাঝে পড়ার দোয়া",118:"সাফা-মারওয়ায় পড়ার দোয়া",119:"আরাফার দিনের দোয়া",122:"হঠাৎ বিস্মিত হলে পড়ার দোয়া",124:"শরীরে ব্যথা অনুভব করলে পড়ার দোয়া"
+  };
+  function chapterName(entry){
+    const chapter=(duaCatalogue.chapters||[]).find(ch=>ch.id===entry.chapterId);
+    if(!chapter)return "দৈনন্দিন জীবনের দোয়া";
+    return chapterNamesBn[chapter.number]||("অধ্যায় "+chapter.number+"-এর দোয়া");
+  }
   function renderDuaEntry(entry){
     const variations=entrySteps(entry);
     let body="";
@@ -434,7 +442,6 @@ if(key==="dua"){
           (step.items||[]).forEach(item=>{
             const d=item.dua;if(!d)return;
             body+='<div class="dua-ar" lang="ar" dir="rtl">'+safeText(d.arabic)+'</div>';
-            
             const bnData=duaBangla.get(normalizeArabic(d.arabic));
             if(bnData?.pronunciation)body+='<div class="dua-label">বাংলা উচ্চারণ</div><div class="dua-translit">'+safeText(bnData.pronunciation)+'</div>';
             if(bnData?.meaning)body+='<div class="dua-label">বাংলা অর্থ</div><div class="dua-meaning">'+safeText(bnData.meaning)+'</div>';
@@ -443,7 +450,8 @@ if(key==="dua"){
       });
     });
     if(!body) return "";
-    return '<article class="dua-card"><div class="dua-card-head"><div class="dua-card-title">দোয়া · '+safeText(entry.number||entry.id||"")+'</div><div class="dua-ref">হিসনুল মুসলিম</div></div>'+body+'</article>';
+    const purpose=chapterName(entry);
+    return '<article class="dua-card"><div class="dua-card-head"><div class="dua-card-title">'+safeText(purpose)+'</div><div class="dua-ref">হিসনুল মুসলিম</div></div><div class="dua-instruction"><strong>কখন/কেন পড়বেন:</strong> '+safeText(purpose)+'</div>'+body+'</article>';
   }
   function drawDuaList(){
     if(!duaCatalogue)return;
@@ -468,7 +476,7 @@ if(key==="dua"){
   }
   function fillChapters(){
     const chapters=(duaCatalogue.chapters||[]).filter(ch=>!excludedChapters.has(ch.id));
-    $("duaChapter").innerHTML='<option value="">সব অধ্যায়</option>'+chapters.map((ch,i)=>'<option value="'+safeText(ch.id)+'">অধ্যায় '+safeText(ch.number||i+1)+'</option>').join("");
+    $("duaChapter").innerHTML='<option value="">সব অধ্যায়</option>'+chapters.map((ch,i)=>'<option value="'+safeText(ch.id)+'">'+safeText(chapterNamesBn[ch.number]||("অধ্যায় "+(ch.number||i+1)+"-এর দোয়া"))+'</option>').join("");
     $("duaChapter").value=selectedChapter;
   }
   $("duaSearch").addEventListener("input",e=>{searchTerm=e.target.value.trim();drawDuaList();});
