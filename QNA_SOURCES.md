@@ -58,6 +58,23 @@ These journals provide potentially reusable scholarly research under stated Crea
 | Islamweb | Its service agreement prohibits copying, modifying, distributing, republishing, displaying or transmitting site content for commercial or public purposes without explicit prior written consent. An individual fatwa page contains more permissive-sounding guidance about unchanged attributed copying, but the site-wide service agreement is controlling for our website use. | **Not approved.** Obtain explicit written permission from Islamweb before any public republication; do not rely on the individual fatwa statement alone. |
 | IslamQA.info | Its current terms prohibit commercial use and restrict reproduction/distribution; content is for personal use. | **Not approved.** Link to original pages only unless written permission is granted. |
 
+## Outreach plan for rights-holder permission (not yet sent)
+
+No permission request has been sent from the project owner's account. The following is a proposed contact sequence, not evidence of permission:
+
+1. Contact Jamia Mahmoodia's Dar-ul-Ifta and ask the institution to identify the copyright holder and authorized contact.
+2. Contact As-Sunnah Dawah & Research Institute and ask whether selected board-reviewed answers can be republished.
+3. Contact Darul Ifta Kauzariyya and ask for a written licence that explicitly covers public website republication.
+
+The request should ask separately about:
+- republication of complete answers on Ummah Ecosystem;
+- Bangla translation, editing, shortening and formatting;
+- attribution format and original source links;
+- use on a free website now and possible advertising/sponsorship or other commercial use later;
+- permission duration, withdrawal, territory, and any answer-by-answer approval requirement.
+
+Do not treat silence, an informal verbal statement, or permission to share links as permission to copy. Store the written reply and the exact terms before publishing anything. The project owner must send the request from an account they control; no email or message has been sent by the assistant.
+
 ## Permission checklist
 
 Before adding any answer, record:
