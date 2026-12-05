@@ -431,31 +431,34 @@ if(key==="dua"){
   }
   function renderDuaEntry(entry){
     const variations=entrySteps(entry);
-    let body="";
-    variations.forEach((variation,index)=>{
-      const label=variation.label||variation.condition||"";
-      if(label) body+='<div class="dua-variation">'+safeText(label)+'</div>';
+    const purpose=chapterName(entry);
+    const cards=[];
+    variations.forEach(variation=>{
+      let instruction="";
+      let recordings="";
       (variation.steps||[]).forEach(step=>{
         if(step.type==="instruction"&&(step.text||step.arabic)){
-          body+='<div class="dua-instruction">'+(step.text?safeText(step.text):"")+(step.arabic?'<div class="dua-ar" style="font-size:20px;margin:3px 0">'+safeText(step.arabic)+'</div>':"")+'</div>';
+          instruction+=(step.text?safeText(step.text):"")+(step.arabic?'<div class="dua-ar" style="font-size:20px;margin:3px 0">'+safeText(step.arabic)+'</div>':"");
         }
         if(step.type==="recitation"){
           (step.recordings||[]).forEach(recording=>{
-            if(recording.url)body+='<div class="dua-label">আরবি অডিও · মুহাম্মদ জুমাহ</div><audio controls preload="none" style="width:100%;height:42px" src="'+safeText(recording.url)+'">আপনার ব্রাউজারে অডিও চালানো যাচ্ছে না।</audio>';
+            if(recording.url)recordings+='<div class="dua-label">আরবি অডিও · মুহাম্মদ জুমাহ</div><audio controls preload="none" style="width:100%;height:42px" src="'+safeText(recording.url)+'">আপনার ব্রাউজারে অডিও চালানো যাচ্ছে না।</audio>';
           });
           (step.items||[]).forEach(item=>{
             const d=item.dua;if(!d)return;
-            body+='<div class="dua-ar" lang="ar" dir="rtl">'+safeText(d.arabic)+'</div>';
             const bnData=duaBangla.get(normalizeArabic(d.arabic));
+            let body='';
+            if(instruction)body+='<div class="dua-instruction">'+instruction+'</div>';
+            body+='<div class="dua-ar" lang="ar" dir="rtl">'+safeText(d.arabic)+'</div>';
             if(bnData?.pronunciation)body+='<div class="dua-label">বাংলা উচ্চারণ</div><div class="dua-translit">'+safeText(bnData.pronunciation)+'</div>';
             if(bnData?.meaning)body+='<div class="dua-label">বাংলা অর্থ</div><div class="dua-meaning">'+safeText(bnData.meaning)+'</div>';
+            body+=recordings;
+            cards.push('<article class="dua-card"><div class="dua-card-head"><div class="dua-card-title">'+safeText(purpose)+'</div><div class="dua-ref">হিসনুল মুসলিম</div></div><div class="dua-instruction"><strong>কিসের দোয়া:</strong> '+safeText(purpose)+'</div>'+body+'</article>');
           });
         }
       });
     });
-    if(!body) return "";
-    const purpose=chapterName(entry);
-    return '<article class="dua-card"><div class="dua-card-head"><div class="dua-card-title">'+safeText(purpose)+'</div><div class="dua-ref">হিসনুল মুসলিম</div></div><div class="dua-instruction"><strong>কিসের দোয়া:</strong> '+safeText(purpose)+'</div>'+body+'</article>';
+    return cards;
   }
   function drawDuaList(){
     if(!duaCatalogue)return;
@@ -474,7 +477,7 @@ if(key==="dua"){
         return values.filter(Boolean).join(" ").toLocaleLowerCase().includes(q);
       });
     }
-    const list=entries.map(renderDuaEntry).filter(Boolean);
+    const list=entries.flatMap(renderDuaEntry);
     $("duaList").innerHTML=list.length?list.join(""):'<div class="dua-empty">এই অনুসন্ধানে কোনো দোয়া পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজুন।</div>';
     $("duaResultCount").textContent="দোয়া: "+list.length;
   }
