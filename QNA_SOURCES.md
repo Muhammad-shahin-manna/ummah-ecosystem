@@ -124,3 +124,39 @@ Before adding any answer, record:
 - Al-Amīn licence: https://alamin.tuf.edu.pk/index.php/al-amin/Licence
 - Wah Academia article (CC BY 4.0): https://wajgr.com/index.php/WAJGR/article/view/39
 - Islam Realitas licensing terms: https://ejournal.uinbukittinggi.ac.id/Islam_realitas/Licensingterms
+
+
+## Additional review — 5 December 2026
+
+The following sources were rechecked during the latest permission audit. None is approved for copying into Ummah Ecosystem at this stage:
+
+12. **Darul Fiqh**
+   - Current terms permit personal, educational and non-commercial sharing/quoting with attribution and a link, but require prior written permission to republish substantial parts or collections of answers in a website, app, database, course, book or other publication.
+   - Not approved for copying answer collections. Request written permission covering website/app republication, translation, editing, and future commercial use.
+   - Terms: https://darulfiqh.com/about/terms-of-use/
+
+13. **ILMHUB**
+   - Its own educational material is CC BY-NC-SA 4.0: attribution and ShareAlike required, and commercial use is prohibited. The licence excludes some third-party Quran translations and datasets.
+   - Not suitable for the project's possible future commercial use. Do not treat this as a licence for fatwa/Q&A archives.
+   - Licence: https://www.ilmhub.org/licence/
+
+14. **IslamQA.info — current terms rechecked**
+   - Current terms restrict the site's own content to personal, non-commercial use and prohibit redistribution or repurposing without prior consent. User-generated content provisions do not grant the general public rights to republish the site's own fatwa archive.
+   - Not approved for copying, translation, editing or commercial reuse without written permission from the rights holder.
+   - Terms: https://islamqa.info/en/terms
+
+15. **SeekersGuidance — copyright discussion, not a content licence**
+   - A 2023 answer by Shaykh Faraz Rabbani says translating and publishing another website's copyrighted articles requires permission.
+   - This is useful as a general scholarly discussion of respecting copyright, but it does not grant Ummah Ecosystem any reuse rights and is not itself a fatwa archive licence.
+   - Article: https://seekersguidance.org/answers/hanafi-fiqh/can-i-take-articles-from-websites-and-translate-them-for-publication-without-permission/
+
+16. **Islamweb — individual fatwa page wording**
+   - One individual fatwa page says copying a fatwa without changes, with attribution and a link to the original, is acceptable. This page-level statement is not sufficient proof of a general, site-wide licence for systematic website/app republication, translation, editing, collections or future commercial use.
+   - Do not copy into Ummah Ecosystem unless Islamweb confirms the scope in writing. Linking to the original page is the safer current option.
+   - Example: https://gcp.islamweb.net/en/printfatwa.php?id=286024
+
+### Audit decision
+- No newly reviewed source above is approved for bulk or systematic republication.
+- A general scholarly statement about sharing, a public webpage, a free download, or permission granted to a separate archive does not automatically grant Ummah Ecosystem reuse rights.
+- Continue to request written permission that explicitly covers: website and app publication; Bangla translation; editing/shortening; attribution format; commercial and non-commercial use; and whether permission applies to the complete archive or only named answers.
+- Until permission is clear, provide a link to the original answer rather than copying its text.
