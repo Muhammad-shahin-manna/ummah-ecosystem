@@ -282,3 +282,51 @@ The following sources were rechecked during the latest permission audit. None is
 - AmalKit is useful only to discover additional scholar-led Q&A services. It does not confer reuse rights.
 - No new source in this batch meets the project's requirement for explicit permission covering website/app republication, Bangla translation, editing and possible future commercial use.
 - Keep linking to original answers until a clear material-specific licence or written permission is confirmed.
+
+
+## Additional Q&A and open-licence research — 5 December 2026
+
+33. **IslamQA.org — repository status clarified**
+   - Its About page says it archives copies of answers collected from official websites, is not affiliated with those indexed sites, and does not issue its own answers.
+   - This confirms it is an aggregator/archive, not the rights holder for all answers. No blanket licence for Ummah Ecosystem to copy, translate, edit or commercially reuse its archive was identified.
+   - Not approved for copying. Trace each answer to its original publisher and check that publisher's rights.
+   - About: https://islamqa.org/about/
+
+34. **As-Sunnah Dawah & Research Institute — online fatwa archive**
+   - The platform says answers are prepared with Quran, authentic Sunnah and reliable fiqh sources and reviewed by its fiqh/research board. It offers a public archive and share/PDF options.
+   - Share/PDF functionality is not a republication licence. No public terms granting third-party website/app copying, Bangla translation, editing or commercial use were identified in this review.
+   - Potential source for linking and scholarly discovery only; not approved for copying.
+   - Archive: https://asdri-platform.ailearnersbd.com/en/research/fatwa
+
+35. **The Smart Mufti — source-transmission platform**
+   - Its methodology page says it transmits fatwas from eight official scholarly sources and does not issue independent fatwas.
+   - The methodology/source list does not grant rights to copy The Smart Mufti's editorial content or the underlying scholars' websites. No public reuse licence covering translation, editing and commercial use was established.
+   - Discovery/linking lead only; verify rights with the original rights holder.
+   - Methodology: https://almofti.info/en/methodology
+
+36. **Journal of Fatwa Management and Research (USIM) — article-specific CC BY 4.0**
+   - The journal states that its articles are generally CC BY 4.0, allowing reuse and adaptation with attribution, a licence link and indication of changes. It also warns that individual articles may carry alternative terms and that third-party material requires separate permission.
+   - This applies to qualifying individual scholarly articles, not to a general fatwa-answer archive or to all material on the site. It may support a separate academic research/reference section after checking the exact article PDF and third-party content.
+   - Journal licence: https://jfatwa.usim.edu.my/index.php/jfatwa/copyright
+   - Example article PDF displaying CC BY 4.0: https://jfatwa.usim.edu.my/index.php/jfatwa/article/download/879/706
+
+37. **Taiz University Arts and Humanities Journal — specific electronic-fatwa research article**
+   - The 2020 article “Electronic Fatwa: Foundations and Applications” is displayed as CC BY 4.0. It is an academic study about electronic fatwas, not a practical fatwa answer to republish as a scholar's ruling.
+   - Potentially reusable in an academic/research section with attribution, licence link and change notice, subject to checking the article PDF for third-party content.
+   - Article: https://journal.tu.edu.ye/index.php/artsmain/article/view/669
+
+38. **Wah Academia Journal of Global Religions — specific article about fatwa**
+   - The 2026 article “Fatwa in the Age of Google” displays CC BY 4.0 and retains copyright with the author. It is academic analysis, not a practical Q&A/fatwa archive.
+   - May be considered for a separate research section with proper attribution, licence link and change notice; check the PDF and any third-party material before reuse.
+   - Article: https://wajgr.com/index.php/WAJGR/article/view/39
+
+39. **Parewa Saraq: Journal of Islamic Law and Fatwa Review — individual CC BY 4.0 articles**
+   - The journal's article pages show CC BY 4.0 terms for specific academic articles about fatwa, including articles analyzing MUI fatwas. These are research papers, not a repository of practical answers issued to individual questioners.
+   - Use only individual article pages that explicitly display CC BY 4.0, preserve attribution and licence link, mark modifications, and check third-party content.
+   - Example: https://ejournal.sulselmui.com/index.php/PS/article/view/38
+
+### Result and classification
+- No new general-purpose fatwa/Q&A archive has been approved for copying, Bangla translation, editing and possible future commercial use.
+- The USIM, Taiz, Wah Academia and Parewa Saraq findings are **article-specific academic research licences**, not licences for the journals' entire content archives or the underlying fatwas discussed in those articles.
+- Academic CC BY 4.0 material may be assessed separately for a research/reference section; it must not be presented as a newly issued fatwa or as an answer authored by Ummah Ecosystem.
+- Public archive access, PDF buttons, share buttons, source lists and a platform's own permission to archive material do not create onward reuse rights for Ummah Ecosystem.
