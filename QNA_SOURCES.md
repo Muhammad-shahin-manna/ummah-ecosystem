@@ -360,3 +360,12 @@ The following sources were rechecked during the latest permission audit. None is
 ### Rights conclusion
 - This re-check confirms that none of the four sources grants Ummah Ecosystem a blanket right to copy, translate, edit, compile or commercially reuse its fatwa archive.
 - Continue linking to original answers. For any future item considered for republication, record the exact rights holder, the specific item, the licence/permission URL or document, permitted translations/adaptations, commercial status, attribution requirements and any exclusions before publishing.
+
+
+## 44. Institutions of Islamic Law — open-licence academic journal (research only)
+
+- **Licence page:** https://iil.geminilittera.com/index.php/iil/licensingpolicy
+- **Published licence:** The journal states that, unless an individual article says otherwise, its articles are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0). It says the licence permits sharing, redistribution, adaptation and commercial use with appropriate credit.
+- **Rights boundary:** This is an academic journal licence, not a general licence for unrelated fatwa websites or third-party material included in an article. Check the exact article page, author/source credit, third-party figures/tables, and any article-specific exception before reuse.
+- **Ummah Ecosystem decision:** **Conditionally suitable for a separate Islamic research/reference section only.** Do not present research papers as practical fatwa answers, and do not imply that the journal has endorsed Ummah Ecosystem. For translations/adaptations, retain attribution, link the CC BY 4.0 licence, and clearly mark changes.
+- **Source:** Journal licensing policy (checked 5 December 2026): https://iil.geminilittera.com/index.php/iil/licensingpolicy
