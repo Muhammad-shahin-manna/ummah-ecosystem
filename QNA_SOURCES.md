@@ -332,9 +332,9 @@ The following sources were rechecked during the latest permission audit. None is
 - Public archive access, PDF buttons, share buttons, source lists and a platform's own permission to archive material do not create onward reuse rights for Ummah Ecosystem.
 
 
-## Rights re-check — current terms reviewed 5 December 2026
+## Rights re-check — current terms reviewed 6 December 2026
 
-40. **IslamQA.info — current Terms of Use rechecked**
+40. **IslamQA.info — current Terms of Use rechecked (6 December 2026)**
    - The terms restrict the site's own content to personal, non-commercial use and state that downloaded content may not be reproduced, edited, retransmitted or repurposed without prior consent.
    - The terms separately discuss user-generated content. That does not grant the public a general licence to reproduce the site's own fatwa archive; the public's use of UGC is also limited to personal, non-commercial viewing and prohibits editing.
    - Not approved for Ummah Ecosystem copying, translation, editing or commercial reuse without permission from the actual rights holder.
