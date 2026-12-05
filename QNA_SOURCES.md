@@ -439,3 +439,12 @@ The following sources were rechecked during the latest permission audit. None is
 - **Restrictions:** PDFs/articles may not be sold; no changes may be made without prior consent; articles/PDFs may not be copied and uploaded to another website without permission. Short extracts may be used with precise attribution and reference to the author and original page.
 - **Ummah Ecosystem decision:** Not approved for full-answer copying, hosting, adaptation or commercial use on our website. The permission to translate is expressly limited by the no-alteration rule and does not override the separate prohibition on uploading to another website. Link to the original material; short attributed quotations only within the stated terms.
 - **Checked:** 6 December 2026.
+
+
+## 52. IslamQA Pro — terms prohibit copying and commercial exploitation without permission (not approved)
+
+- **Terms page:** https://islamqapro.com/terms
+- The published terms state that users must not copy, republish or commercially exploit the site's content without permission.
+- **Verification limit:** The terms page was discoverable in search, but could not be opened for a fuller review in this check. No separate open licence or permission for third-party republication, Bangla translation, editing, answer collections or commercial reuse was verified.
+- **Ummah Ecosystem decision:** Not approved for copying, hosting, translation, editing or commercial reuse. Until direct written permission or a clear licence is verified, link to the original page only.
+- **Checked:** 6 December 2026.
