@@ -48,6 +48,16 @@ These journals provide potentially reusable scholarly research under stated Crea
 - IslamQA.info's current terms explicitly restrict its site content to personal/non-commercial use and prohibit redistribution or repurposing without prior consent. Do not copy answers based on general sharing language from an individual fatwa. Link to original pages instead.
 - As-Sunnah Dawah & Research Institute and Jamia Mahmoodia have searchable/published fatwa archives with answers reviewed by their research or scholarly boards, but the pages located do not themselves provide a clear reuse licence. They are **permission-request leads only**, not approved copying sources. Ask each institution for written permission covering full website republication, Bangla translation/editing, and possible future commercial use.
 
+## Further permission leads reviewed (5 December 2026)
+
+| Source | Current evidence | Status |
+|---|---|---|
+| Darul Ifta Kauzariyya | Its terms encourage personal, non-commercial educational sharing with attribution, but prohibit commercial reproduction, bulk republication, or exploitation without written institutional permission. | **Permission request required.** Not approved for Ummah Ecosystem's possible future commercial use. |
+| Jamia Mahmoodia — Dar-ul-Ifta | The institution describes an approved-fatwa archive and says public answers are released only after authorized Mufti approval. The page located does not grant third-party republication rights. | **Strong scholarly permission lead, not a reuse licence.** Ask the institution for written permission and confirm answer-by-answer attribution and translation rights. |
+| As-Sunnah Dawah & Research Institute | Its archive says answers are prepared and reviewed by its fiqh and research board, but the archive page located does not state a reuse licence. | **Permission request required.** Scholarly review is not copyright permission. |
+| Islamweb | Its service agreement prohibits copying, modifying, distributing, republishing, displaying or transmitting site content for commercial or public purposes without explicit prior written consent. An individual fatwa page contains more permissive-sounding guidance about unchanged attributed copying, but the site-wide service agreement is controlling for our website use. | **Not approved.** Obtain explicit written permission from Islamweb before any public republication; do not rely on the individual fatwa statement alone. |
+| IslamQA.info | Its current terms prohibit commercial use and restrict reproduction/distribution; content is for personal use. | **Not approved.** Link to original pages only unless written permission is granted. |
+
 ## Permission checklist
 
 Before adding any answer, record:
