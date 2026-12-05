@@ -421,3 +421,12 @@ The following sources were rechecked during the latest permission audit. None is
 - **Verification limit:** The journal landing page is the policy evidence located in this review. Before reusing any particular paper, inspect its article page and PDF for the exact licence and any third-party images, tables, quotations or other exclusions. Do not assume the licence covers material credited to someone else.
 - **Ummah Ecosystem decision:** Conditionally suitable for a separate academic Islamic-law/research reference section only. It is not a practical fatwa Q&A archive and must not be presented as an individual mufti's ruling or as an Ummah Ecosystem fatwa.
 - **Checked:** 6 December 2026.
+
+
+## 50. IslamQA.com — historical permission email reproduced in an academic thesis (not approved)
+
+- **Evidence located:** A 2013 email reply attributed to Islamqa.com, reproduced in a Huddersfield University thesis, says permission was granted to take material if it is attributed to the site and reproduced faithfully without alteration or omission.
+- **Evidence URL:** https://eprints.hud.ac.uk/id/eprint/23852/1/ajilanifinalthesis.pdf (see the reproduced email around PDF page 161).
+- **Rights limitations:** This is a historical email reproduced second-hand in a thesis, not a current licence page or a permission issued directly to Ummah Ecosystem. It does not clearly establish the present rights holder's authority, permission for Bangla translation/adaptation, or commercial use. Its no-alteration condition conflicts with translation or editing.
+- **Ummah Ecosystem decision:** **Not approved for copying, translation, editing, collections or commercial reuse.** At most, treat this as a lead for possible future direct confirmation from the current rights holder. Until then, link to the original answer only.
+- **Checked:** 6 December 2026.
