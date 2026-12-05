@@ -10,7 +10,7 @@ The project owner has chosen not to create original fatwa answers. If reuse perm
 
 ## Current result
 
-**No reviewed source is currently approved for copying a collection of answers into Ummah Ecosystem with possible future commercial use.** Do not import or reproduce any Q&A answers yet.
+**No reviewed general-purpose Islamic Q&A/fatwa archive is currently approved for copying a collection of answers into Ummah Ecosystem with possible future commercial use.** Do not import or reproduce any Q&A answers yet.
 
 ## Source review
 
@@ -23,6 +23,9 @@ The project owner has chosen not to create original fatwa answers. If reuse perm
 | Masael24.com | Its terms require prior permission for copying/republication of full or substantial portions, translation, edits, or commercial use. | **Not approved for copying.** Link to original pages only unless written permission is obtained. |
 | The Islamic Fatwa Council | Its terms prohibit republishing, selling, reproducing, copying, or redistributing site material unless permission is obtained. | **Not approved for copying.** Link to original pages only unless explicit permission is obtained. |
 | ILMHUB.org | Its own educational material is CC BY-NC-SA 4.0: attribution and ShareAlike are required, and commercial use is not allowed. The licence excludes third-party content such as translations and other datasets. It is not a general fatwa-answer archive. | **Not suitable for a service that may later be monetized.** Do not copy into monetized or potentially commercial sections. |
+| Al-Amīn (Al-Amin) research journal | Its licensing page says its articles are CC BY 4.0, allowing copying, adaptation, translation and commercial reuse with proper attribution. This is a journal of research articles, not a general scholar Q&A/fatwa archive. The licence must still be checked on each individual article, including third-party material. | **Potentially reusable research material, not approved as Q&A answers.** May be considered for a separately labelled research/reference section after checking the exact article and its author/scholar credentials. |
+| Wah Academia Journal of Global Religions — “Fatwa in the Age of Google” | The individual 2026 article page states CC BY 4.0 and identifies the author. It is an academic article about fatwa, not a scholar's answer to a user's practical religious question. | **Potentially reusable as an academic article**, with attribution and change notice; not a fatwa answer and not approved for the Q&A answer catalogue. Verify the article page and third-party content before reuse. |
+| Islam Realitas journal | Its licensing page describes CC BY-SA 4.0 for article content, allowing commercial adaptation subject to attribution and ShareAlike. It is an academic journal, not a general fatwa Q&A archive; individual article rights and third-party items still need checking. | **Potentially reusable research material only**, not approved as Q&A answers. If adapted, ShareAlike obligations apply. |
 
 ## Permission checklist
 
@@ -47,6 +50,7 @@ Before adding any answer, record:
 - If permission is limited to non-commercial use, do not use it in any area that may later carry ads, sponsorships, subscriptions, or other revenue unless the rights holder separately approves.
 - If the permission terms are unclear, link to the original page and request written clarification.
 - Recheck terms before publication because policies can change.
+- A CC BY/CC BY-SA research article is not automatically a fatwa or a direct answer to a user's question. Preserve the distinction between research commentary and an actual scholar-issued ruling.
 
 ## Sources checked
 
@@ -60,3 +64,6 @@ Before adding any answer, record:
 - Masael24 Terms of Use: https://www.masael24.com/terms
 - The Islamic Fatwa Council Terms: https://ar.fatwacouncil.org/terms-and-condition/
 - ILMHUB licence: https://www.ilmhub.org/licence/
+- Al-Amīn licence: https://alamin.tuf.edu.pk/index.php/al-amin/Licence
+- Wah Academia article (CC BY 4.0): https://wajgr.com/index.php/WAJGR/article/view/39
+- Islam Realitas licensing terms: https://ejournal.uinbukittinggi.ac.id/Islam_realitas/Licensingterms
