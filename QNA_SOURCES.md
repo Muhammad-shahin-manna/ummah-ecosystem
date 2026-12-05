@@ -379,3 +379,13 @@ The following sources were rechecked during the latest permission audit. None is
 - Third-party material excluded from an article's licence may require separate permission. Check the individual article page and PDF before reuse.
 - **Ummah Ecosystem decision:** Conditionally suitable for a separate academic Islamic-studies research/reference section. It is not a practical fatwa Q&A permission and must not be presented as an individual mufti's answer. Do not imply endorsement by the authors or journal.
 - **Checked:** 5 December 2026.
+
+
+## 46. Al-fiqh: Journal of Islamic Studies — CC BY-SA 4.0 academic research only
+
+- **Copyright/licence policy:** https://www.glorespublication.org/index.php/al-fiqh/Copyright_Notice_licence
+- The journal states that authors retain copyright and articles are published under the Creative Commons Attribution-ShareAlike 4.0 International licence (CC BY-SA 4.0).
+- CC BY-SA 4.0 permits sharing and adaptation, including commercial use, provided appropriate attribution is given, a link to the licence is supplied, changes are indicated, and adaptations are distributed under the same licence.
+- **Important condition:** The ShareAlike requirement means a translated or adapted version must also be offered under CC BY-SA 4.0. Check each article for third-party material or a different article-specific notice before reuse.
+- **Ummah Ecosystem decision:** Conditionally suitable for a separate academic Islamic-studies research/reference section only. Do not present academic papers as practical fatwa answers or as rulings issued by Ummah Ecosystem.
+- **Checked:** 5 December 2026.
