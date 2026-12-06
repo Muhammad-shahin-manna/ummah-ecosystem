@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07543d">
+<title>Daily Amal Tracker | Ummah Ecosystem</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#07543d;--green2:#0b7652;--gold:#b99450;--ink:#19372b;--muted:#718176;--line:#e0e9e2;--bg:#f4f8f4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hind Siliguri',Arial,sans-serif;line-height:1.7}
+header{position:sticky;top:0;z-index:5;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:13px 5%;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:700;color:var(--green);text-decoration:none;font-size:19px}.lang,.back{border:1px solid #cbdccf;background:#fff;color:var(--green);padding:8px 14px;border-radius:22px;font:inherit;text-decoration:none;cursor:pointer}
+main{max-width:850px;margin:25px auto;padding:0 15px 50px}.hero{padding:25px 22px;border-radius:22px;background:linear-gradient(130deg,#07543d,#0d7655);color:white;box-shadow:0 12px 28px #07543d20}
+.hero h1{font-size:28px;margin:4px 0}.hero p{margin:4px 0;color:#e3f1e8}.date{font-size:13px;color:#d4e8dc}
+.progressbox{margin-top:18px;background:#ffffff20;border:1px solid #ffffff35;border-radius:15px;padding:13px}.progressline{height:9px;background:#ffffff40;border-radius:9px;overflow:hidden;margin-top:7px}.progressfill{height:100%;width:0;background:#e7d19a;transition:width .2s}
+.card{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px;box-shadow:0 6px 20px #183b2410}.card h2{font-size:19px;color:var(--green);margin:0 0 6px}.sub{font-size:13px;color:var(--muted);margin:0 0 12px}
+.items{display:grid;gap:9px}.item{display:flex;gap:11px;align-items:flex-start;padding:11px 12px;border:1px solid #e8eee9;border-radius:12px;background:#fbfdfb}.item input{width:19px;height:19px;accent-color:var(--green);margin-top:4px;flex-shrink:0}.item strong{display:block;font-size:15px}.item small{display:block;color:var(--muted);font-size:12px}
+.prayers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.prayer{border:1px solid var(--line);border-radius:12px;padding:12px 4px;text-align:center;background:#fbfdfb}.prayer input{width:19px;height:19px;accent-color:var(--green)}.prayer b{display:block;font-size:14px}
+.dhikrgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.dhikr{padding:12px 7px;text-align:center;border:1px solid var(--line);border-radius:13px;background:#fbfdfb}.dhikr .arabic{font-family:Amiri,serif;font-size:21px;direction:rtl}.dhikr b{display:block;font-size:24px;color:var(--green)}.dhikr button{border:0;border-radius:10px;background:var(--green);color:white;padding:8px 12px;font:inherit;cursor:pointer}.reset{border:1px solid #d7e2d9;background:#fff;color:#53665a;border-radius:10px;padding:7px 12px;font:inherit;cursor:pointer}
+.surahs{display:grid;gap:10px}.surah{border:1px solid var(--line);border-radius:13px;overflow:hidden}.surah summary{padding:12px 14px;cursor:pointer;font-weight:600;background:#fbfdfb;color:var(--green)}.surahbody{padding:15px;white-space:pre-line}.quran-ar{font-family:Amiri,serif;direction:rtl;text-align:right;font-size:27px;line-height:2.1;color:#203d31}.surahmeta{font-size:12px;color:var(--muted);margin:8px 0}.quranlink{color:var(--green);font-weight:600}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px}.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:520px){.prayers{grid-template-columns:repeat(3,1fr)}.dhikrgrid{grid-template-columns:1fr}.hero h1{font-size:24px}.card{padding:15px}}
+</style></head>
+<body>
+<header><a class="brand" href="index.html">Ummah Ecosystem</a><button class="lang" id="lang">English</button></header>
+<main>
+<a class="back" href="index.html" data-bn="← হোমে ফিরে যান" data-en="← Back to Home">← হোমে ফিরে যান</a>
+<section class="hero" style="margin-top:15px">
+<div class="date" id="today"></div><h1 data-bn="দৈনিক আমল ট্র্যাকার" data-en="Daily Amal Tracker">দৈনিক আমল ট্র্যাকার</h1>
+<p data-bn="নামাজ, যিকির, কুরআন তিলাওয়াত ও প্রতিদিনের ভালো কাজের হিসাব রাখুন।" data-en="Keep track of salah, dhikr, Quran recitation and daily good deeds.">নামাজ, যিকির, কুরআন তিলাওয়াত ও প্রতিদিনের ভালো কাজের হিসাব রাখুন।</p>
+<div class="progressbox"><strong><span data-bn="আজকের অগ্রগতি" data-en="Today's progress">আজকের অগ্রগতি</span>: <span id="percent">0%</span></strong><div class="progressline"><div class="progressfill" id="progress"></div></div><small id="completed">0 / 0</small></div>
+</section>
+<section class="card"><h2 data-bn="পাঁচ ওয়াক্ত নামাজ" data-en="Five Daily Prayers">পাঁচ ওয়াক্ত নামাজ</h2><p class="sub" data-bn="নামাজ আদায় করার পর চিহ্নিত করুন।" data-en="Tick each prayer after performing it.">নামাজ আদায় করার পর চিহ্নিত করুন।</p>
+<div class="prayers" id="prayers">
+<label class="prayer"><input type="checkbox" data-key="fajr"><b>ফজর</b><small>Fajr</small></label><label class="prayer"><input type="checkbox" data-key="dhuhr"><b>যোহর</b><small>Dhuhr</small></label><label class="prayer"><input type="checkbox" data-key="asr"><b>আসর</b><small>Asr</small></label><label class="prayer"><input type="checkbox" data-key="maghrib"><b>মাগরিব</b><small>Maghrib</small></label><label class="prayer"><input type="checkbox" data-key="isha"><b>এশা</b><small>Isha</small></label></div>
+</section>
+<section class="card"><h2 data-bn="প্রতিটি ফরজ নামাজের পর" data-en="After Each Obligatory Prayer">প্রতিটি ফরজ নামাজের পর</h2><p class="sub" data-bn="প্রচলিত সহিহ বর্ণনায় এসেছে—সুবহানাল্লাহ ৩৩, আলহামদুলিল্লাহ ৩৩, আল্লাহু আকবার ৩৪ বার।" data-en="A well-known authentic narration mentions SubhanAllah 33, Alhamdulillah 33 and Allahu Akbar 34 times.">প্রচলিত সহিহ বর্ণনায় এসেছে—সুবহানাল্লাহ ৩৩, আলহামদুলিল্লাহ ৩৩, আল্লাহু আকবার ৩৪ বার।</p>
+<div class="dhikrgrid">
+<div class="dhikr"><div class="arabic">سُبْحَانَ اللّٰهِ</div><span data-bn="সুবহানাল্লাহ" data-en="SubhanAllah">সুবহানাল্লাহ</span><b id="c1">0 / 33</b><button data-counter="1" data-max="33" data-bn="গণনা করুন" data-en="Count">গণনা করুন</button></div>
+<div class="dhikr"><div class="arabic">الْحَمْدُ لِلّٰهِ</div><span data-bn="আলহামদুলিল্লাহ" data-en="Alhamdulillah">আলহামদুলিল্লাহ</span><b id="c2">0 / 33</b><button data-counter="2" data-max="33" data-bn="গণনা করুন" data-en="Count">গণনা করুন</button></div>
+<div class="dhikr"><div class="arabic">اللّٰهُ أَكْبَرُ</div><span data-bn="আল্লাহু আকবার" data-en="Allahu Akbar">আল্লাহু আকবার</span><b id="c3">0 / 34</b><button data-counter="3" data-max="34" data-bn="গণনা করুন" data-en="Count">গণনা করুন</button></div>
+</div><div class="actions"><small class="note" data-bn="প্রতিটি নামাজের পর আলাদা করে গণনা করতে চাইলে রিসেট করে নিন।" data-en="Reset the counters when you want to count for another prayer.">প্রতিটি নামাজের পর আলাদা করে গণনা করতে চাইলে রিসেট করে নিন।</small><button class="reset" id="resetCounts" data-bn="গণনা রিসেট" data-en="Reset counts">গণনা রিসেট</button></div>
+</section>
+<section class="card"><h2 data-bn="সকাল ও সন্ধ্যার আমল" data-en="Morning & Evening Remembrance">সকাল ও সন্ধ্যার আমল</h2><p class="sub" data-bn="নিজের সুবিধামতো সময় নিয়ে পড়ুন; নির্দিষ্ট আমলের সংখ্যা সংশ্লিষ্ট সহিহ সূত্র অনুযায়ী যাচাই করুন।" data-en="Read at a suitable time; verify specific counts against reliable hadith sources.">নিজের সুবিধামতো সময় নিয়ে পড়ুন; নির্দিষ্ট আমলের সংখ্যা সংশ্লিষ্ট সহিহ সূত্র অনুযায়ী যাচাই করুন।</p>
+<div class="items">
+<label class="item"><input type="checkbox" data-key="morning"><span><strong data-bn="সকালের যিকির" data-en="Morning adhkar">সকালের যিকির</strong><small data-bn="ফজরের পর থেকে সকালবেলায়" data-en="After Fajr, during the morning">ফজরের পর থেকে সকালবেলায়</small></span></label>
+<label class="item"><input type="checkbox" data-key="evening"><span><strong data-bn="সন্ধ্যার যিকির" data-en="Evening adhkar">সন্ধ্যার যিকির</strong><small data-bn="আসর/মাগরিবের পর সন্ধ্যায়" data-en="In the evening, around after Asr or Maghrib">আসর/মাগরিবের পর সন্ধ্যায়</small></span></label>
+<label class="item"><input type="checkbox" data-key="istighfar"><span><strong data-bn="ইস্তিগফার" data-en="Istighfar">ইস্তিগফার</strong><small>أَسْتَغْفِرُ اللّٰهَ</small></span></label>
+<label class="item"><input type="checkbox" data-key="salawat"><span><strong data-bn="নবী ﷺ-এর প্রতি দরুদ পাঠ" data-en="Send blessings upon the Prophet ﷺ">নবী ﷺ-এর প্রতি দরুদ পাঠ</strong><small>اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ</small></span></label>
+</div></section>
+<section class="card"><h2 data-bn="কুরআন তিলাওয়াত" data-en="Quran Recitation">কুরআন তিলাওয়াত</h2><p class="sub" data-bn="প্রতিদিন কিছু অংশ তিলাওয়াত করুন—নিজের জন্য বাস্তবসম্মত লক্ষ্য ঠিক করুন।" data-en="Recite a portion daily and set a realistic personal goal.">প্রতিদিন কিছু অংশ তিলাওয়াত করুন—নিজের জন্য বাস্তবসম্মত লক্ষ্য ঠিক করুন।</p>
+<div class="items">
+<label class="item"><input type="checkbox" data-key="quran"><span><strong data-bn="আজ কুরআন তিলাওয়াত করেছি" data-en="I recited the Quran today">আজ কুরআন তিলাওয়াত করেছি</strong><small data-bn="এক পৃষ্ঠা বা নিজের নির্ধারিত পরিমাণ" data-en="One page or your chosen amount">এক পৃষ্ঠা বা নিজের নির্ধারিত পরিমাণ</small></span></label>
+<label class="item"><input type="checkbox" data-key="meaning"><span><strong data-bn="অর্থ/অনুবাদ পড়েছি" data-en="Read the meaning/translation">অর্থ/অনুবাদ পড়েছি</strong><small data-bn="আজকের তিলাওয়াতের কিছু আয়াতের অর্থ বুঝেছি" data-en="Understood the meaning of some verses recited today">আজকের তিলাওয়াতের কিছু আয়াতের অর্থ বুঝেছি</small></span></label>
+</div>
+<h3 style="font-size:16px;margin:17px 0 8px" data-bn="ছোট তিনটি সূরা" data-en="Three Short Surahs">ছোট তিনটি সূরা</h3>
+<div class="surahs">
+<details class="surah"><summary>সূরা আল-ইখলাস · Surah Al-Ikhlas (112)</summary><div class="surahbody"><div class="quran-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>قُلْ هُوَ اللَّهُ أَحَدٌ ۝١<br>اللَّهُ الصَّمَدُ ۝٢<br>لَمْ يَلِدْ وَلَمْ يُولَدْ ۝٣<br>وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ ۝٤</div><p class="surahmeta" data-bn="আরবি পাঠ · সূরা ১১২ · ৪ আয়াত" data-en="Arabic text · Surah 112 · 4 verses">আরবি পাঠ · সূরা ১১২ · ৪ আয়াত</p></div></details>
+<details class="surah"><summary>সূরা আল-ফালাক · Surah Al-Falaq (113)</summary><div class="surahbody"><div class="quran-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝١<br>مِن شَرِّ مَا خَلَقَ ۝٢<br>وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣<br>وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝٤<br>وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥</div><p class="surahmeta" data-bn="আরবি পাঠ · সূরা ১১৩ · ৫ আয়াত" data-en="Arabic text · Surah 113 · 5 verses">আরবি পাঠ · সূরা ১১৩ · ৫ আয়াত</p></div></details>
+<details class="surah"><summary>সূরা আন-নাস · Surah An-Nas (114)</summary><div class="surahbody"><div class="quran-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ<br>قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝١<br>مَلِكِ النَّاسِ ۝٢<br>إِلَٰهِ النَّاسِ ۝٣<br>مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝٤<br>الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝٥<br>مِنَ الْجِنَّةِ وَالنَّاسِ ۝٦</div><p class="surahmeta" data-bn="আরবি পাঠ · সূরা ১১৪ · ৬ আয়াত" data-en="Arabic text · Surah 114 · 6 verses">আরবি পাঠ · সূরা ১১৪ · ৬ আয়াত</p></div></details>
+</div>
+<p class="note"><span data-bn="আরবি পাঠে ভুল এড়াতে মূল মুসহাফের সঙ্গে মিলিয়ে নিন। আরও সূরা, অনুবাদ ও তিলাওয়াতের জন্য " data-en="Please compare the Arabic text with a trusted Mushaf. For more surahs, translation and recitation, visit ">আরবি পাঠে ভুল এড়াতে মূল মুসহাফের সঙ্গে মিলিয়ে নিন। আরও সূরা, অনুবাদ ও তিলাওয়াতের জন্য </span><a class="quranlink" href="quran.html" data-bn="কুরআন বিভাগে যান" data-en="Open the Quran section">কুরআন বিভাগে যান</a>।</p>
+</section>
+<section class="card"><h2 data-bn="সারাদিনের ভালো আমল" data-en="Good Deeds Throughout the Day">সারাদিনের ভালো আমল</h2><div class="items">
+<label class="item"><input type="checkbox" data-key="dua"><span><strong data-bn="দোয়া করেছি" data-en="Made dua">দোয়া করেছি</strong><small data-bn="নিজের, পরিবার ও উম্মাহর জন্য" data-en="For yourself, family and the Ummah">নিজের, পরিবার ও উম্মাহর জন্য</small></span></label>
+<label class="item"><input type="checkbox" data-key="charity"><span><strong data-bn="সদকা/সহায়তা করেছি" data-en="Gave charity or helped someone">সদকা/সহায়তা করেছি</strong><small data-bn="সামর্থ্য অনুযায়ী, হাসিমুখে ভালো আচরণও" data-en="According to ability; kind conduct matters too">সামর্থ্য অনুযায়ী, হাসিমুখে ভালো আচরণও</small></span></label>
+<label class="item"><input type="checkbox" data-key="parents"><span><strong data-bn="মা-বাবা ও পরিবারের খোঁজ নিয়েছি" data-en="Cared for parents and family">মা-বাবা ও পরিবারের খোঁজ নিয়েছি</strong></span></label>
+<label class="item"><input type="checkbox" data-key="kindness"><span><strong data-bn="মানুষের সঙ্গে ভালো আচরণ করেছি" data-en="Treated people kindly">মানুষের সঙ্গে ভালো আচরণ করেছি</strong><small data-bn="গীবত, মিথ্যা ও কষ্ট দেওয়া থেকে বেঁচেছি" data-en="Avoided backbiting, lying and hurting others">গীবত, মিথ্যা ও কষ্ট দেওয়া থেকে বেঁচেছি</small></span></label>
+<label class="item"><input type="checkbox" data-key="knowledge"><span><strong data-bn="ইসলামি জ্ঞান শিখেছি" data-en="Learned something beneficial about Islam">ইসলামি জ্ঞান শিখেছি</strong></span></label>
+<label class="item"><input type="checkbox" data-key="sleep"><span><strong data-bn="ঘুমের আগে দোয়া ও হিসাব-নিকাশ করেছি" data-en="Read bedtime dua and reviewed my day">ঘুমের আগে দোয়া ও হিসাব-নিকাশ করেছি</strong></span></label>
+</div></section>
+<section class="card"><h2 data-bn="আপনার আমলের হিসাব" data-en="Your Daily Record">আপনার আমলের হিসাব</h2><p class="sub" data-bn="চেক করা তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে। অন্য ডিভাইসে নিজে থেকে সিঙ্ক হবে না।" data-en="Your checkmarks are saved in this browser on this device. They do not automatically sync to other devices.">চেক করা তথ্য এই ডিভাইসের ব্রাউজারে সংরক্ষিত থাকবে। অন্য ডিভাইসে নিজে থেকে সিঙ্ক হবে না।</p><button class="reset" id="resetDay" data-bn="আজকের ট্র্যাকার রিসেট করুন" data-en="Reset today's tracker">আজকের ট্র্যাকার রিসেট করুন</button><p class="note" data-bn="এটি ব্যক্তিগত স্মরণিকা—সব তালিকাভুক্ত আমল ফরজ নয়। সুন্নাহর সংখ্যা ও ফজিলত নির্ভরযোগ্য হাদিস/আলেমের মাধ্যমে যাচাই করুন; মতভেদ থাকলে নিজের অনুসৃত নির্ভরযোগ্য আলেমের পরামর্শ নিন।" data-en="This is a personal reminder, not a ruling; not every listed action is obligatory. Verify specific Sunnah counts and virtues with reliable hadith sources or qualified scholars.">এটি ব্যক্তিগত স্মরণিকা—সব তালিকাভুক্ত আমল ফরজ নয়। সুন্নাহর সংখ্যা ও ফজিলত নির্ভরযোগ্য হাদিস/আলেমের মাধ্যমে যাচাই করুন; মতভেদ থাকলে নিজের অনুসৃত নির্ভরযোগ্য আলেমের পরামর্শ নিন।</p></section>
+</main>
+<script>
+(()=>{
+const langBtn=document.getElementById('lang');let lang=localStorage.getItem('ummahAmalLang')||'bn';
+function setLang(v){lang=v;document.documentElement.lang=v;localStorage.setItem('ummahAmalLang',v);document.querySelectorAll('[data-bn][data-en]').forEach(el=>{el.textContent=el.dataset[v]});langBtn.textContent=v==='bn'?'English':'বাংলা';}
+langBtn.addEventListener('click',()=>setLang(lang==='bn'?'en':'bn'));setLang(lang);
+const now=new Date();const dayKey='ummahAmal-'+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Dhaka'}).format(now);
+document.getElementById('today').textContent=new Intl.DateTimeFormat(lang==='bn'?'bn-BD':'en-GB',{dateStyle:'full',timeZone:'Asia/Dhaka'}).format(now);
+let state={};try{state=JSON.parse(localStorage.getItem(dayKey)||'{}')}catch(e){state={}}
+const checks=[...document.querySelectorAll('input[type=checkbox][data-key]')];
+function save(){localStorage.setItem(dayKey,JSON.stringify(state));updateProgress()}
+checks.forEach(el=>{el.checked=!!state[el.dataset.key];el.addEventListener('change',()=>{state[el.dataset.key]=el.checked;save()})});
+function updateProgress(){const done=checks.filter(x=>x.checked).length,total=checks.length,pct=Math.round(done/total*100);document.getElementById('percent').textContent=pct+'%';document.getElementById('progress').style.width=pct+'%';document.getElementById('completed').textContent=done+' / '+total+(lang==='bn'?'টি কাজ':' tasks');}
+updateProgress();
+let counts=JSON.parse(localStorage.getItem(dayKey+'-counts')||'{"1":0,"2":0,"3":0}');
+function showCounts(){[1,2,3].forEach(n=>{const max=n===3?34:33;document.getElementById('c'+n).textContent=counts[n]+' / '+max})}
+document.querySelectorAll('[data-counter]').forEach(btn=>btn.addEventListener('click',()=>{const n=btn.dataset.counter,max=+btn.dataset.max;counts[n]=Math.min(max,(counts[n]||0)+1);localStorage.setItem(dayKey+'-counts',JSON.stringify(counts));showCounts()}));
+document.getElementById('resetCounts').addEventListener('click',()=>{counts={"1":0,"2":0,"3":0};localStorage.setItem(dayKey+'-counts',JSON.stringify(counts));showCounts()});showCounts();
+document.getElementById('resetDay').addEventListener('click',()=>{if(!confirm(lang==='bn'?'আজকের সব চিহ্ন মুছে ফেলবেন?':'Clear all of today’s checkmarks?'))return;state={};checks.forEach(x=>x.checked=false);save();counts={"1":0,"2":0,"3":0};localStorage.setItem(dayKey+'-counts',JSON.stringify(counts));showCounts()});
+})();
+</script></body></html>
