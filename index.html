@@ -1352,10 +1352,23 @@ changeLanguage(currentLanguage);
       const bdDate = dhakaParts();
       const apiDate = String(bdDate.day).padStart(2,"0")+"-"+String(bdDate.month).padStart(2,"0")+"-"+bdDate.year;
       const url = "https://api.aladhan.com/v1/timings/"+apiDate+"?latitude="+lat+"&longitude="+lon+"&method=1&school=1";
-      const response = await fetch(url);
-      if (!response.ok) throw new Error("API response");
-      const json = await response.json();
-      if (json.code !== 200 || !json.data?.timings) throw new Error("No prayer data");
+      const districtName = select.options[select.selectedIndex]?.textContent || "";
+      async function requestPrayerData(requestUrl) {
+        const response = await fetch(requestUrl, {headers:{"Accept":"application/json"}, cache:"no-store"});
+        if (!response.ok) throw new Error("Prayer API HTTP "+response.status);
+        const result = await response.json();
+        if (result.code !== 200 || !result.data?.timings?.Fajr || !result.data?.timings?.Dhuhr || !result.data?.timings?.Asr || !result.data?.timings?.Maghrib || !result.data?.timings?.Isha) {
+          throw new Error("Prayer data unavailable");
+        }
+        return result;
+      }
+      let json;
+      try {
+        json = await requestPrayerData(url);
+      } catch (primaryError) {
+        const cityUrl = "https://api.aladhan.com/v1/timingsByCity/"+apiDate+"?city="+encodeURIComponent(districtName)+"&country=Bangladesh&method=1&school=1";
+        json = await requestPrayerData(cityUrl);
+      }
       todayTimes = json.data.timings;
       const prayerRows = [
         ["Fajr","Sunrise"],["Dhuhr","Asr"],["Asr","Maghrib"],["Maghrib","Isha"],["Isha","Fajr"]
