@@ -136,7 +136,7 @@ main{max-width:820px!important;margin:34px auto!important}
 <body>
 <header><a class="brand" href="index.html">Ummah Ecosystem</a><button class="lang" id="lang">English</button></header>
 <main><a class="back" href="index.html" id="back">← হোমে ফিরে যান</a>
-<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">সেবা লোড হচ্ছে…</span><div id="tasbihArea"></div><div id="masailArea"></div><div id="qaArea"></div><div id="calendarArea"></div><div id="hadithArea"></div><div id="qiblaArea"></div><div id="duaArea"></div></section>
+<section class="panel"><div class="icon" id="icon">📚</div><h1 id="title">ইসলামিক সেবা</h1><p class="desc" id="desc"></p><span class="status" id="status">সেবা লোড হচ্ছে…</span><div id="tasbihArea"></div><div id="masailArea"></div><div id="qaArea"></div><div id="calendarArea"></div><div id="hadithArea"></div><div id="qiblaArea"></div><div id="duaArea"></div><div id="hajjArea"></div></section>
 </main>
 <script>if(new URLSearchParams(location.search).get("service")==="dua"){document.getElementById("status").textContent="দোয়া ও যিকির পড়ুন";}</script>
 <script>
@@ -161,6 +161,74 @@ const $=id=>document.getElementById(id);
 function render(){ $("icon").textContent=item.icon;$("title").textContent=language==="bn"?item.bn:item.en;$("desc").textContent=language==="bn"?item.db:item.de;$("status").textContent=key==="tasbih"?(language==="bn"?"যিকির গণনা করুন":"Count Dhikr"):key==="prayer"?(language==="bn"?"আজকের নামাজের সময় দেখুন":"View today’s prayer times"):key==="dua"?(language==="bn"?"দোয়া ও যিকির পড়ুন":"Explore Duas & Dhikr"):key==="masail"?(language==="bn"?"বিষয়ভিত্তিক মাসআলা ও নির্ভরযোগ্য সূত্র":"Islamic guidance by topic"):(language==="bn"?"শীঘ্রই আসছে":"Coming Soon");$("back").textContent=language==="bn"?"← হোমে ফিরে যান":"← Back to Home";$("lang").textContent=language==="bn"?"English":"বাংলা";}
 $("lang").addEventListener("click",()=>{language=language==="bn"?"en":"bn";render();});
 render();
+if(key==="hajj"){
+  $("status").textContent=language==="bn"?"হজ ও উমরাহর প্রাথমিক গাইড":"Introductory Hajj & Umrah Guide";
+  $("hajjArea").innerHTML = `
+  <style>
+  .hajj-guide{margin-top:22px;text-align:left;color:#26352f}
+  .hajj-intro,.hajj-note{background:#f4f7f3;border:1px solid #e2e9e1;border-radius:14px;padding:16px;margin-bottom:14px;line-height:1.75}
+  .hajj-note{background:#fff8e9;border-color:#eee0bb}
+  .hajj-section{border:1px solid #e5e9e5;border-radius:14px;padding:16px;margin:14px 0;background:#fff}
+  .hajj-section h2{font-size:19px;color:#07543d;margin:0 0 10px}
+  .hajj-section h3{font-size:16px;margin:14px 0 6px;color:#315447}
+  .hajj-steps{padding-left:22px;line-height:1.8;margin:8px 0}
+  .hajj-ar{font-size:25px;line-height:1.9;text-align:right;direction:rtl;color:#173f31;margin:12px 0}
+  .hajj-links a{display:block;color:#07543d;text-decoration:underline;margin:9px 0;overflow-wrap:anywhere}
+  .hajj-small{font-size:13px;color:#66736c;line-height:1.7}
+  </style>
+  <div class="hajj-guide">
+    <div class="hajj-intro"><strong>🕋 হজ ও উমরাহ গাইড</strong><br>এই বিভাগে হজ ও উমরাহর মূল ধাপ, প্রস্তুতি এবং প্রয়োজনীয় সতর্কতা সহজভাবে তুলে ধরা হয়েছে। এটি প্রাথমিক শিক্ষামূলক নির্দেশিকা—ব্যক্তিগত ফতোয়া বা পূর্ণাঙ্গ ফিকহি প্রশিক্ষণের বিকল্প নয়।</div>
+    <div class="hajj-note"><strong>গুরুত্বপূর্ণ:</strong> হজের নিয়ম হজের ধরন—তামাত্তু, কিরান ও ইফরাদ—অনুযায়ী কিছুটা ভিন্ন হয়। মাযহাবভেদেও কিছু আমলের পদ্ধতিতে পার্থক্য থাকতে পারে। সফরের আগে বাংলাদেশি হজ কর্তৃপক্ষ, অনুমোদিত হজ এজেন্সি এবং যোগ্য আলেমের কাছ থেকে নিজের জন্য প্রযোজ্য নিয়ম জেনে নিন। ভিসা, অনুমতি, স্বাস্থ্যবিধি ও যাতায়াতের নিয়ম পরিবর্তিত হতে পারে; সর্বশেষ সরকারি নির্দেশনাই অনুসরণ করুন।</div>
+    <section class="hajj-section">
+      <h2>১. উমরাহর প্রধান ধাপ</h2>
+      <ol class="hajj-steps">
+        <li><strong>ইহরাম ও নিয়ত:</strong> নির্ধারিত মীকাত অতিক্রমের আগে ইহরামের প্রস্তুতি নিন, উমরাহর নিয়ত করুন এবং তালবিয়া পড়ুন। বিমানে থাকলে মীকাতের ঘোষণা/নির্দেশনা অনুসরণ করুন।</li>
+        <li><strong>তাওয়াফ:</strong> কাবা শরিফকে বাম পাশে রেখে সাত চক্কর তাওয়াফ করুন। ভিড়ে কাউকে কষ্ট দেবেন না; কালো পাথর স্পর্শ করতে গিয়ে ধাক্কাধাক্কি করবেন না।</li>
+        <li><strong>তাওয়াফের পর সালাত:</strong> সম্ভব হলে মাকামে ইবরাহিমের কাছে, নইলে মসজিদুল হারামের সুবিধাজনক স্থানে দুই রাকাত সালাত আদায় করুন।</li>
+        <li><strong>সাঈ:</strong> সাফা থেকে শুরু করে মারওয়ায় শেষ করে সাতবার যাতায়াত সম্পন্ন করুন। সাফা থেকে মারওয়া একবার, মারওয়া থেকে সাফা দ্বিতীয়বার হিসেবে গণনা হয়।</li>
+        <li><strong>চুল ছোট/মুণ্ডন:</strong> সাঈ শেষে পুরুষরা মাথা মুণ্ডন বা চুল ছোট করবেন; নারীরা চুলের আগা থেকে অল্প পরিমাণ কাটবেন। এরপর উমরাহ সম্পন্ন হয়।</li>
+      </ol>
+      <p class="hajj-small">উৎস: সৌদি আরবের Ministry of Hajj and Umrah-এর উমরাহ নির্দেশিকা। বিস্তারিত ও চিত্রসহ সরকারি নির্দেশনা নিচের লিংকে দেখুন।</p>
+    </section>
+    <section class="hajj-section">
+      <h2>২. হজের মূল পর্যায় (সংক্ষিপ্ত ধারণা)</h2>
+      <ol class="hajj-steps">
+        <li><strong>ইহরাম ও তালবিয়া:</strong> নিজের হজের ধরন অনুযায়ী নিয়ত ও তালবিয়া।</li>
+        <li><strong>৮ জিলহজ — মিনা:</strong> প্রচলিত হজ-সূচিতে মিনায় অবস্থান ও সালাত আদায়।</li>
+        <li><strong>৯ জিলহজ — আরাফাত:</strong> আরাফাতে অবস্থান হজের সবচেয়ে গুরুত্বপূর্ণ রুকন। দোয়া, যিকির ও ইবাদতে সময় কাটান।</li>
+        <li><strong>মুযদালিফা:</strong> সূর্যাস্তের পর মুযদালিফায় যাওয়া এবং নির্ধারিত নিয়মে অবস্থান।</li>
+        <li><strong>১০ জিলহজ:</strong> জামরাতুল আকাবায় কঙ্কর নিক্ষেপ, কুরবানি (যাদের ক্ষেত্রে প্রযোজ্য), চুল মুণ্ডন/ছোট করা এবং তাওয়াফে ইফাদা—কাজগুলোর ক্রম ও ছাড়ের বিধান হজের ধরন ও ফিকহ অনুযায়ী জেনে নিন।</li>
+        <li><strong>১১–১৩ জিলহজ:</strong> নির্ধারিত দিনে জামারাতে কঙ্কর নিক্ষেপ ও মিনায় অবস্থান—নিজের হজ-সূচি অনুযায়ী।</li>
+        <li><strong>বিদায়ী তাওয়াফ:</strong> মক্কা ছাড়ার আগে যাদের ওপর প্রযোজ্য, তারা তাওয়াফে বিদা করবেন।</li>
+      </ol>
+      <p class="hajj-small">এটি পূর্ণাঙ্গ ধাপভিত্তিক ফতোয়া নয়। হজের ধরন ও ব্যক্তিগত পরিস্থিতি অনুযায়ী করণীয় যাচাই করুন।</p>
+    </section>
+    <section class="hajj-section">
+      <h2>৩. তালবিয়া</h2>
+      <div class="hajj-ar" lang="ar">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ</div>
+      <p><strong>বাংলা উচ্চারণ:</strong> লাব্বাইকা আল্লাহুম্মা লাব্বাইক। লাব্বাইকা লা শারীকা লাকা লাব্বাইক। ইন্নাল হামদা ওয়ান নি‘মাতা লাকা ওয়াল মুলক। লা শারীকা লাক।</p>
+      <p><strong>বাংলা অর্থ:</strong> হে আল্লাহ! আমি হাজির, আমি হাজির। আপনার কোনো শরিক নেই; আমি হাজির। নিশ্চয়ই সমস্ত প্রশংসা, নেয়ামত ও রাজত্ব আপনারই। আপনার কোনো শরিক নেই।</p>
+    </section>
+    <section class="hajj-section">
+      <h2>৪. সফরের আগে প্রস্তুতি</h2>
+      <ul class="hajj-steps">
+        <li>পাসপোর্ট, ভিসা, অনুমতিপত্র, টিকিট ও হোটেলের তথ্য নিরাপদে রাখুন।</li>
+        <li>নিজের নিয়মিত ওষুধ, চিকিৎসকের পরামর্শ, প্রয়োজনীয় স্বাস্থ্য নথি ও জরুরি যোগাযোগ সঙ্গে রাখুন।</li>
+        <li>হজ/উমরাহর ধাপ, ইহরামের বিধিনিষেধ এবং নিজের হজের ধরন আগে থেকে শিখে নিন।</li>
+        <li>দলনেতা/এজেন্সির যোগাযোগ, থাকার ঠিকানা ও দলের পরিচিতি সংরক্ষণ করুন।</li>
+        <li>ভিড়ে ধৈর্য ধরুন, নির্দেশিত পথ ব্যবহার করুন এবং অন্য হাজিদের নিরাপত্তা ও স্বাচ্ছন্দ্যের প্রতি খেয়াল রাখুন।</li>
+      </ul>
+    </section>
+    <section class="hajj-section hajj-links">
+      <h2>৫. সরকারি ও নির্ভরযোগ্য নির্দেশিকা</h2>
+      <a href="https://umrah.nusuk.sa/Journey" target="_blank" rel="noopener noreferrer">উমরাহর ধাপ — Nusuk সরকারি গাইড ↗</a>
+      <a href="https://hajj.nusuk.sa/Journey" target="_blank" rel="noopener noreferrer">হজের ধাপ — Nusuk সরকারি গাইড ↗</a>
+      <a href="https://haj.gov.sa/en/Awareness-Center/Awareness-Guides/Umrah-and-Visit-Guide" target="_blank" rel="noopener noreferrer">সৌদি Ministry of Hajj and Umrah — Umrah & Visit Guide ↗</a>
+      <p class="hajj-small">সরকারি ওয়েবসাইটের নিয়ম, তারিখ, অনুমতি ও স্বাস্থ্য-সংক্রান্ত নির্দেশনা সময়ের সঙ্গে বদলাতে পারে। যাত্রার আগে সর্বশেষ তথ্য যাচাই করুন।</p>
+    </section>
+    <p class="hajj-small">কনটেন্ট নোট: এই পাতার নির্দেশনাগুলো সংক্ষেপে নিজস্ব ভাষায় লেখা। সরকারি সাইটের লেখা হুবহু কপি করা হয়নি; বিস্তারিত জানতে মূল সরকারি লিংক ব্যবহার করুন।</p>
+  </div>`;
+}
 if(key==="qa"){
   $("status").textContent="মূল উৎস থেকে প্রশ্নোত্তর পড়ুন";
   $("qaArea").innerHTML = '<div class="qa-app"><div class="qa-hero"><span class="qa-kicker">UMMAH ECOSYSTEM · KNOWLEDGE DIRECTORY</span><h2>ইসলামিক প্রশ্নোত্তর</h2><p>বিশ্বস্ত ইসলামিক প্রতিষ্ঠান ও আলেমদের প্রকাশিত প্রশ্নোত্তর খুঁজে মূল ওয়েবসাইটে পড়ুন।</p></div><div class="qa-notice"><strong>কনটেন্ট ও ফতোয়া নীতি</strong><p>এই বিভাগে Ummah Ecosystem নিজে কোনো ফতোয়া দিচ্ছে না। উৎসের অনুমতি ছাড়া কোনো উত্তর কপি বা অনুবাদ করে এখানে প্রকাশ করা হবে না। প্রতিটি লিংক আপনাকে মূল প্রকাশকের ওয়েবসাইটে নিয়ে যাবে। ব্যক্তিগত বা জটিল বিষয়ে যোগ্য স্থানীয় আলেম/মুফতির পরামর্শ নিন।</p></div><label class="qa-label" for="qaSearch">উৎস খুঁজুন</label><input id="qaSearch" class="qa-search" type="search" placeholder="যেমন: IslamQA, Darul Fiqh…"><div class="qa-list" id="qaList"><a class="qa-source" href="https://islamqa.info/en" target="_blank" rel="noopener noreferrer"><span class="qa-source-name">IslamQA.info</span><span class="qa-source-desc">বিভিন্ন বিষয়ে প্রশ্নোত্তর ও গবেষণাভিত্তিক উত্তর · মূল সাইটে পড়ুন</span><span class="qa-source-action">মূল ওয়েবসাইটে যান ↗</span></a><a class="qa-source" href="https://darulfiqh.com/" target="_blank" rel="noopener noreferrer"><span class="qa-source-name">Darul Fiqh</span><span class="qa-source-desc">ইসলামি আইন ও দৈনন্দিন মাসআলা বিষয়ে প্রশ্নোত্তর · মূল সাইটে পড়ুন</span><span class="qa-source-action">মূল ওয়েবসাইটে যান ↗</span></a><a class="qa-source" href="https://ifatwa.info/" target="_blank" rel="noopener noreferrer"><span class="qa-source-name">iFatwa</span><span class="qa-source-desc">প্রশ্নোত্তর ও ফতোয়ার আর্কাইভ · মূল সাইটে পড়ুন</span><span class="qa-source-action">মূল ওয়েবসাইটে যান ↗</span></a><a class="qa-source" href="https://jamiamahmoodia.com/dar-ul-ifta/?jm_lang=en" target="_blank" rel="noopener noreferrer"><span class="qa-source-name">Jamia Mahmoodia · Dar-ul-Ifta</span><span class="qa-source-desc">প্রতিষ্ঠানের দারুল ইফতা বিভাগ · মূল সাইটে পড়ুন</span><span class="qa-source-action">মূল ওয়েবসাইটে যান ↗</span></a><a class="qa-source" href="https://fatwa-explorer.com/" target="_blank" rel="noopener noreferrer"><span class="qa-source-name">Fatwa Explorer</span><span class="qa-source-desc">Askimam-সহ বিভিন্ন উৎসের প্রশ্নোত্তর অনুসন্ধান · মূল সাইটে পড়ুন</span><span class="qa-source-action">মূল ওয়েবসাইটে যান ↗</span></a></div><div class="qa-empty" id="qaEmpty" hidden>কোনো উৎস পাওয়া যায়নি। অন্য নামে খুঁজুন।</div><div class="qa-foot"><strong>কপিরাইট ও অনুমতি</strong><p>উৎসের ওয়েবসাইটে পড়ার বা লিংক শেয়ার করার সুযোগ মানেই তাদের লেখা কপি, অনুবাদ, সম্পাদনা বা পুনঃপ্রকাশের অনুমতি নয়। কোনো উৎসের উত্তর ভবিষ্যতে এখানে প্রকাশের আগে নির্দিষ্ট লাইসেন্স বা লিখিত অনুমতি যাচাই করা হবে।</p><a href="https://github.com/Muhammad-shahin-manna/ummah-ecosystem/blob/main/QNA_SOURCES.md" target="_blank" rel="noopener noreferrer">উৎস ও অনুমতি যাচাইয়ের তালিকা দেখুন</a></div></div>';
